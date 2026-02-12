@@ -7,6 +7,7 @@ export interface HealthResponse {
   service: string;
   status: string;
 }
+import {HealthResponse} from '../models/HealthDto';
 
 @Injectable({
   providedIn: 'root'
