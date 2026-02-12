@@ -15,7 +15,7 @@ public class CartServiceImpl implements CartService {
     @Override
     public Cart getCart() {
         // Will later return cart stored in session
-        throw new UnsupportedOperationException("Not implemented yet");
+        return null;
     }
 
     @Override
@@ -23,7 +23,7 @@ public class CartServiceImpl implements CartService {
         // Will later:
         // 1. Check if item exists
         // 2. Add or increase (update) quantity
-        throw new UnsupportedOperationException("Not implemented yet");
+        return null;
     }
 
     @Override
@@ -31,12 +31,12 @@ public class CartServiceImpl implements CartService {
         // Will later:
         // 1. If quantity == 0 then remove
         // 2. Otherwise update quantity
-        throw new UnsupportedOperationException("Not implemented yet");
+        return null;
     }
 
     @Override
     public Cart deleteItem(String movieId) {
         // Will later remove item completely
-        throw new UnsupportedOperationException("Not implemented yet");
+        return null;
     }
 }

@@ -53,7 +53,8 @@ export class App {
 
     //here the getCart is the one inside the service
     this.cart.getCart().subscribe({ //since it returns Observable then we add subscribe 
-      next: (res) => this.cartResult.set(res),
+      next: (res) => {alert('Successfully reached GET /api/cart');
+                      this.cartResult.set(res);},
       error: (err) => this.cartError.set(err?.message ?? 'Cart GET failed'),
     });
   }
@@ -68,7 +69,8 @@ export class App {
       title: this.dummyTitle,
       quantity: this.dummyQuantity,
     }).subscribe({
-      next: (res) => this.cartResult.set(res),
+      next: (res) => {alert('Successfully reached POST /api/cart/addItem'); 
+                        this.cartResult.set(res);},
       error: (err) => this.cartError.set(err?.message ?? 'Cart ADD failed'),
     });
   }
@@ -80,7 +82,8 @@ export class App {
 
     // update the dummyMovieId to a new quantity (example: 5)
     this.cart.updateItem(this.dummyMovieId, 5).subscribe({
-      next: (res) => this.cartResult.set(res),
+      next: (res) => {alert('Successfully reached POST /api/cart/updateItem/{movieId}');
+                      this.cartResult.set(res);},
       error: (err) => this.cartError.set(err?.message ?? 'Cart UPDATE failed'),
     });
   }
@@ -91,7 +94,8 @@ export class App {
     this.cartError.set(null);
 
     this.cart.deleteItem(this.dummyMovieId).subscribe({
-      next: (res) => this.cartResult.set(res),
+      next: (res) => {alert('Successfully reached DELETE /api/cart/deleteItem/{movieId}');
+                      this.cartResult.set(res)},
       error: (err) => this.cartError.set(err?.message ?? 'Cart DELETE failed'),
     });
   }
