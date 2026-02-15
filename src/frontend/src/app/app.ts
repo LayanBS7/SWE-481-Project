@@ -137,11 +137,11 @@ export class App {
       undefined,
       undefined,
       1,
-      10
+      20
     )
       .subscribe({
         next: (res) => {
-          alert('Successfully reached GET /api/movies');
+          alert('Successfully reached GET /api/movies/search');
           this.movieResult.set(res);
         },
         error: (err) => this.movieError.set(err?.message ?? 'Movie SEARCH failed'),
@@ -156,7 +156,7 @@ export class App {
     this.movie.browseMoviesByGenre(
       this.dummyGenreId,
       1,
-      10
+      20
     ).subscribe({
       next: (res) => {
         alert('Successfully reached GET /api/movies/browseByGenre');
@@ -175,7 +175,7 @@ export class App {
     this.movie.browseMoviesByFirstLetter(
       this.dummyFirstLetter,
       1,
-      10
+      20
     ).subscribe({
       next: (res) => {
         alert('Successfully reached GET /api/movies/browseByFirstLetter');
@@ -201,6 +201,76 @@ export class App {
         this.movieError.set(err?.message ?? 'Get movie by ID failed'),
     });
   }
+<<<<<<< Updated upstream
+=======
+  // ================= AUTH APIs =================
+
+  authResult = signal<AuthDto | null>(null);
+  authError = signal<string | null>(null);
+
+  private readonly dummyEmail = 'test@uci.edu';
+  private readonly dummyPassword = 'test123';
+
+  authLogin() {
+    this.authResult.set(null);
+    this.authError.set(null);
+
+    this.auth.login({
+      email: this.dummyEmail,
+      password: this.dummyPassword
+    }).subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/auth/login');
+        this.authResult.set(res);
+      },
+      error: (err) =>
+        this.authError.set(err?.message ?? 'Auth login failed'),
+    });
+  }
+
+  authLogout() {
+    this.authResult.set(null);
+    this.authError.set(null);
+
+    this.auth.logout().subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/auth/logout');
+        this.authResult.set(res);
+      },
+      error: (err) =>
+        this.authError.set(err?.message ?? 'Auth logout failed'),
+    });
+  }
+  // ================= CHECKOUT APIs =================
+
+  checkoutResult = signal<CheckoutDto | null>(null);
+  checkoutError = signal<string | null>(null);
+
+  // Dummy data (Phase 2)
+  private readonly dummyFirstName = 'Jana';
+  private readonly dummyLastName = 'Alshreef';
+  private readonly dummyCardNumber = '1211111111111111';
+  private readonly dummyExpiration = '2030-12-31';
+
+  doCheckout() {
+    this.checkoutResult.set(null);
+    this.checkoutError.set(null);
+
+    this.checkout.checkout({
+      firstName: this.dummyFirstName,
+      lastName: this.dummyLastName,
+      cardNumber: this.dummyCardNumber,
+      expiration: this.dummyExpiration,
+    }).subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/checkout');
+        this.checkoutResult.set(res);
+      },
+      error: (err) =>
+        this.checkoutError.set(err?.message ?? 'Checkout failed'),
+    });
+  }
+>>>>>>> Stashed changes
 
 
 
