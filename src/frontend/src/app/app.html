@@ -1,30 +1,42 @@
-<h1>SWE-481 Project Ph2</h1>
+<header class="app-header">
+  <img class="app-logo" src="/favicon.ico" alt="PLOT BOX logo" />
 
-<p>Check the Frontend (Angular) communicating with Backend (Spring Boot)</p>
+  <div class="app-title">
+    <h1>SWE-481 Project Phase 2</h1>
+    <p>Check the Frontend (Angular) communicating with Backend (Spring Boot)</p>
+  </div>
+</header>
 
-<button (click)="pingBackend()">Ping Backend Health API</button>
+<section class="api-stack">
 
-<div class="Health-card">
-  <h2>Ping Backend Health API</h2>
-  <button (click)="pingBackend()">
-    Activate
-  </button>
-</div>
+  <div class="api-box">
+    <h2>Star Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="pingBackend()">Activate</button>
+    </div>
+  </div>
+
+  <div class="api-box">
+    <h2>Genre Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="pingBackend()">Activate</button>
+    </div>
+  </div>
 
 <div class="Star-card">
   <h2>Star Service</h2>
-  <button (click)="pingBackend()">
-    Activate
-  </button>
+
+  <div class="Star-buttons">
+    <button (click)="starGet()">Star Details</button>
+    <button (click)="starsOfMovieGet()">Stars of a movie</button>
+    <button (click)="moviesOfStarGet()">movies of a star</button>
+  </div>
 </div>
 
 <div class="Genre-card">
   <h2>Genre Service</h2>
-  <button (click)="pingBackend()">
-    Activate
-  </button>
-</div>
 
+<<<<<<< HEAD
 <div class="Cart-card">
   <h2>Cart Service</h2>
 
@@ -73,18 +85,67 @@
       <button class="btn" (click)="movieGetById()">Movie details</button>
     </div>
 >>>>>>> Stashed changes
+=======
+  <div class="Genre-buttons">
+    <button (click)="allGenresGet()">All Genres</button>
+>>>>>>> main
   </div>
 </div>
 
+  <div class="api-box">
+    <h2>Cart Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="cartGet()">View Cart</button>
+      <button class="btn" (click)="cartAdd()">Add Item</button>
+      <button class="btn" (click)="cartUpdate()">Update Quantity</button>
+      <button class="btn" (click)="cartDelete()">Delete Item</button>
+    </div>
+  </div>
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
+=======
+  <div class="api-box">
+    <h2>Movie Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="movieSearch()">Search</button>
+      <button class="btn" (click)="movieBrowseGenre()">BROWSE BY GENRE</button>
+      <button class="btn" (click)="movieBrowseFirstLetter()">Browse by first letter</button>
+      <button class="btn" (click)="movieGetById()">Get movie by ID</button>
+    </div>
+  </div>
+
+
+  <div class="api-box">
+    <h2>Auth Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="authRegister()">Register</button> 
+      <button class="btn" (click)="authLogin()">Login</button> 
+      <button class="btn" (click)="authLogout()">Logout</button> 
+    </div>
+  </div>
+
+
+  <div class="api-box">
+    <h2>Checkout Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="doCheckout()">Checkout</button> 
+    </div>
+  </div>
+
+</section>
+>>>>>>> main
 
 
 @if (result()) {
-<pre>{{ result() | json }}</pre>
+  <div class="output-box">
+    <h3>Result</h3>
+    <pre>{{ result() | json }}</pre>
+  </div>
 }
 
 @if (error()) {
+<<<<<<< HEAD
 <p style="color:red">{{ error() }}</p>
 =======
   <div class="api-box">
@@ -116,10 +177,13 @@
 @if (error()) {
 <p class="err">{{ error() }}</p>
 >>>>>>> Stashed changes
+=======
+  <p class="err">{{ error() }}</p>
+>>>>>>> main
 }
 
-<!-- Cart output -->
 @if (cartResult()) {
+<<<<<<< HEAD
 <<<<<<< Updated upstream
 <h3>Cart Result</h3>
 <pre>{{ cartResult() | json }}</pre>
@@ -155,6 +219,34 @@
 @if (checkoutError()) {
 <p style="color:red">{{ checkoutError() }}</p>
 >>>>>>> Stashed changes
+=======
+  <div class="output-box">
+    <h3>Cart Result</h3>
+    <pre>{{ cartResult() | json }}</pre>
+  </div>
+}
+
+@if (cartError()) {
+  <p class="err">{{ cartError() }}</p>
+}
+
+@if (authResult()) {
+  <h3>Auth Result</h3>
+  <pre>{{ authResult() | json }}</pre>
+}
+
+@if (authError()) {
+  <p style="color:red">{{ authError() }}</p>
+}
+
+@if (checkoutResult()) {
+  <h3>Checkout Result</h3>
+  <pre>{{ checkoutResult() | json }}</pre>
+}
+
+@if (checkoutError()) {
+  <p style="color:red">{{ checkoutError() }}</p>
+>>>>>>> main
 }
 
 
