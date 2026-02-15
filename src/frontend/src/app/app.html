@@ -55,16 +55,25 @@
 
   <div class="Movie-card">
     <h2>Movie Service</h2>
+<<<<<<< Updated upstream
 
     <div class="movie-buttons">
       <button (click)="movieSearch()">SEARCH</button>
       <button (click)="movieBrowseGenre()">BROWSE BY GENRE</button>
       <button (click)="movieBrowseFirstLetter()">BROWSE BY FIRST LETTER</button>
       <button (click)="movieGetById()">GET MOVIE BY ID</button>
+=======
+    <div class="btn-row">
+      <button class="btn" (click)="movieSearch()">Search</button>
+      <button class="btn" (click)="movieBrowseGenre()">BROWSE BY GENRE</button>
+      <button class="btn" (click)="movieBrowseFirstLetter()">Browse by first letter</button>
+      <button class="btn" (click)="movieGetById()">Movie details</button>
+>>>>>>> Stashed changes
     </div>
   </div>
 
 
+<<<<<<< Updated upstream
 
 
   @if (result()) {
@@ -86,6 +95,66 @@
   @if (cartError()) {
   <p style="color:red">{{ cartError() }}</p>
   }
+=======
+  <div class="api-box">
+    <h2>Auth Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="authLogin()">Login</button>
+      <button class="btn" (click)="authLogout()">Logout</button>
+    </div>
+  </div>
+
+
+  <div class="api-box">
+    <h2>Checkout Service</h2>
+    <div class="btn-row">
+      <button class="btn" (click)="doCheckout()">Checkout</button>
+    </div>
+  </div>
+
+</section>
+
+
+@if (result()) {
+<div class="output-box">
+  <h3>Result</h3>
+  <pre>{{ result() | json }}</pre>
+</div>
+}
+
+@if (error()) {
+<p class="err">{{ error() }}</p>
+}
+
+@if (cartResult()) {
+<div class="output-box">
+  <h3>Cart Result</h3>
+  <pre>{{ cartResult() | json }}</pre>
+</div>
+}
+
+@if (cartError()) {
+<p class="err">{{ cartError() }}</p>
+}
+
+@if (authResult()) {
+<h3>Auth Result</h3>
+<pre>{{ authResult() | json }}</pre>
+}
+
+@if (authError()) {
+<p style="color:red">{{ authError() }}</p>
+}
+
+@if (checkoutResult()) {
+<h3>Checkout Result</h3>
+<pre>{{ checkoutResult() | json }}</pre>
+}
+
+@if (checkoutError()) {
+<p style="color:red">{{ checkoutError() }}</p>
+}
+>>>>>>> Stashed changes
 
 
   <!-- Movie output -->
@@ -443,8 +512,16 @@
 <router-outlet />
 !- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
 <!- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<<<<<<< Updated upstream
   <!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
   <!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
   <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
   <!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
   <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+=======
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+>>>>>>> Stashed changes
