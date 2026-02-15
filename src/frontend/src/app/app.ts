@@ -233,6 +233,7 @@ export class App {
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
   // ================= AUTH APIs =================
 
@@ -526,6 +527,57 @@ authRegister() {
   private readonly dummyCardNumber = '1211111111111111';
   private readonly dummyExpiration = '2030-12-31';
 
+=======
+  // ================= AUTH APIs =================
+
+  authResult = signal<AuthDto | null>(null);
+  authError = signal<string | null>(null);
+
+  private readonly dummyEmail = 'test@uci.edu';
+  private readonly dummyPassword = 'test123';
+
+  authLogin() {
+    this.authResult.set(null);
+    this.authError.set(null);
+
+    this.auth.login({
+      email: this.dummyEmail,
+      password: this.dummyPassword
+    }).subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/auth/login');
+        this.authResult.set(res);
+      },
+      error: (err) =>
+        this.authError.set(err?.message ?? 'Auth login failed'),
+    });
+  }
+
+  authLogout() {
+    this.authResult.set(null);
+    this.authError.set(null);
+
+    this.auth.logout().subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/auth/logout');
+        this.authResult.set(res);
+      },
+      error: (err) =>
+        this.authError.set(err?.message ?? 'Auth logout failed'),
+    });
+  }
+  // ================= CHECKOUT APIs =================
+
+  checkoutResult = signal<CheckoutDto | null>(null);
+  checkoutError = signal<string | null>(null);
+
+  // Dummy data (Phase 2)
+  private readonly dummyFirstName = 'Jana';
+  private readonly dummyLastName = 'Alshreef';
+  private readonly dummyCardNumber = '1211111111111111';
+  private readonly dummyExpiration = '2030-12-31';
+
+>>>>>>> Stashed changes
   doCheckout() {
     this.checkoutResult.set(null);
     this.checkoutError.set(null);
