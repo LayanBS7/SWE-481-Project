@@ -232,6 +232,7 @@ export class App {
   }
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
   // ================= AUTH APIs =================
 
@@ -392,6 +393,20 @@ authError = signal<string | null>(null);
   });
 }
 =======
+=======
+  // ================= AUTH APIs =================
+
+  authResult = signal<AuthDto | null>(null);
+  authError = signal<string | null>(null);
+
+  private readonly dummyEmail = 'test@uci.edu';
+  private readonly dummyPassword = 'test123';
+
+  authLogin() {
+    this.authResult.set(null);
+    this.authError.set(null);
+
+>>>>>>> Stashed changes
     this.auth.login({
       email: this.dummyEmail,
       password: this.dummyPassword
@@ -404,12 +419,16 @@ authError = signal<string | null>(null);
         this.authError.set(err?.message ?? 'Auth login failed'),
     });
   }
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
   authLogout() {
     this.authResult.set(null);
     this.authError.set(null);
 
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
   this.auth.logout().subscribe({
     next: (res: LogoutResponseDto) => {
@@ -443,6 +462,46 @@ authRegister() {
       this.authError.set(err?.message ?? 'Auth register failed'),
   });
 }
+=======
+    this.auth.logout().subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/auth/logout');
+        this.authResult.set(res);
+      },
+      error: (err) =>
+        this.authError.set(err?.message ?? 'Auth logout failed'),
+    });
+  }
+  // ================= CHECKOUT APIs =================
+
+  checkoutResult = signal<CheckoutDto | null>(null);
+  checkoutError = signal<string | null>(null);
+
+  // Dummy data (Phase 2)
+  private readonly dummyFirstName = 'Jana';
+  private readonly dummyLastName = 'Alshreef';
+  private readonly dummyCardNumber = '1211111111111111';
+  private readonly dummyExpiration = '2030-12-31';
+
+  doCheckout() {
+    this.checkoutResult.set(null);
+    this.checkoutError.set(null);
+
+    this.checkout.checkout({
+      firstName: this.dummyFirstName,
+      lastName: this.dummyLastName,
+      cardNumber: this.dummyCardNumber,
+      expiration: this.dummyExpiration,
+    }).subscribe({
+      next: (res) => {
+        alert('Successfully reached POST /api/checkout');
+        this.checkoutResult.set(res);
+      },
+      error: (err) =>
+        this.checkoutError.set(err?.message ?? 'Checkout failed'),
+    });
+  }
+>>>>>>> Stashed changes
 
 // ================= CHECKOUT APIs =================
 =======
