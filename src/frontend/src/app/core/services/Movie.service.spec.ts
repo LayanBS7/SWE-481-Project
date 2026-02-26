@@ -47,11 +47,68 @@ describe('MovieService', () => {
         };
 
         service.searchMovies().subscribe(response => {
+
+            //  1. CONNECTION - verified by httpMock below (correct URL + method)
+
+            //  2. RESPONSE KEYS - check that all expected keys exist
+            expect(response.page).toBeDefined();
+            expect(response.pageSize).toBeDefined();
+            expect(response.totalResults).toBeDefined();
+            expect(response.totalPages).toBeDefined();
+            expect(response.hasPrev).toBeDefined();
+            expect(response.hasNext).toBeDefined();
+            expect(response.movies).toBeDefined();
+
+            //  3. MOVIE OBJECT KEYS - check keys exist on each movie
+            const movie = response.movies[0];
+            expect(movie.id).toBeDefined();
+            expect(movie.title).toBeDefined();
+            expect(movie.year).toBeDefined();
+            expect(movie.director).toBeDefined();
+            expect(movie.rating).toBeDefined();
+            expect(movie.genres).toBeDefined();
+            expect(movie.stars).toBeDefined();
+            expect(movie.genres[0].id).toBeDefined();
+            expect(movie.genres[0].name).toBeDefined();
+            expect(movie.stars[0].id).toBeDefined();
+            expect(movie.stars[0].name).toBeDefined();
+            expect(movie.stars[0].birthYear).toBeDefined();
+
+            //  4. VALUES - check actual values are correct
             expect(response.totalResults).toBe(1);
             expect(response.movies.length).toBe(1);
-            expect(response.movies[0].title).toBe('25th Hour');
+            expect(movie.title).toBe('25th Hour');
+            expect(movie.year).toBe(2002);
+            expect(movie.director).toBe('Spike Lee');
+            expect(movie.rating).toBe(4.3);
+            expect(movie.genres[0].name).toBe('Drama');
+            expect(movie.stars[0].name).toBe('Edward Norton');
+
+            //  5. TYPES - check each field has the correct data type
+            expect(typeof response.page).toBe('number');
+            expect(typeof response.pageSize).toBe('number');
+            expect(typeof response.totalResults).toBe('number');
+            expect(typeof response.totalPages).toBe('number');
+            expect(typeof response.hasPrev).toBe('boolean');
+            expect(typeof response.hasNext).toBe('boolean');
+            expect(Array.isArray(response.movies)).toBe(true);
+
+            expect(typeof movie.id).toBe('string');
+            expect(typeof movie.title).toBe('string');
+            expect(typeof movie.year).toBe('number');
+            expect(typeof movie.director).toBe('string');
+            expect(typeof movie.rating).toBe('number');
+            expect(Array.isArray(movie.genres)).toBe(true);
+            expect(Array.isArray(movie.stars)).toBe(true);
+
+            expect(typeof movie.genres[0].id).toBe('number');
+            expect(typeof movie.genres[0].name).toBe('string');
+            expect(typeof movie.stars[0].id).toBe('string');
+            expect(typeof movie.stars[0].name).toBe('string');
+            expect(typeof movie.stars[0].birthYear).toBe('number');
         });
 
+        //  1. CONNECTION - correct URL, params, and HTTP method
         const req = httpMock.expectOne(
             req => req.url === `${baseUrl}/api/movies/search`
                 && req.params.get('page') === '1'
@@ -93,10 +150,48 @@ describe('MovieService', () => {
 
         service.searchMovies('', undefined, 'Richard Linklater', 'Ethan Hawke', 2, 10)
             .subscribe(response => {
+
+                //  2. RESPONSE KEYS
+                expect(response.page).toBeDefined();
+                expect(response.pageSize).toBeDefined();
+                expect(response.totalResults).toBeDefined();
+                expect(response.movies).toBeDefined();
+
+                //  3. MOVIE OBJECT KEYS
+                response.movies.forEach(movie => {
+                    expect(movie.id).toBeDefined();
+                    expect(movie.title).toBeDefined();
+                    expect(movie.year).toBeDefined();
+                    expect(movie.director).toBeDefined();
+                    expect(movie.rating).toBeDefined();
+                    expect(movie.genres).toBeDefined();
+                    expect(movie.stars).toBeDefined();
+                });
+
+                //  4. VALUES
                 expect(response.movies[0].director).toBe('Richard Linklater');
+                expect(response.movies[1].director).toBe('Richard Linklater');
                 expect(response.page).toBe(2);
+                expect(response.totalResults).toBe(2);
+
+                //  5. TYPES
+                expect(typeof response.page).toBe('number');
+                expect(typeof response.pageSize).toBe('number');
+                expect(typeof response.totalResults).toBe('number');
+                expect(Array.isArray(response.movies)).toBe(true);
+
+                response.movies.forEach(movie => {
+                    expect(typeof movie.id).toBe('string');
+                    expect(typeof movie.title).toBe('string');
+                    expect(typeof movie.year).toBe('number');
+                    expect(typeof movie.director).toBe('string');
+                    expect(typeof movie.rating).toBe('number');
+                    expect(Array.isArray(movie.genres)).toBe(true);
+                    expect(Array.isArray(movie.stars)).toBe(true);
+                });
             });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(
             req => req.url === `${baseUrl}/api/movies/search`
                 && req.params.get('director') === 'Richard Linklater'
@@ -132,10 +227,48 @@ describe('MovieService', () => {
         };
 
         service.browseMoviesByGenre(1).subscribe(response => {
-            expect(response.movies[0].title).toBe('Zodiac');
-            expect(response.movies[0].genres[0].name).toBe('Crime');
+
+            //  2. RESPONSE KEYS
+            expect(response.page).toBeDefined();
+            expect(response.pageSize).toBeDefined();
+            expect(response.totalResults).toBeDefined();
+            expect(response.movies).toBeDefined();
+
+            //  3. MOVIE OBJECT KEYS
+            const movie = response.movies[0];
+            expect(movie.id).toBeDefined();
+            expect(movie.title).toBeDefined();
+            expect(movie.year).toBeDefined();
+            expect(movie.director).toBeDefined();
+            expect(movie.rating).toBeDefined();
+            expect(movie.genres).toBeDefined();
+            expect(movie.stars).toBeDefined();
+            expect(movie.genres[0].id).toBeDefined();
+            expect(movie.genres[0].name).toBeDefined();
+
+            //  4. VALUES
+            expect(movie.title).toBe('Zodiac');
+            expect(movie.genres[0].name).toBe('Crime');
+            expect(response.page).toBe(1);
+
+            //  5. TYPES
+            expect(typeof response.page).toBe('number');
+            expect(typeof response.pageSize).toBe('number');
+            expect(typeof response.totalResults).toBe('number');
+            expect(Array.isArray(response.movies)).toBe(true);
+
+            expect(typeof movie.id).toBe('string');
+            expect(typeof movie.title).toBe('string');
+            expect(typeof movie.year).toBe('number');
+            expect(typeof movie.director).toBe('string');
+            expect(typeof movie.rating).toBe('number');
+            expect(Array.isArray(movie.genres)).toBe(true);
+            expect(Array.isArray(movie.stars)).toBe(true);
+            expect(typeof movie.genres[0].id).toBe('number');
+            expect(typeof movie.genres[0].name).toBe('string');
         });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(
             req => req.url === `${baseUrl}/api/movies/browseByGenre`
                 && req.params.get('genreId') === '1'
@@ -158,11 +291,33 @@ describe('MovieService', () => {
         };
 
         service.browseMoviesByGenre(2, 3, 5).subscribe(response => {
+
+            //  2. RESPONSE KEYS
+            expect(response.page).toBeDefined();
+            expect(response.pageSize).toBeDefined();
+            expect(response.totalResults).toBeDefined();
+            expect(response.totalPages).toBeDefined();
+            expect(response.hasPrev).toBeDefined();
+            expect(response.hasNext).toBeDefined();
+            expect(response.movies).toBeDefined();
+
+            //  4. VALUES
             expect(response.page).toBe(3);
             expect(response.hasPrev).toBe(true);
             expect(response.hasNext).toBe(false);
+            expect(response.totalResults).toBe(15);
+
+            //  5. TYPES
+            expect(typeof response.page).toBe('number');
+            expect(typeof response.pageSize).toBe('number');
+            expect(typeof response.totalResults).toBe('number');
+            expect(typeof response.totalPages).toBe('number');
+            expect(typeof response.hasPrev).toBe('boolean');
+            expect(typeof response.hasNext).toBe('boolean');
+            expect(Array.isArray(response.movies)).toBe(true);
         });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(
             req => req.url === `${baseUrl}/api/movies/browseByGenre`
                 && req.params.get('genreId') === '2'
@@ -206,15 +361,101 @@ describe('MovieService', () => {
         };
 
         service.browseMoviesByFirstLetter('A').subscribe(response => {
+
+            //  2. RESPONSE KEYS
+            expect(response.page).toBeDefined();
+            expect(response.pageSize).toBeDefined();
+            expect(response.totalResults).toBeDefined();
+            expect(response.movies).toBeDefined();
+
+            //  3. MOVIE OBJECT KEYS
+            response.movies.forEach(movie => {
+                expect(movie.id).toBeDefined();
+                expect(movie.title).toBeDefined();
+                expect(movie.year).toBeDefined();
+                expect(movie.director).toBeDefined();
+                expect(movie.rating).toBeDefined();
+                expect(movie.genres).toBeDefined();
+                expect(movie.stars).toBeDefined();
+            });
+
+            //  4. VALUES
             expect(response.movies[0].title).toBe('A Scanner Darkly');
             expect(response.movies.every(m => m.title.startsWith('A'))).toBe(true);
+            expect(response.totalResults).toBe(2);
+
+            //  5. TYPES
+            expect(typeof response.page).toBe('number');
+            expect(typeof response.pageSize).toBe('number');
+            expect(typeof response.totalResults).toBe('number');
+            expect(Array.isArray(response.movies)).toBe(true);
+
+            response.movies.forEach(movie => {
+                expect(typeof movie.id).toBe('string');
+                expect(typeof movie.title).toBe('string');
+                expect(typeof movie.year).toBe('number');
+                expect(typeof movie.director).toBe('string');
+                expect(typeof movie.rating).toBe('number');
+                expect(Array.isArray(movie.genres)).toBe(true);
+                expect(Array.isArray(movie.stars)).toBe(true);
+                expect(typeof movie.genres[0].id).toBe('number');
+                expect(typeof movie.genres[0].name).toBe('string');
+                expect(typeof movie.stars[0].id).toBe('string');
+                expect(typeof movie.stars[0].name).toBe('string');
+                expect(typeof movie.stars[0].birthYear).toBe('number');
+            });
         });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(
             req => req.url === `${baseUrl}/api/movies/browseByFirstLetter`
                 && req.params.get('startsWith') === 'A'
                 && req.params.get('page') === '1'
                 && req.params.get('pageSize') === '20'
+        );
+        expect(req.request.method).toBe('GET');
+        req.flush(mockResponse);
+    });
+
+    it('should browse movies by first letter with custom pagination', () => {
+        const mockResponse = {
+            page: 2,
+            pageSize: 5,
+            totalResults: 10,
+            totalPages: 2,
+            hasPrev: true,
+            hasNext: false,
+            movies: []
+        };
+
+        service.browseMoviesByFirstLetter('B', 2, 5).subscribe(response => {
+
+            //  2. RESPONSE KEYS
+            expect(response.page).toBeDefined();
+            expect(response.pageSize).toBeDefined();
+            expect(response.hasPrev).toBeDefined();
+            expect(response.hasNext).toBeDefined();
+
+            //  4. VALUES
+            expect(response.page).toBe(2);
+            expect(response.pageSize).toBe(5);
+            expect(response.hasPrev).toBe(true);
+            expect(response.hasNext).toBe(false);
+
+            //  5. TYPES
+            expect(typeof response.page).toBe('number');
+            expect(typeof response.pageSize).toBe('number');
+            expect(typeof response.hasPrev).toBe('boolean');
+            expect(typeof response.hasNext).toBe('boolean');
+            expect(Array.isArray(response.movies)).toBe(true);
+        });
+
+        //  1. CONNECTION
+        const req = httpMock.expectOne(
+            req => req.url === `${baseUrl}/api/movies/browseByFirstLetter`
+                && req.params.get('startsWith') === 'B'
+                && req.params.get('page') === '2'
+                && req.params.get('pageSize') === '5'
         );
         expect(req.request.method).toBe('GET');
         req.flush(mockResponse);
@@ -240,6 +481,24 @@ describe('MovieService', () => {
         };
 
         service.getMovieById('tt999').subscribe(movie => {
+
+            //  2. RESPONSE KEYS
+            expect(movie.id).toBeDefined();
+            expect(movie.title).toBeDefined();
+            expect(movie.year).toBeDefined();
+            expect(movie.director).toBeDefined();
+            expect(movie.rating).toBeDefined();
+            expect(movie.genres).toBeDefined();
+            expect(movie.stars).toBeDefined();
+
+            //  3. NESTED OBJECT KEYS
+            expect(movie.genres[0].id).toBeDefined();
+            expect(movie.genres[0].name).toBeDefined();
+            expect(movie.stars[0].id).toBeDefined();
+            expect(movie.stars[0].name).toBeDefined();
+            expect(movie.stars[0].birthYear).toBeDefined();
+
+            //  4. VALUES
             expect(movie.id).toBe('tt999');
             expect(movie.title).toBe('Study');
             expect(movie.director).toBe('Layan');
@@ -247,8 +506,24 @@ describe('MovieService', () => {
             expect(movie.genres.length).toBe(2);
             expect(movie.stars.length).toBe(2);
             expect(movie.stars[0].name).toBe('Tom Hanks');
+
+            //  5. TYPES
+            expect(typeof movie.id).toBe('string');
+            expect(typeof movie.title).toBe('string');
+            expect(typeof movie.year).toBe('number');
+            expect(typeof movie.director).toBe('string');
+            expect(typeof movie.rating).toBe('number');
+            expect(Array.isArray(movie.genres)).toBe(true);
+            expect(Array.isArray(movie.stars)).toBe(true);
+
+            expect(typeof movie.genres[0].id).toBe('number');
+            expect(typeof movie.genres[0].name).toBe('string');
+            expect(typeof movie.stars[0].id).toBe('string');
+            expect(typeof movie.stars[0].name).toBe('string');
+            expect(typeof movie.stars[0].birthYear).toBe('number');
         });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(`${baseUrl}/api/movies/tt999`);
         expect(req.request.method).toBe('GET');
         req.flush(mockMovie);
@@ -258,11 +533,22 @@ describe('MovieService', () => {
         service.getMovieById('tt000').subscribe({
             next: () => { throw new Error('Expected an error, but got a response'); },
             error: (error) => {
+
+                //  2. ERROR RESPONSE KEYS
+                expect(error.status).toBeDefined();
+                expect(error.statusText).toBeDefined();
+
+                //  4. ERROR VALUES
                 expect(error.status).toBe(404);
                 expect(error.statusText).toBe('Not Found');
+
+                //  5. TYPES
+                expect(typeof error.status).toBe('number');
+                expect(typeof error.statusText).toBe('string');
             }
         });
 
+        //  1. CONNECTION
         const req = httpMock.expectOne(`${baseUrl}/api/movies/tt000`);
         expect(req.request.method).toBe('GET');
         req.flush('Movie not found', { status: 404, statusText: 'Not Found' });
