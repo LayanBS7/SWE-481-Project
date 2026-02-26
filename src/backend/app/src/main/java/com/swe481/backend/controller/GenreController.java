@@ -1,9 +1,9 @@
 package com.swe481.backend.controller;
 import com.swe481.backend.model.Genre;
-import com.swe481.backend.model.Movie;
+
 import com.swe481.backend.service.serviceInterface.GenreService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -19,8 +19,8 @@ public class GenreController {
     }
 
     @GetMapping("/genres")
-    public List<Genre> getAllGenres(){
-        return genreService.getAllGenres();
+    public ResponseEntity<List<Genre>> getAllGenres(){
+        return ResponseEntity.ok(genreService.getAllGenres());
     }
 
 }
