@@ -1,32 +1,18 @@
-<!-- =========================
-     Home Page Container
-========================= -->
 <div class="container my-4">
 
-  <!-- =========================
-       Page Title
-  ========================= -->
   <h2 class="text-center fw-bold mb-1">IMDB Movie Store</h2>
 
-  <!-- =========================
-       Navigation Links
-  ========================= -->
   <nav class="mb-4">
     <a class="me-3" routerLink="/home">Home</a>
     <a class="me-3" routerLink="/cart">Cart</a>
     <a routerLink="/logout">Logout</a>
   </nav>
 
-  <!-- =========================
-       Search Section (Home does NOT show results)
-       It only navigates to /movies with query params
-  ========================= -->
   <div class="card shadow-sm mb-4">
     <div class="card-body">
 
       <h5 class="fw-bold mb-3">Search Movies</h5>
 
-      <!-- Search Inputs Row -->
       <div class="row g-3 align-items-end">
 
         <!-- Title -->
@@ -57,15 +43,19 @@
                  [(ngModel)]="filters.star" />
         </div>
 
-        <!-- Buttons -->
+        <!-- Search Button -->
         <div class="col-md-1 d-grid">
-          <button class="btn btn-primary" (click)="goToSearchResults()">Search</button>
+          <button class="btn btn-primary" (click)="goToSearchResults()">
+            Search
+          </button>
         </div>
 
+        <!-- Clear Button -->
         <div class="col-md-2 d-grid">
-          <button class="btn btn-outline-secondary" (click)="onClear()">Clear</button>
+          <button class="btn btn-outline-secondary" (click)="onClear()">
+            Clear
+          </button>
         </div>
-
       </div>
 
       <small class="text-muted d-block mt-2">
@@ -75,11 +65,10 @@
     </div>
   </div>
 
-  <!-- =========================
+  <!-- 
        Browse by Genre
-       Buttons are generated from mock response (genres[])
-       Clicking navigates to /movies?genre=...
-  ========================= -->
+       Navigate to /movies/genre/:id
+   -->
   <h6 class="fw-bold mb-2">Browse by Genre</h6>
   <div class="d-flex flex-wrap gap-2 mb-4">
     <button *ngFor="let g of genres"
@@ -90,9 +79,7 @@
   </div>
 
   <!-- =========================
-       Browse by Title (0-9, A-Z)
-       Buttons are generated from mock response (titleFilters[])
-       Clicking navigates to /movies?startsWith=...
+       Browse by Title
   ========================= -->
   <h6 class="fw-bold mb-2">Browse by Title</h6>
   <div class="d-flex flex-wrap gap-2">

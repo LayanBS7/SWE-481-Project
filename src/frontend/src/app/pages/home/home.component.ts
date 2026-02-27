@@ -1,22 +1,9 @@
-/* =========================
-   Angular Core Imports
-========================= */
 import { Component, OnInit } from '@angular/core';
-
-/* =========================
-   Angular Modules
-   - CommonModule: *ngFor, *ngIf
-   - FormsModule: [(ngModel)]
-   - RouterModule: routerLink
-========================= */
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 
-/* =========================
-   Custom Type: TitleFilter
-   (A–Z or 0–9) used for browsing by first character
-========================= */
+
 type TitleFilter = string;
 
 @Component({
@@ -28,16 +15,13 @@ type TitleFilter = string;
 })
 export class HomeComponent implements OnInit {
 
-  /* =========================
-     Constructor: Router Injection
-     We only navigate from Home → /movies
-  ========================= */
+  /*
+     Router Injection
+     Used to navigate from Home → Browse/Search pages
+ */
   constructor(private router: Router) {}
 
-  /* =========================
-     UI Model: Search Filters
-     Stored locally in Home page only
-  ========================= */
+  
   filters = {
     title: '',
     year: '',
@@ -45,19 +29,17 @@ export class HomeComponent implements OnInit {
     star: ''
   };
 
-  /* =========================
+  /* 
      Data shown in UI
-     IMPORTANT: Not hard-coded directly.
-     They will be loaded from mock response below.
-  ========================= */
+     Loaded from mock response (simulated DB/API)
+   */
   genres: string[] = [];
   titleFilters: TitleFilter[] = [];
 
-  /* =========================
-     Mock Response (Simulated API/DB)
-     This represents what we expect to receive later
-     from backend/service (Phase 4 integration).
-  ========================= */
+  /* 
+     Mock Response (Simulated DB/API)
+     We "map" it in ngOnInit instead of hard-coding UI arrays directly.
+   */
   private readonly mockHomeResponse: {
     genres: string[];
     titleFilters: TitleFilter[];
@@ -69,65 +51,83 @@ export class HomeComponent implements OnInit {
       'Thriller','War','Western'
     ],
     titleFilters: [
-      // 0–9
       ...Array.from({ length: 10 }, (_, i) => String(i)),
-      // A–Z
       ...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)),
     ]
   };
 
-  /* =========================
-     Lifecycle: ngOnInit
-     "Maps" mock response into UI variables
-  ========================= */
+  /* 
+     Genre Mapping (Name → ID)
+   */
+  private readonly genreNameToId: Record<string, number> = {
+    Action: 2,
+    Adult: 3,
+    Adventure: 4,
+    Animation: 5,
+    Biography: 6,
+    Comedy: 7,
+    Crime: 8,
+    Documentary: 9,
+    Drama: 10,
+    Family: 11,
+    Fantasy: 12,
+    History: 13,
+    Horror: 14,
+    Music: 15,
+    Musical: 16,
+    Mystery: 17,
+    'Reality-TV': 18,
+    Romance: 19,
+    'Sci-Fi': 20,
+    Sport: 21,
+    Thriller: 22,
+    War: 23,
+    Western: 24
+  };
+
+  
   ngOnInit(): void {
     this.genres = [...this.mockHomeResponse.genres];
     this.titleFilters = [...this.mockHomeResponse.titleFilters];
   }
 
-  /* =========================
-     🔎 Search Navigation
-     Builds query params from filled fields only
-     Then navigates to /movies
-  ========================= */
-  goToSearchResults(): void {
-    const queryParams: Record<string, string> = {};
+  
+  goToSearchResults() {
+  const queryParams: any = {};
 
-    const title = this.filters.title.trim();
-    const year = this.filters.year.trim();
-    const director = this.filters.director.trim();
-    const star = this.filters.star.trim();
+  if (this.filters.title.trim()) queryParams.title = this.filters.title.trim();
+  if (this.filters.year.trim()) queryParams.year = this.filters.year.trim();
+  if (this.filters.director.trim()) queryParams.director = this.filters.director.trim();
 
-    if (title) queryParams['title'] = title;
-    if (year) queryParams['year'] = year;
-    if (director) queryParams['director'] = director;
+  // IMPORTANT: use star (not starName) if the Search page expects 'star'
+  if (this.filters.star.trim()) queryParams.star = this.filters.star.trim();
 
-    // IMPORTANT: use starName (matches backend parameter)
-    if (star) queryParams['starName'] = star;
+  // go to SEARCH page route (change it to your real route)
+  this.router.navigate(['/movies/search'], { queryParams });
+}
 
-    this.router.navigate(['/movies'], { queryParams });
-  }
-
-  /* =========================
-     🧹 Clear Filters (UI Only)
-  ========================= */
+  
   onClear(): void {
     this.filters = { title: '', year: '', director: '', star: '' };
   }
 
-  /* =========================
-     🎭 Browse by Genre
-     Navigates to /movies?genre=<GenreName>
-  ========================= */
+  
   goToBrowseGenre(genreName: string): void {
-    this.router.navigate(['/movies'], { queryParams: { genre: genreName } });
+    const genreId = this.genreNameToId[genreName];
+
+    // If mapping missing, fall back to browse all
+    if (!genreId) {
+      this.router.navigate(['/movies']);
+      return;
+    }
+
+    this.router.navigate(['/movies/genre', genreId], {
+      queryParams: { genreName }
+    });
   }
 
-  /* =========================
-     🔠 Browse by Title
-     Navigates to /movies?startsWith=<A|B|0...>
-  ========================= */
+  
   goToBrowseTitle(startsWith: TitleFilter): void {
-    this.router.navigate(['/movies'], { queryParams: { startsWith } });
+    this.router.navigate(['/movies']);
   }
 }
