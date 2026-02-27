@@ -98,11 +98,8 @@ export class HomeComponent implements OnInit {
   if (this.filters.title.trim()) queryParams.title = this.filters.title.trim();
   if (this.filters.year.trim()) queryParams.year = this.filters.year.trim();
   if (this.filters.director.trim()) queryParams.director = this.filters.director.trim();
-
-  // IMPORTANT: use star (not starName) if the Search page expects 'star'
   if (this.filters.star.trim()) queryParams.star = this.filters.star.trim();
 
-  // go to SEARCH page route (change it to your real route)
   this.router.navigate(['/movies/search'], { queryParams });
 }
 
@@ -127,7 +124,7 @@ export class HomeComponent implements OnInit {
   }
 
   
-  goToBrowseTitle(startsWith: TitleFilter): void {
-    this.router.navigate(['/movies']);
-  }
+  goToBrowseTitle(startsWith: string): void {
+  this.router.navigate(['/movies'], { queryParams: { letter: startsWith } });
+}
 }
