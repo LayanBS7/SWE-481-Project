@@ -504,3 +504,36 @@ test('E2E: Checkout fails with invalid card', async ({ page }) => {
   await expect(page.getByTestId('checkout-error'))
     .toContainText('card information');
 });
+test('E2E(Search Autocomplete): suggestions appear and selecting navigates to movie', async ({ page }) => {
+  await login(page);
+
+  await page.goto(`${FRONTEND_URL}/home`);
+
+  const titleInput = page.locator('input[name="title"]');
+
+  // اكتب 3 حروف عشان يشتغل autocomplete
+  await titleInput.fill('mel');
+
+
+  await page.waitForTimeout(500);
+
+  const suggestions = page.locator('.autocomplete-dropdown button');
+
+
+  await expect(suggestions.first()).toBeVisible();
+
+
+  const firstSuggestion = suggestions.first();
+
+  const text = await firstSuggestion.textContent();
+
+  await firstSuggestion.click();
+
+
+  await expect(page).toHaveURL(/\/movies\/.+/);
+
+
+  if (text) {
+    await expect(page.getByTestId('movie-title')).toContainText(text.trim());
+  }
+});
