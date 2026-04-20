@@ -511,7 +511,7 @@ test('E2E(Search Autocomplete): suggestions appear and selecting navigates to mo
 
   const titleInput = page.locator('input[name="title"]');
 
-  // اكتب 3 حروف عشان يشتغل autocomplete
+ 
   await titleInput.fill('mel');
 
 
