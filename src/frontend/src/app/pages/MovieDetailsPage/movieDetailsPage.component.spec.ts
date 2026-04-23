@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { of, throwError } from 'rxjs';
 
@@ -296,4 +296,54 @@ describe('MovieDetailsPageComponent', () => {
     expect(noStars).toBeTruthy();
     expect(noStars.textContent).toContain('No stars found.');
   });
+  it('should navigate back to search results with correct query params', async () => {
+  const routerMock = {
+    navigate: vi.fn(),
+  };
+
+  movieService.getMovieById.mockReturnValue(of(mockMovie));
+
+  await TestBed.configureTestingModule({
+    imports: [MovieDetailsPageComponent],
+    providers: [
+      { provide: MovieService, useValue: movieService },
+      { provide: CartService, useValue: cartService },
+      { provide: Router, useValue: routerMock },
+      {
+        provide: ActivatedRoute,
+        useValue: {
+          paramMap: of(convertToParamMap({ movieId: 'tt0413051' })),
+          snapshot: {
+            queryParamMap: convertToParamMap({
+              returnPage: '2',
+              title: 'mel',
+              year: '',
+              director: '',
+              star: '',
+            }),
+          },
+        },
+      },
+    ],
+  }).compileComponents();
+
+  fixture = TestBed.createComponent(MovieDetailsPageComponent);
+  component = fixture.componentInstance;
+  fixture.detectChanges();
+
+  component.backToMovies();
+
+  expect(routerMock.navigate).toHaveBeenCalledWith(
+    ['/movies/search'],
+    {
+      queryParams: {
+        page: '2',
+        title: 'mel',
+        year: null,
+        director: null,
+        star: null,
+      },
+    }
+  );
+});
 });
