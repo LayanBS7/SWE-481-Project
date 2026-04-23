@@ -1,7 +1,7 @@
 <div class="container my-4">
 
 
- <h2 class="text-center fw-bold mb-1">IMDB Movie Store</h2>
+ <h2 class="text-center fw-bold mb-1" data-testid="home-title" >IMDB Movie Store</h2>
 
 
  <div class="card shadow-sm mb-4">
@@ -25,19 +25,18 @@
            autocomplete="off" />
 
 
-        <div
- class="list-group position-absolute w-100 shadow-sm z-3"
- *ngIf="showSuggestions"
- style="top: 100%; left: 0;"
+    <div
+  class="list-group position-absolute w-100 shadow-sm z-3 autocomplete-dropdown"
+  *ngIf="showSuggestions"
 >
- <button
-   type="button"
-   class="list-group-item list-group-item-action"
-   *ngFor="let suggestion of titleSuggestions"
-   (click)="selectSuggestion(suggestion)"
- >
-   {{ suggestion.title }}
- </button>
+  <button
+    type="button"
+    class="list-group-item list-group-item-action"
+    *ngFor="let suggestion of titleSuggestions"
+    (click)="selectSuggestion(suggestion)"
+  >
+    {{ suggestion.title }}
+  </button>
 </div>
        </div>
 
@@ -47,7 +46,7 @@
          <input
            type="number"
            class="form-control"
-           placeholder="e.g. 1994"
+           placeholder=" e.g. 1994"
            [(ngModel)]="filters.year" />
          <div class="text-danger small mt-1" *ngIf="yearError">
            {{ yearError }}
