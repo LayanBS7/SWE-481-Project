@@ -61,9 +61,24 @@ ngOnInit(): void {
   const director = this.route.snapshot.queryParamMap.get('director');
   const star = this.route.snapshot.queryParamMap.get('star');
 
+  const page = this.route.snapshot.queryParamMap.get('page');
+  const pageSize = this.route.snapshot.queryParamMap.get('pageSize');
+  const letter = this.route.snapshot.queryParamMap.get('letter');
+
   if (from === 'genre' && genreId) {
     this.backLink = ['/movies/genre', genreId];
-    this.backQueryParams = genreName ? { genreName } : {};
+    this.backQueryParams = {
+      genreName: genreName || null,
+      page: page || 1,
+      pageSize: pageSize || 20
+    };
+  } else if (from === 'letter' && letter) {
+    this.backLink = ['/movies'];
+    this.backQueryParams = {
+      letter: letter,
+      page: page || 1,
+      pageSize: pageSize || 20
+    };
   } else if (returnPage || title || year || director || star) {
     this.backLink = ['/movies/search'];
     this.backQueryParams = {
@@ -72,6 +87,12 @@ ngOnInit(): void {
       year: year || null,
       director: director || null,
       star: star || null,
+    };
+  } else if (from === 'browse') {
+    this.backLink = ['/movies'];
+    this.backQueryParams = {
+      page: page || 1,
+      pageSize: pageSize || 20
     };
   }
 
