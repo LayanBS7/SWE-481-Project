@@ -296,19 +296,14 @@ describe('MovieDetailsPageComponent', () => {
     expect(noStars).toBeTruthy();
     expect(noStars.textContent).toContain('No stars found.');
   });
-  it('should navigate back to search results with correct query params', async () => {
-  const routerMock = {
-    navigate: vi.fn(),
-  };
-
+it('should navigate back to search results with correct query params', async () => {
   movieService.getMovieById.mockReturnValue(of(mockMovie));
 
   await TestBed.configureTestingModule({
-    imports: [MovieDetailsPageComponent],
+    imports: [MovieDetailsPageComponent, RouterTestingModule],
     providers: [
       { provide: MovieService, useValue: movieService },
       { provide: CartService, useValue: cartService },
-      { provide: Router, useValue: routerMock },
       {
         provide: ActivatedRoute,
         useValue: {
@@ -327,13 +322,16 @@ describe('MovieDetailsPageComponent', () => {
     ],
   }).compileComponents();
 
+  const router = TestBed.inject(Router);
+  const navigateSpy = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+
   fixture = TestBed.createComponent(MovieDetailsPageComponent);
   component = fixture.componentInstance;
   fixture.detectChanges();
 
   component.backToMovies();
 
-  expect(routerMock.navigate).toHaveBeenCalledWith(
+  expect(navigateSpy).toHaveBeenCalledWith(
     ['/movies/search'],
     {
       queryParams: {
