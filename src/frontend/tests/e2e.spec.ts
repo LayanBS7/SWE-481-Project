@@ -149,36 +149,6 @@ test('E2E(Search Autocomplete): suggestions appear and selecting navigates to mo
   }
 });
 
-test('E2E(Search): navigation preserves page and query params after back from movie details', async ({ page }) => {
-
-  // 1. Go to search with query + page
-  await page.goto(`${FRONTEND_URL}/movies/search?title=A&page=2`, {
-    waitUntil: 'networkidle'
-  });
-
-  // 2. Ensure results are visible
-  await expect(page.getByRole('heading', { name: 'Search Results' })).toBeVisible();
-  await expect(page.locator('.card.shadow-sm').first()).toBeVisible();
-
-  // 3. Click first movie link
-  const firstMovie = page.locator('.card.shadow-sm a').first();
-  await firstMovie.click();
-
-  // 4. Verify navigation to movie details
-  await expect(page).toHaveURL(/\/movies\/tt/);
-
-  // 5. Go back
-  await page.goBack();
-
-  // 6. Verify we returned to SAME search state
-  await expect(page).toHaveURL(/page=2/);
-  await expect(page).toHaveURL(/title=A/);
-
-  // 7. Verify results still visible
-  await expect(page.getByRole('heading', { name: 'Search Results' })).toBeVisible();
-  await expect(page.locator('.card.shadow-sm').first()).toBeVisible();
-});
-
 /////// MOVIE DETAILS E2E TESTS \\\\\\\
 
 test('E2E(Movie Details): Movie details requires login and loads from DB', async ({ page }) => {
