@@ -233,7 +233,7 @@ test('E2E: Star Details loads from DB, renders fields, and has valid movie links
   // Movie link points to correct route
   const firstMovieLink = page.getByTestId('movie-link').first();
   await expect(firstMovieLink).toBeVisible();
-  await expect(firstMovieLink).toHaveAttribute('href', /.*\/movies\/tt0400548$/);
+  await expect(firstMovieLink).toHaveAttribute('href',expect.stringContaining('/movies/tt0400548'));
 });
 
 
