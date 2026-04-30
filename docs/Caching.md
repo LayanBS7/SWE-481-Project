@@ -40,6 +40,10 @@ getAllGenres(): Observable<GenreDto[]> {
 
 The same caching pattern was also applied to movie search results, browsing by genre, browsing by first letter, movie details, and star details to further enhance overall application performance and reduce redundant backend calls.
 
+However, after further research and reflection on the course material, it was found that the delay introduced by a backend request is generally very small compared to the cost of a database query. The real performance gain comes from the backend cache, not the frontend cache. 
+In the case of genres, frontend caching makes clear sense since genres are always present on the home page and never change avoiding a repeated request on every home page visit is a genuine improvement. 
+For other data such as movie search results or star details, the frontend cache consumes browser memory without providing a significant performance benefit, since the backend cache already handles the heavy lifting. The frontend caching for those cases was kept for learning, to understand and practice the difference between the two caching layers.
+
 ---
 
 Together, the two caching layers work as follows:
