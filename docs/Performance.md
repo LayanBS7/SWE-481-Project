@@ -25,6 +25,13 @@ public MoviesPageState browseMoviesByGenre(Integer genreId, int page, int pageSi
 
 This was applied to all movie, genre, and star related read operations throughout the backend services. To enable caching, `@EnableCaching` was added to `BackendApplication.java`.
 
+#### Cache Eviction Policy (Caffeine)
+
+By default, Spring Boot's simple cache has no size limit. It grows forever, which could eventually consume all server memory. To address this, the cache was configured using **Caffeine** with a size limit:
+
+**Size Limit: `maximumSize(500)`**
+The cache can hold a maximum of 500 entries. When the limit is reached, Caffeine uses a **TinyLFU (Tiny Least Frequently Used)** eviction policy to decide which entry to remove. TinyLFU considers both how recently and how frequently an entry has been accessed. Entries that are accessed more often are more likely to stay in cache. When entries have been accessed an equal number of times, the more recently added entry tends to be evicted first.
+
 ---
 
 ### Frontend Caching (Angular)
