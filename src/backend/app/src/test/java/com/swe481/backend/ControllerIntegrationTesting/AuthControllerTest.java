@@ -80,12 +80,15 @@ class AuthControllerTest {
 
         String jsonBody = """
                     {
-                      "firstName": "Hailah",
-                      "lastName": "Saad",
-                      "email": "hailah@email.com",
-                      "password": "1234",
-                      "address": "Riyadh",
-                      "ccId": "1234567890123456"
+                    "firstName": "Hailah",
+                    "lastName": "Saad",
+                    "email": "hailah@email.com",
+                    "password": "1234",
+                    "address": "Riyadh",
+                    "ccNumber": "1234567890123456",
+                    "ccExpiration": "2026-01-01",
+                    "ccFirstName": "Hailah",
+                    "ccLastName": "Saad"
                     }
                 """;
 
