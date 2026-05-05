@@ -1410,3 +1410,283 @@ jOOQ tip of the day: Client side computed columns are very useful if you have re
 2026-04-30 21:12:28 [INFO] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
 2026-04-30 21:12:28 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-04-30 21:12:28 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-05 01:05:27 [INFO] c.swe481.backend.BackendApplication - Starting BackendApplication using Java 17.0.12 with PID 9710 (/Users/loba/Web481Project/SWE-481-Project/src/backend/app/target/classes started by loba in /Users/loba/Web481Project/SWE-481-Project/src/backend/app)
+2026-05-05 01:05:27 [INFO] c.swe481.backend.BackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-05 01:05:27 [INFO] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-05-05 01:05:27 [INFO] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-05-05 01:05:27 [INFO] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-05 01:05:27 [INFO] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-05 01:05:27 [INFO] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-05-05 01:05:27 [INFO] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 460 ms
+2026-05-05 01:05:33 [INFO] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-05 01:05:33 [INFO] c.swe481.backend.BackendApplication - Started BackendApplication in 6.389 seconds (process running for 6.551)
+2026-05-05 01:06:52 [INFO] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-05 01:06:52 [INFO] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-05 01:06:52 [INFO] o.s.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-05-05 01:06:52 [INFO] org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.19.29 (Build date: 2025-12-05T09:11:16Z)
+                                      
+2026-05-05 01:06:52 [INFO] org.jooq.Constants - 
+
+jOOQ tip of the day: Move logic to your data, not data to your logic, by running procedural code as a stored function: https://www.jooq.org/doc/latest/manual/sql-building/ddl-statements/create-statement/create-function-statement/
+
+2026-05-05 01:06:52 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-05 01:06:52 [INFO] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@47ac52a5
+2026-05-05 01:06:52 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-05 01:06:52 [INFO] o.j.i.D.logVersionSupport - Version                  : Database version is supported by dialect POSTGRES: 15.17 (Homebrew)
+2026-05-05 01:06:52 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [findByEmail] Query time: 175.80 ms ✅ OK
+2026-05-05 01:06:52 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findAllGenres] Query time: 6.87 ms ✅ OK
+2026-05-05 01:06:54 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRowById] Query time: 21.50 ms ✅ OK
+2026-05-05 01:06:54 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 4.84 ms ✅ OK
+2026-05-05 01:06:54 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMovies] Query time: 33.49 ms ✅ OK
+2026-05-05 01:06:54 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 18.78 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [findByEmail] Query time: 2.81 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findTitleSuggestions] Query time: 8.52 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [emailExists] Query time: 6.33 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [creditCardExists] Query time: 1.87 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [insertCustomerWithCreditCard] Query time: 17.57 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRowById] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 2.52 ms ✅ OK
+2026-05-05 01:06:55 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 11.94 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [StarRepository] [findById] Query time: 7.47 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [StarRepository] [findMoviesByStarId] Query time: 7.38 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMoviesByFirstLetter] Query time: 5.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMoviesByFirstLetter] Query time: 7.31 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIdsByFirstLetter] Query time: 8.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIdsByFirstLetter] Query time: 7.38 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 4.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 5.32 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 2.86 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 3.56 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 10.86 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 11.75 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 7.51 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 6.87 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.43 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.29 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 5.24 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 5.31 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.12 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.89 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.44 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.23 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.13 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 5.02 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 5.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.24 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.22 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.67 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.72 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.25 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.51 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.39 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.23 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.42 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.44 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.68 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.70 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.19 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.19 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.39 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.63 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.02 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.10 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.11 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.13 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.10 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.11 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.87 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.90 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.22 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.30 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.02 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.04 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.19 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.18 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.41 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.61 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.92 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.94 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.30 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.34 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.57 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.11 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMoviesByGenre] Query time: 1.46 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIdsByGenre] Query time: 1.58 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.25 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 1.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.10 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 5.75 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.54 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.84 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.78 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.94 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.04 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.69 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.11 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.63 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.52 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.92 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.59 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.13 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.95 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.01 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.79 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.72 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.54 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.15 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.75 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.12 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.95 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.22 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.80 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.36 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.39 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.21 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.32 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.19 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.31 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.21 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.96 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.03 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.04 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.22 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.64 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.09 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.17 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.84 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMovies] Query time: 0.57 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.09 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIds] Query time: 2.76 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 1.27 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.35 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.95 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.98 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.82 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.87 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.96 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.01 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.40 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.91 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.12 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.75 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.74 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.06 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.84 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.19 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.41 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.05 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.17 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.70 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.13 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.61 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.54 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.04 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.96 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.10 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.21 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.15 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.91 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.30 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.62 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.17 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.73 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.15 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.68 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.31 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMovies] Query time: 0.66 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIds] Query time: 2.76 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.64 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 0.93 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.16 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.13 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.11 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.96 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.96 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.74 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.75 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.01 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.02 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.73 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.74 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.07 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.61 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.62 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.91 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.56 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.17 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.87 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.14 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.14 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.97 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.76 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.26 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.70 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.06 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.60 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.73 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.01 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.56 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.89 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.73 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.00 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.77 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 1.08 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.40 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.86 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.64 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.86 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.42 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.85 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.63 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.89 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 3.40 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 0.91 ms ✅ OK
+2026-05-05 01:06:56 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 4.11 ms ✅ OK
+2026-05-05 01:07:01 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [findByEmail] Query time: 2.04 ms ✅ OK
+2026-05-05 01:07:01 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [emailExists] Query time: 2.20 ms ✅ OK
+2026-05-05 01:07:02 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [creditCardExists] Query time: 0.90 ms ✅ OK
+2026-05-05 01:07:02 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [insertCustomerWithCreditCard] Query time: 4.04 ms ✅ OK
+2026-05-05 01:07:05 [INFO] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-05 01:07:05 [INFO] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-05 01:07:05 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-05 01:07:05 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
