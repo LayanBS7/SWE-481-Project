@@ -1,13 +1,10 @@
 package com.swe481.backend.ControllerIntegrationTesting;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -27,7 +24,6 @@ class AuthControllerTest {
 
     @Test
     void login_returns200() throws Exception {
-
         mockMvc.perform(
                 post("/api/auth/login")
                         .contentType(APPLICATION_JSON)
@@ -38,66 +34,159 @@ class AuthControllerTest {
                                     }
                                 """))
 
+                 // 1. CONNECTION
                 .andExpect(status().isOk())
+                 
+                // 2. CONTENT TYPE
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+
+                // 3. RESPONSE KEYS EXIST
                 .andExpect(jsonPath("$.message").exists())
                 .andExpect(jsonPath("$.success").exists())
+                .andExpect(jsonPath("$.customerId").exists())
+
+                // 4. TYPES
+                .andExpect(jsonPath("$.message").isString())
+                .andExpect(jsonPath("$.success").isBoolean())
+                .andExpect(jsonPath("$.customerId").isNumber());
+
+    }
+
+    @Test
+    void login_withWrongPassword_shouldReturn401() throws Exception {
+        mockMvc.perform(
+                post("/api/auth/login")
+                        .contentType(APPLICATION_JSON)
+                        .content("""
+                                {
+                                "email": "Parker234@aol.com",
+                                "password": "wrongpassword"
+                                }
+                                """))
+
+                // 1. CONNECTION
+                .andExpect(status().isUnauthorized())
+
+                // 2. CONTENT TYPE
+                .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+
+                // 3. RESPONSE KEYS EXIST
+                .andExpect(jsonPath("$.message").exists())
+                .andExpect(jsonPath("$.success").exists())
+
+                // 4. TYPES
+                .andExpect(jsonPath("$.message").isString())
+                .andExpect(jsonPath("$.success").isBoolean())
+
+                // 5. customerId should be null on failure
+                .andExpect(jsonPath("$.customerId").doesNotExist());
+                }
+
+    @Test
+    void logout_withActiveSession_shouldReturn200() throws Exception {
+        mockMvc.perform(post("/api/auth/logout")
+                         // Simulate an active session
+                        .sessionAttr("customerId", 150001))
+
+                // 1. CONNECTION
+                .andExpect(status().isOk())
+
+                // 2. CONTENT TYPE
+                .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+
+                // 3. RESPONSE KEYS EXIST
+                .andExpect(jsonPath("$.message").exists())
+                .andExpect(jsonPath("$.success").exists())
+
+                // 4. TYPES
                 .andExpect(jsonPath("$.message").isString())
                 .andExpect(jsonPath("$.success").isBoolean());
     }
 
-    @Test
-    void logout_returns401() throws Exception {
 
-        mockMvc.perform(post("/api/auth/logout"))
+        @Test
+        void logout_withoutActiveSession_shouldReturn401() throws Exception {
+            mockMvc.perform(
+                    post("/api/auth/logout"))
+                    // No session set
+
+                    // 1. CONNECTION
+                    .andExpect(status().isUnauthorized())
+
+                    // 2. CONTENT TYPE
+                    .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+
+                    // 3. RESPONSE KEYS EXIST
+                    .andExpect(jsonPath("$.message").exists())
+                    .andExpect(jsonPath("$.success").exists())
+
+                    // 4. TYPES
+                    .andExpect(jsonPath("$.message").isString())
+                    .andExpect(jsonPath("$.success").isBoolean());
+        }
+
+    @Test
+    void session_withActiveSession_shouldReturn200() throws Exception {
+
+        mockMvc.perform(get("/api/auth/session")
+                 // Simulate an active session by setting a session attribute
+                .sessionAttr("customerId", "150001"))
+
+                 // 1. CONNECTION — session exists → 200
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void session_withoutActiveSession_shouldReturn401() throws Exception {
+        mockMvc.perform(
+                get("/api/auth/session"))
+                // No session attribute set
+
+                // 1. CONNECTION — no session → 401
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
-    void session_withSession_returns200() throws Exception {
-
-        mockMvc.perform(get("/api/auth/session")
-                .sessionAttr("user", "testUser"))
-                .andExpect(status().isOk());
-    }
-
-    /**
-     * Tests that the /api/auth/register endpoint returns a 200 OK status for a
-     * valid registration request.
-     * 
-     * Logic: We will create a valid JSON request body containing user registration
-     * details (firstName, lastName, email, password, address, and ccId), perform a
-     * POST request to the /api/auth/register endpoint using MockMvc, and assert
-     * that the response status is 200 OK. This verifies that the registration
-     * endpoint is correctly set up to handle registration requests and returns the
-     * expected status code for valid input.
-     * Parameters: firstName, lastName, email, password, address, and ccId
-     * Expected Output: HTTP status code 200 OK.
-     * 
-     */
-    @Test
     void register_returns200() throws Exception {
+        // Generate unique email and card number to avoid conflicts on repeated runs
+        long timestamp = System.currentTimeMillis();
+        String uniqueEmail = "test_" + timestamp + "@email.com";
+        // Card number must be numeric — use timestamp padded to 16 digits
+        String uniqueCard = String.format("%016d", timestamp % 10000000000000000L);
 
-        String jsonBody = """
-                    {
-                    "firstName": "Hailah",
-                    "lastName": "Saad",
-                    "email": "hailah@email.com",
-                    "password": "1234",
-                    "address": "Riyadh",
-                    "ccNumber": "1234567890123456",
-                    "ccExpiration": "2026-01-01",
-                    "ccFirstName": "Hailah",
-                    "ccLastName": "Saad"
-                    }
-                """;
-
-        MvcResult result = mockMvc.perform(
+        mockMvc.perform(
                 post("/api/auth/register")
                         .contentType(APPLICATION_JSON)
-                        .content(jsonBody))
-                .andReturn();
+                        .content("""
+                        {
+                          "firstName": "Hailah",
+                          "lastName": "Saad",
+                          "email": "%s",
+                          "password": "1234",
+                          "address": "Riyadh",
+                          "ccNumber": "%s",
+                          "ccExpiration": "2027-01-01",
+                          "ccFirstName": "Hailah",
+                          "ccLastName": "Saad"
+                        }
+                        """.formatted(uniqueEmail, uniqueCard)))
 
-        assertEquals(200, result.getResponse().getStatus());
+                // 1. CONNECTION — controller always returns 200
+                .andExpect(status().isOk())
+
+                // 2. CONTENT TYPE
+                .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+
+                // 3. RESPONSE KEYS EXIST
+                .andExpect(jsonPath("$.message").exists())
+                .andExpect(jsonPath("$.success").exists())
+                .andExpect(jsonPath("$.customerId").exists())
+
+                // 4. TYPES
+                .andExpect(jsonPath("$.message").isString())
+                .andExpect(jsonPath("$.success").isBoolean())
+                .andExpect(jsonPath("$.customerId").isNumber());  
+                 
     }
+
 }

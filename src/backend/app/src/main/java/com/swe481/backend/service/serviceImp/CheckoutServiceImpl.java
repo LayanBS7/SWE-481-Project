@@ -33,6 +33,12 @@ public class CheckoutServiceImpl implements CheckoutService {
     @Transactional
     public CheckoutResult processCheckout(String firstName, String lastName, String cardNumber, String expiration) {
         try {
+            // Validate all required fields
+                if (isBlank(firstName) || isBlank(lastName) || isBlank(cardNumber) || isBlank(expiration)) {
+                    return new CheckoutResult(false, 
+                        "First name, last name, card number, and expiration are required.", 
+                        "MISSING_FIELDS");
+                    }
             LocalDate expirationDate = parseExpiration(expiration);
 
             if (expirationDate == null) {
@@ -100,5 +106,9 @@ public class CheckoutServiceImpl implements CheckoutService {
                 return null;
             }
         }
+    }
+
+    private boolean isBlank(String s) {
+    return s == null || s.trim().isEmpty();
     }
 }

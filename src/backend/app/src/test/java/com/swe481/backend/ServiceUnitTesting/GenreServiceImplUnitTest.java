@@ -30,49 +30,46 @@ public class GenreServiceImplUnitTest {
         genreService = new GenreServiceImpl(movieRepository);
     }
 
-    @Test
-    void getAllGenresReturnsNonNullList() {
-        List<Genre> mockGenres = List.of(
-                new Genre(10L, "Family"),
-                new Genre(2L, "Action")
-        );
-
-        when(movieRepository.findAllGenres()).thenReturn(mockGenres);
-
-        List<Genre> result = genreService.getAllGenres();
-        assertNotNull(result);
-        assertFalse(result.isEmpty(), "Expected non-empty list of genres");
-    }
 
     @Test
-    void getAllGenresContainsFamilyGenre() {
-        List<Genre> mockGenres = List.of(
+    void getAllGenres_returnsCorrectValues() {
+        // Arrange
+        when(movieRepository.findAllGenres()).thenReturn(List.of(
                 new Genre(10L, "Family"),
                 new Genre(2L, "Action")
-        );
+        ));
 
-        when(movieRepository.findAllGenres()).thenReturn(mockGenres);
-
+        // Act
         List<Genre> result = genreService.getAllGenres();
 
-        boolean exists = result.stream()
-                .anyMatch(g -> g.getId() == 10 && "Family".equals(g.getName()));
+        // Assert — verify correct size
+        assertEquals(2, result.size());
 
-        assertTrue(exists, "Expected at least one genre with id=10 and name=Family");
+        // Verify first genre values
+        Genre first = result.get(0);
+        assertEquals(10L, first.getId());
+        assertEquals("Family", first.getName());
+
+        // Verify second genre values
+        Genre second = result.get(1);
+        assertEquals(2L, second.getId());
+        assertEquals("Action", second.getName());
     }
 
     @Test
     void getAllGenresHasNoDuplicateIds() {
+        // Arrange
         List<Genre> mockGenres = List.of(
                 new Genre(10L, "Family"),
                 new Genre(2L, "Action"),
                 new Genre(5L, "Drama")
         );
-
         when(movieRepository.findAllGenres()).thenReturn(mockGenres);
 
+        // Act
         List<Genre> result = genreService.getAllGenres();
 
+        // Assert — no two genres share the same id
         Set<String> seenIds = new HashSet<>();
         for (Genre g : result) {
             String id = String.valueOf(g.getId());

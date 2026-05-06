@@ -41,14 +41,47 @@ public class CheckoutServiceImplUnitTest {
         checkoutService = new CheckoutServiceImpl(checkoutRepository, httpSession);
     }
 
+
     @Test
-    void processCheckoutShouldReturnInvalidCardWhenCardDoesNotMatchDatabase() {
+    void processCheckout_blankFields_returnsMissingFields() {
+        // Arrange — all fields blank
+        // Act
+        CheckoutResult result = checkoutService.processCheckout(
+                "", "", "", "");
+
+        // Assert
+        assertFalse(result.isSuccess());
+        assertEquals("MISSING_FIELDS", result.getCode());
+        assertEquals("First name, last name, card number, and expiration are required.",
+                result.getMessage());
+    }
+
+    @Test
+    void processCheckout_nullFields_returnsMissingFields() {
+        // Arrange — all fields null
+        // Act
+        CheckoutResult result = checkoutService.processCheckout(
+                null, null, null, null);
+
+        // Assert
+        assertFalse(result.isSuccess());
+        assertEquals("MISSING_FIELDS", result.getCode());
+        assertEquals("First name, last name, card number, and expiration are required.",
+                result.getMessage());
+    }
+
+
+
+    @Test
+    void processCheckout_invalidCard_returnsInvalidCard() {
+        // Arrange — card not found in database
         when(checkoutRepository.isValidCreditCard(
                 eq("Janet"),
                 eq("Trink"),
                 eq("1354895485215896548"),
                 eq(LocalDate.of(2004, 3, 25)))).thenReturn(false);
 
+        // Act
         CheckoutResult result = checkoutService.processCheckout(
                 "Janet",
                 "Trink",
@@ -61,97 +94,93 @@ public class CheckoutServiceImplUnitTest {
     }
 
     @Test
-    void processCheckoutShouldReturnCustomerNotFoundWhenCardExistsButCustomerIsMissing() {
+    void processCheckout_customerNotFound_returnsCustomerNotFound() {
+        // Arrange — card is valid but no customer linked to it
         when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
         when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548")).thenReturn(null);
 
+        // Act
         CheckoutResult result = checkoutService.processCheckout(
                 "Janet",
                 "Trink",
                 "1354895485215896548",
                 "2004-03-25");
 
+        // Assert
         assertFalse(result.isSuccess());
         assertEquals("CUSTOMER_NOT_FOUND", result.getCode());
         assertEquals("No customer account is linked to this card.", result.getMessage());
     }
 
-    /*
-     * removed since Dr. bushra said all cards in the database are valid and we
-     * don't need to check if the card belongs to the logged-in user
-     * // new test to verify that the card's customer ID matches the logged-in user
-     * 
-     * @Test
-     * void
-     * processCheckoutShouldReturnInvalidCardWhenCardBelongsToDifferentLoggedInUser(
-     * ) {
-     * when(checkoutRepository.isValidCreditCard(any(), any(), any(),
-     * any())).thenReturn(true);
-     * when(checkoutRepository.findCustomerId("Janet", "Trink",
-     * "1354895485215896548")).thenReturn(135002);
-     * when(httpSession.getAttribute("customerId")).thenReturn(755003);
-     * 
-     * CheckoutResult result = checkoutService.processCheckout(
-     * "Janet",
-     * "Trink",
-     * "1354895485215896548",
-     * "2004-03-25"
-     * );
-     * 
-     * assertFalse(result.isSuccess());
-     * assertEquals("INVALID_CARD", result.getCode());
-     * assertEquals("The card information does not match our records.",
-     * result.getMessage());
-     * }
-     */
-
     @Test
-    void processCheckoutShouldReturnEmptyCartWhenCartSessionIsMissing() {
+    void processCheckout_nullCart_returnsEmptyCart() {
+        // Arrange — no cart in session at all
         when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
         when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548")).thenReturn(1);
-        // when(httpSession.getAttribute("customerId")).thenReturn(1); // Simulate
-        // logged-in user with ID 1 -- Removed since Dr. bushra said all cards in the
-        // database are valid and we don't need to check if the card belongs to the
-        // logged-in user
         when(httpSession.getAttribute("cart")).thenReturn(null);
 
+        // Act
         CheckoutResult result = checkoutService.processCheckout(
                 "Janet",
                 "Trink",
                 "1354895485215896548",
                 "2004-03-25");
-
+        
+        // Assert
         assertFalse(result.isSuccess());
         assertEquals("EMPTY_CART", result.getCode());
         assertEquals("Your cart is empty.", result.getMessage());
     }
 
     @Test
-    void processCheckoutShouldSucceedAndInsertSalesWhenEverythingIsValid() {
+    void processCheckout_emptyItemsList_returnsEmptyCart() {
+        // Arrange — cart exists but items list is empty
+        Cart emptyCart = new Cart(new ArrayList<>(), 0);
+        when(checkoutRepository.isValidCreditCard(any(), any(), any(), any()))
+                .thenReturn(true);
+        when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548"))
+                .thenReturn(1);
+        when(httpSession.getAttribute("cart")).thenReturn(emptyCart);
+
+        // Act
+        CheckoutResult result = checkoutService.processCheckout(
+                "Janet", "Trink",
+                "1354895485215896548",
+                "2004-03-25");
+
+        // Assert
+        assertFalse(result.isSuccess());
+        assertEquals("EMPTY_CART", result.getCode());
+        assertEquals("Your cart is empty.", result.getMessage());
+    }
+
+    @Test
+    void processCheckout_validCardAndNonEmptyCart_returnsSuccess() {
+        // Arrange — item with quantity 2 → insertSale called twice
         Cart.CartItem item = new Cart.CartItem("tt0461892", "15", 2);
         Cart cart = new Cart(new ArrayList<>(List.of(item)), 2);
 
         when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
         when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548")).thenReturn(1);
-        // when(httpSession.getAttribute("customerId")).thenReturn(1); // Simulate
-        // logged-in user with ID 1 -- Removed since Dr. bushra said all cards in the
-        // database are valid and we don't need to check if the card belongs to the
-        // logged-in user
         when(httpSession.getAttribute("cart")).thenReturn(cart);
-
+        
+        // Act
         CheckoutResult result = checkoutService.processCheckout(
                 "Janet",
                 "Trink",
                 "1354895485215896548",
                 "2004-03-25");
-
+        
+        // Assert
         assertTrue(result.isSuccess());
         assertEquals("SUCCESS", result.getCode());
         assertEquals("Payment completed successfully.", result.getMessage());
 
+        // Verify insertSale called twice (quantity = 2)
         verify(checkoutRepository, times(2))
                 .insertSale(eq(1), eq("tt0461892"), any(LocalDate.class));
-
+                
+        // Verify cart is cleared from session after successful checkout
         verify(httpSession).removeAttribute("cart");
     }
 }

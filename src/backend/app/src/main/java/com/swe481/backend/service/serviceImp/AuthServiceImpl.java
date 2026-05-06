@@ -6,11 +6,8 @@ import com.swe481.backend.Dto.Auth.LoginResponse;
 import com.swe481.backend.Dto.Auth.RegisterRequest;
 import com.swe481.backend.Dto.Auth.RegisterResponse;
 import com.swe481.backend.service.serviceInterface.AuthService;
-import static com.jooq.swe481.generated.tables.Customers.CUSTOMERS;
 
 import java.time.LocalDate;
-
-import org.jooq.DSLContext;
 import org.springframework.stereotype.Service;
 
 /**
@@ -19,11 +16,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    private final DSLContext dsl; // enable JOOQ type-safe queries
     private final CustomerRepository customerRepository;
 
-    public AuthServiceImpl(DSLContext dsl, CustomerRepository customerRepository) {
-        this.dsl = dsl;
+    public AuthServiceImpl(CustomerRepository customerRepository) {
         this.customerRepository = customerRepository;
     }
 
@@ -119,35 +114,30 @@ public class AuthServiceImpl implements AuthService {
 
             return new RegisterResponse("All fields are required", null, false);
         }
-        // 2) Validate ccExpiration is a parseable date (yyyy-MM-dd)
         LocalDate expiration;
-        try {
             expiration = LocalDate.parse(request.getCcExpiration());
-        } catch (Exception e) {
-            return new RegisterResponse("Invalid expiration date format, use yyyy-MM-dd", null, false);
-        }
 
-        // 3) Validate expiration is not in the past
+        // 2) Validate expiration is not in the past
         if (expiration.isBefore(LocalDate.now())) {
             return new RegisterResponse("Credit card is expired", null, false);
         }
 
-        // 4) Check email is not already taken
+        // 3) Check email is not already taken
         if (customerRepository.emailExists(request.getEmail())) {
             return new RegisterResponse("Email already in use", null, false);
         }
 
-        // 5) Check credit card number is not already registered
+        // 4) Check credit card number is not already registered
         if (customerRepository.creditCardExists(request.getCcNumber())) {
             return new RegisterResponse("Credit card already in use", null, false);
         }
 
-        // 6) Insert CC + customer, get back the new customerId
+        // 5) Insert CC + customer, get back the new customerId
         Integer newCustomerId = customerRepository.insertCustomerWithCreditCard(request);
 
         System.out.println("[Registered new customer with ID:] " + newCustomerId);
 
-        // 7) Return success response
+        // 6) Return success response
         return new RegisterResponse("User registered successfully", newCustomerId, true);
     }
 }

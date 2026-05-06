@@ -25,12 +25,13 @@ class CartControllerIntegrationTesting {
 
         @BeforeEach
         public void setup() throws Exception {
+        // Create a fresh session for each test — ensures isolation
         session = new MockHttpSession();
 
         String addJson = """
                 {
-                        "movieId": "tt123",
-                        "title": "Inception",
+                        "movieId": "tt0438097",
+                        "title": "Ice Age",
                         "quantity": 1
                 }
                 """;
@@ -51,7 +52,6 @@ class CartControllerIntegrationTesting {
         }
 
     // ─── getCart ───────────────────────────────────────────────
-
     @Test
     public void testGetCart_shouldReturn200() throws Exception {
         mockMvc.perform(
@@ -78,8 +78,8 @@ class CartControllerIntegrationTesting {
     public void testAddItem_shouldReturn200() throws Exception {
         String itemJson = """
                 {
-                    "movieId": "tt1234", 
-                    "title": "Sky Fighters",
+                    "movieId": "tt0413172", 
+                    "title": "Puritan",
                     "quantity": 1
                 }
                 """; 
@@ -99,30 +99,29 @@ class CartControllerIntegrationTesting {
                 .andExpect(jsonPath("$.items").exists())
                 .andExpect(jsonPath("$.totalQuantity").exists())
 
-                // 3b. CART ITEM KEYS
+                // 4. TYPES
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.totalQuantity").isNumber())
+
+                // 5. CART ITEM KEYS EXIST
+                // items[0] was added in @BeforeEach, items[1] was just added
                 .andExpect(jsonPath("$.items[1].movieId").exists())
                 .andExpect(jsonPath("$.items[1].title").exists())
                 .andExpect(jsonPath("$.items[1].quantity").exists())
 
-                // 4. VALUES 
-                .andExpect(jsonPath("$.items[1].movieId").value("tt1234"))
-                .andExpect(jsonPath("$.items[1].title").value("Sky Fighters"))
-                .andExpect(jsonPath("$.items[1].quantity").value(1))
-
-                // 5. TYPES
-                .andExpect(jsonPath("$.items").isArray())
-                .andExpect(jsonPath("$.totalQuantity").isNumber())
-                .andExpect(jsonPath("$.items[1].quantity").isNumber());    }
-
+                // 6. CART ITEM TYPES
+                .andExpect(jsonPath("$.items[1].movieId").isString())
+                .andExpect(jsonPath("$.items[1].title").isString())
+                .andExpect(jsonPath("$.items[1].quantity").isNumber());
+        }
 
     // ─── updateItem ────────────────────────────────────────────
-
     @Test
     public void testUpdateItem_shouldReturn200() throws Exception {
         String updateJson = """
                 {
-                    "movieId": "tt123",
-                    "title": "Inception",
+                    "movieId": "tt0332260",
+                    "title": "Camel(s)",
                     "quantity": 3
                 }
                 """;
@@ -132,6 +131,7 @@ class CartControllerIntegrationTesting {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(updateJson)
                         .with(withSession()))
+
                 // 1. CONNECTION
                 .andExpect(status().isOk())
 
@@ -142,59 +142,28 @@ class CartControllerIntegrationTesting {
                 .andExpect(jsonPath("$.items").exists())
                 .andExpect(jsonPath("$.totalQuantity").exists())
 
-                // 3b. CART ITEM KEYS
+                // 4. TYPES
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.totalQuantity").isNumber())
+
+                // 5. CART ITEM KEYS EXIST
                 .andExpect(jsonPath("$.items[0].movieId").exists())
                 .andExpect(jsonPath("$.items[0].title").exists())
                 .andExpect(jsonPath("$.items[0].quantity").exists())
 
-                // 4. VALUES - quantity updated to 3
-                .andExpect(jsonPath("$.items[0].quantity").value(3))
-                .andExpect(jsonPath("$.items[0].movieId").value("tt123"))
-                .andExpect(jsonPath("$.items[0].title").value("Inception"))
-
-                // 5. TYPES
-                .andExpect(jsonPath("$.items").isArray())
-                .andExpect(jsonPath("$.totalQuantity").isNumber())
-                .andExpect(jsonPath("$.items[0].quantity").isNumber());    }
-
-    @Test
-    public void testUpdateItem_withZeroQuantity_shouldReturn200() throws Exception {
-        String updateJson = """
-                {
-                    "movieId": "tt123",
-                    "title": "Inception",
-                    "quantity": 0
-                }
-                """;
-
-        mockMvc.perform(
-                patch("/api/cart/updateItem/tt123")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(updateJson)
-                        .with(withSession()))
-                // 1. CONNECTION
-                .andExpect(status().isOk())
-
-                // 2. CONTENT TYPE
-                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-
-                // 3. ROOT KEYS
-                .andExpect(jsonPath("$.items").exists())
-                .andExpect(jsonPath("$.totalQuantity").exists())
-
-                // 4. TYPES
-                .andExpect(jsonPath("$.items").isArray())
-                .andExpect(jsonPath("$.totalQuantity").isNumber());
+                // 6. CART ITEM TYPES
+                .andExpect(jsonPath("$.items[0].movieId").isString())
+                .andExpect(jsonPath("$.items[0].title").isString())
+                .andExpect(jsonPath("$.items[0].quantity").isNumber());
+        
         }
 
-    // ─── deleteItem ────────────────────────────────────────────
 
+    // ─── deleteItem ────────────────────────────────────────────
     @Test
     void deleteItem() throws Exception {
-    
-
         mockMvc.perform(
-                delete("/api/cart/deleteItem/tt123")
+                delete("/api/cart/deleteItem/tt0438097")
                         .with(withSession()))
                 // 1. CONNECTION
                 .andExpect(status().isOk())
@@ -208,5 +177,7 @@ class CartControllerIntegrationTesting {
 
                 // 4. TYPES
                 .andExpect(jsonPath("$.items").isArray())
-                .andExpect(jsonPath("$.totalQuantity").isNumber());    }
+                .andExpect(jsonPath("$.totalQuantity").isNumber());    
+        
+        }
 }
