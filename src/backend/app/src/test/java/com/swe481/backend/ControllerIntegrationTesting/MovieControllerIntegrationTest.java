@@ -110,7 +110,7 @@ public class MovieControllerIntegrationTest {
     @Test
     void browseMoviesByGenre_shouldReturnMoviesPageState() throws Exception {
         mockMvc.perform(
-                get("/api/movies/browseByGenre")
+                get(endPoint + "/browseByGenre")
                         .param("genreId", "28")
                         .param("page", "1")
                         .param("pageSize", "20"))
@@ -167,7 +167,7 @@ public class MovieControllerIntegrationTest {
                 get(endPoint + "/autocomplete")
                         .param("query", "in"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$").isArray());
+                .andExpect(jsonPath("$").isEmpty());
     }
 
 }

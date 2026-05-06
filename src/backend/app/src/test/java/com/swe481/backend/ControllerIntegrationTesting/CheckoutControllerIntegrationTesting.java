@@ -92,7 +92,9 @@ public class CheckoutControllerIntegrationTesting {
                         .session(session)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(addToCartJson)
-        ).andExpect(status().isOk());
+        ).andExpect(status().isOk())
+        .andExpect(jsonPath("$.items").isNotEmpty())
+        .andExpect(jsonPath("$.totalQuantity").value(1));
 
         String checkoutJson = """
             {
