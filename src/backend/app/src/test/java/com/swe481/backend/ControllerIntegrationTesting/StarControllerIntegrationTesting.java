@@ -9,7 +9,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 /**
 
 * Integration test for StarController - getStar
@@ -50,4 +50,22 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 
   }
+
+@Test
+void getStar_shouldReturnStar_whenIdExists() throws Exception {
+    String starId = "nm1651765";
+
+    mockMvc.perform(get("/api/stars/{starId}", starId))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id").value(starId))
+            .andExpect(jsonPath("$.name").isString());
+}
+@Test
+void getStarMovies_shouldReturnMovies_whenStarExists() throws Exception {
+    String starId = "nm1651765";
+
+    mockMvc.perform(get("/api/stars/{starId}/movies", starId))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$").isArray());
+}
   }

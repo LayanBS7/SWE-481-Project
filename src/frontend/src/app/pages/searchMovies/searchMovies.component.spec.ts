@@ -58,7 +58,7 @@ describe('SearchMoviesComponent', () => {
       title: 'alpha',
       year: '2005',
       director: 'david',
-      star: 'tom',
+   starName: 'tom',
       page: '1',
     });
 
@@ -79,7 +79,7 @@ describe('SearchMoviesComponent', () => {
       title: 'alpha',
       year: 'bgb',
       director: 'david',
-      star: 'tom',
+     starName: 'tom',
     });
 
     fixture.detectChanges();
@@ -94,7 +94,7 @@ describe('SearchMoviesComponent', () => {
       title: 'alpha',
       year: '3000',
       director: 'david',
-      star: 'tom',
+    starName: 'tom',
     });
 
     fixture.detectChanges();
@@ -121,7 +121,7 @@ describe('SearchMoviesComponent', () => {
       title: 'alpha',
       year: '2005',
       director: 'david',
-      star: 'tom',
+    starName: 'tom',
       page: '1',
     });
 
@@ -160,7 +160,7 @@ describe('SearchMoviesComponent', () => {
       title: 'alpha',
       year: '2005',
       director: 'david',
-      star: 'tom',
+   starName: 'tom',
       page: '2',
     });
 

@@ -191,10 +191,10 @@ class CartControllerIntegrationTesting {
 
     @Test
     void deleteItem() throws Exception {
-        String movieId = "tt0421974";
+    
 
         mockMvc.perform(
-                delete("/api/cart/deleteItem/{movieId}", movieId)
+                delete("/api/cart/deleteItem/tt123")
                         .with(withSession()))
                 // 1. CONNECTION
                 .andExpect(status().isOk())
