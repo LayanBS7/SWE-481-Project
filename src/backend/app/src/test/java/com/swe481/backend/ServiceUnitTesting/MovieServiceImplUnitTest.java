@@ -25,11 +25,6 @@ import com.swe481.backend.Dto.Repo.MovieRepository;
 import com.swe481.backend.Dto.Star;
 import com.swe481.backend.service.serviceImp.MovieServiceImpl;
 
-/**
- * Unit test for MovieServiceImpl
- * Tests searchMovies(), browseMoviesByGenre(), browseMoviesByFirstLetter(),
- * getMovieById() methods
- */
 @ExtendWith(MockitoExtension.class)
 
 class MovieServiceImplUnitTest {
@@ -44,10 +39,6 @@ class MovieServiceImplUnitTest {
 	void setUp() {
 
 	}
-
-	// Record5 is used instead of MoviesRecord because the service requires a rating
-	// field,
-	// which does not exist in the generated MoviesRecord class.
 
 	private Record5<String, String, Integer, String, Double> createMockMovieRow(String id, String title, Integer year,
 			String director, Double rating) {
@@ -77,7 +68,16 @@ class MovieServiceImplUnitTest {
 		assertNotNull(result);
 		assertEquals(1, result.getTotalResults());
 		assertFalse(result.getMovies().isEmpty());
+		assertEquals("tt123", result.getMovies().get(0).getId());
 		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -96,6 +96,16 @@ class MovieServiceImplUnitTest {
 
 		assertFalse(result.getMovies().isEmpty());
 		assertTrue(result.getMovies().stream().allMatch(m -> m.getTitle().toLowerCase().contains("mystic")));
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
 		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
 	}
@@ -116,6 +126,16 @@ class MovieServiceImplUnitTest {
 
 		assertFalse(result.getMovies().isEmpty());
 		assertTrue(result.getMovies().stream().allMatch(m -> m.getYear() == 2006));
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -135,6 +155,16 @@ class MovieServiceImplUnitTest {
 		assertTrue(result.getMovies().stream().allMatch(m -> m.getTitle().contains("Mystic")
 				&& m.getYear() == 2006
 				&& m.getDirector().equals("Clint Eastwood")));
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -154,6 +184,16 @@ class MovieServiceImplUnitTest {
 		assertEquals(1, result.getPage());
 		assertEquals(10, result.getPageSize());
 		assertEquals(1, result.getMovies().size());
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -177,8 +217,8 @@ class MovieServiceImplUnitTest {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
-		Mockito.when(movieRepository.countMoviesByGenre(Mockito.anyInt())).thenReturn(1);
-		Mockito.when(movieRepository.findMovieIdsByGenre(Mockito.anyInt(), Mockito.eq(1), Mockito.eq(10)))
+		Mockito.when(movieRepository.countMoviesByGenre(1)).thenReturn(1);
+		Mockito.when(movieRepository.findMovieIdsByGenre(Mockito.eq(1), Mockito.eq(1), Mockito.eq(10)))
 				.thenReturn(List.of("tt123"));
 		Mockito.when(movieRepository.findMovieRows(Mockito.any())).thenReturn(List.of(mockRow));
 		Mockito.when(movieRepository.findGenresByMovieId("tt123")).thenReturn(List.of(new Genre(1L, "Drama")));
@@ -187,8 +227,17 @@ class MovieServiceImplUnitTest {
 		MoviesPageState result = movieService.browseMoviesByGenre(1, 1, 10);
 
 		assertFalse(result.getMovies().isEmpty());
-
 		assertEquals(1, result.getTotalResults());
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -217,7 +266,16 @@ class MovieServiceImplUnitTest {
 
 		assertFalse(result.getMovies().isEmpty());
 		assertEquals(1, result.getTotalResults());
+		assertEquals("tt123", result.getMovies().get(0).getId());
 		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -257,9 +315,13 @@ class MovieServiceImplUnitTest {
 		assertEquals(2004, result.getYear());
 		assertEquals("Layan", result.getDirector());
 		assertEquals(4.2, result.getRating());
-
 		assertFalse(result.getGenres().isEmpty());
 		assertFalse(result.getStars().isEmpty());
+		assertEquals(1L, result.getGenres().get(0).getId());
+		assertEquals("Drama", result.getGenres().get(0).getName());
+		assertEquals("1", result.getStars().get(0).getId());
+		assertEquals("Actor Name", result.getStars().get(0).getName());
+		assertEquals(1990, result.getStars().get(0).getBirthYear());
 	}
 
 	@Test
@@ -292,7 +354,10 @@ class MovieServiceImplUnitTest {
 
 		assertNotNull(result);
 		assertEquals(2, result.size());
+		assertEquals("tt1", result.get(0).getId());
 		assertEquals("Inception", result.get(0).getTitle());
+		assertEquals("tt2", result.get(1).getId());
+		assertEquals("Interstellar", result.get(1).getTitle());
 	}
 
 	@Test
@@ -314,31 +379,28 @@ class MovieServiceImplUnitTest {
 		List<MovieSuggestion> result = movieService.autocompleteTitles("   inc   ");
 
 		assertEquals(1, result.size());
+		assertEquals("tt1", result.get(0).getId());
 		assertEquals("Inception", result.get(0).getTitle());
 	}
 
 	@Test
 	void autocompleteTitles_shouldReturnEmpty_whenQueryIsEmptyString() {
-		// Empty string should be treated like null (after normalize)
 		List<MovieSuggestion> result = movieService.autocompleteTitles("");
 
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		// Verify repository was NOT called
 		Mockito.verify(movieRepository, Mockito.never())
 				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
 
 	@Test
 	void autocompleteTitles_shouldReturnEmpty_whenQueryIsOnlySpaces() {
-		// Multiple spaces should be trimmed to empty, then treated as null
 		List<MovieSuggestion> result = movieService.autocompleteTitles("     ");
 
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		// Verify repository was NOT called
 		Mockito.verify(movieRepository, Mockito.never())
 				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
@@ -351,7 +413,6 @@ class MovieServiceImplUnitTest {
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		// Verify repository was NEVER called
 		Mockito.verify(movieRepository, Mockito.never())
 				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
@@ -367,6 +428,9 @@ class MovieServiceImplUnitTest {
 		List<MovieSuggestion> result = movieService.autocompleteTitles("the");
 
 		assertFalse(result.isEmpty());
+		assertEquals("tt1", result.get(0).getId());
+		assertEquals("The Matrix", result.get(0).getTitle());
+
 		Mockito.verify(movieRepository).findTitleSuggestions("the", 10);
 	}
 
@@ -397,6 +461,17 @@ class MovieServiceImplUnitTest {
 		MoviesPageState result = movieService.searchMovies(null, null, null, "Sean Penn", 1, 10);
 
 		assertFalse(result.getMovies().isEmpty());
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
+
 		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
 	}
 
@@ -415,8 +490,16 @@ class MovieServiceImplUnitTest {
 		MoviesPageState result = movieService.searchMovies(null, null, "Clint Eastwood", null, 1, 10);
 
 		assertFalse(result.getMovies().isEmpty());
-		assertTrue(result.getMovies().stream()
-				.allMatch(m -> m.getDirector().toLowerCase().contains("clint eastwood")));
+		assertEquals("tt123", result.getMovies().get(0).getId());
+		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
+		assertEquals(2006, result.getMovies().get(0).getYear());
+		assertEquals("Clint Eastwood", result.getMovies().get(0).getDirector());
+		assertEquals(4.5, result.getMovies().get(0).getRating());
+		assertEquals(1L, result.getMovies().get(0).getGenres().get(0).getId());
+		assertEquals("Drama", result.getMovies().get(0).getGenres().get(0).getName());
+		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
+		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
+		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
 		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
 	}
