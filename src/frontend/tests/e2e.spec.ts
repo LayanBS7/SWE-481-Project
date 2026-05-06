@@ -389,6 +389,7 @@ test.describe('Cart', () => {
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
+      await expect(page.getByText('Cart is empty.')).toBeVisible();
     }
 
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
