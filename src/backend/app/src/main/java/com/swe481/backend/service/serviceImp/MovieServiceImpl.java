@@ -3,16 +3,13 @@ package com.swe481.backend.service.serviceImp;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jooq.Condition;
+
 
 import org.jooq.Record5;
-import org.jooq.impl.DSL;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
-import static com.jooq.swe481.generated.tables.Movies.MOVIES;
-import static com.jooq.swe481.generated.tables.Stars.STARS;
-import static com.jooq.swe481.generated.tables.StarsInMovies.STARS_IN_MOVIES;
+
 import com.swe481.backend.Dto.Movie;
 import com.swe481.backend.Dto.MovieSuggestion;
 import com.swe481.backend.Dto.MoviesPageState;
@@ -75,29 +72,12 @@ public class MovieServiceImpl implements MovieService {
 		String normalizedDirector = normalize(director);
 		String normalizedStarName = normalize(starName);
 
-		Condition condition = DSL.trueCondition();
-
-		if (normalizedTitle != null) {
-			condition = condition.and(MOVIES.TITLE.containsIgnoreCase(normalizedTitle));
-		}
-
-		if (year != null) {
-			condition = condition.and(MOVIES.YEAR.eq(year));
-		}
-
-		if (normalizedDirector != null) {
-			condition = condition.and(MOVIES.DIRECTOR.containsIgnoreCase(normalizedDirector));
-		}
-
-		if (normalizedStarName != null) {
-			condition = condition.and(
-					DSL.exists(
-							DSL.selectOne()
-									.from(STARS_IN_MOVIES)
-									.join(STARS).on(STARS.ID.eq(STARS_IN_MOVIES.STARID))
-									.where(STARS_IN_MOVIES.MOVIEID.eq(MOVIES.ID))
-									.and(STARS.NAME.containsIgnoreCase(normalizedStarName))));
-		}
+var condition = movieRepository.buildSearchCondition(
+    normalizedTitle,
+    year,
+    normalizedDirector,
+    normalizedStarName
+);
 
 		int totalResults = movieRepository.countMovies(condition);
 

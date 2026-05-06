@@ -77,6 +77,35 @@ public List<MovieSuggestion> findTitleSuggestions(String query, int limit) {
                 	record.get(MOVIES.TITLE)
         	));
 }
+public Condition buildSearchCondition(String title, Integer year, String director, String starName) {
+    Condition condition = DSL.trueCondition();
+
+    if (title != null) {
+        condition = condition.and(MOVIES.TITLE.containsIgnoreCase(title));
+    }
+
+    if (year != null) {
+        condition = condition.and(MOVIES.YEAR.eq(year));
+    }
+
+    if (director != null) {
+        condition = condition.and(MOVIES.DIRECTOR.containsIgnoreCase(director));
+    }
+
+    if (starName != null) {
+        condition = condition.and(
+            DSL.exists(
+                DSL.selectOne()
+                    .from(STARS_IN_MOVIES)
+                    .join(STARS).on(STARS.ID.eq(STARS_IN_MOVIES.STARID))
+                    .where(STARS_IN_MOVIES.MOVIEID.eq(MOVIES.ID))
+                    .and(STARS.NAME.containsIgnoreCase(starName))
+            )
+        );
+    }
+
+    return condition;
+}
  
 	public List<Genre> findGenresByMovieId(String movieId) {
     	return dsl
