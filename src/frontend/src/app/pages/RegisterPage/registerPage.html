@@ -15,12 +15,12 @@
       <div>
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="firstName">First Name <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="firstName">First Name</label>
             <input class="input form-control" id="firstName" [value]="firstName()" (input)="setFirstName(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
           </div>
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="lastName">Last Name <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="lastName">Last Name</label>
             <input class="input form-control" id="lastName" [value]="lastName()" (input)="setLastName(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
           </div>
@@ -29,7 +29,7 @@
 
       <div>
 
-        <label class="label form-label fw-semibold text-secondary small" for="email">Email <span class="text-danger">*</span></label>
+        <label class="label form-label fw-semibold text-secondary small" for="email">Email</label>
         <input class="input form-control" id="email" type="email" [value]="email()" (input)="setEmail(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
           (blur)="markEmailTouched()" placeholder="name@example.com" maxlength="50" />
       </div>
@@ -41,7 +41,7 @@
         <div class="row g-3">
           <div class="col-md-6">
 
-            <label class="label form-label fw-semibold text-secondary small" for="password">Password <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="password">Password</label>
             <input class="input form-control" id="password" type="password" [value]="password()"
               (input)="setPassword(($any($event.target).value))" placeholder="••••••••" (keydown)="allowOnlyEnglish($event)"
               maxlength="20" />
@@ -50,7 +50,7 @@
 
           <!--confirm password field -->
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="confirmPassword">Confirm Password <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="confirmPassword">Confirm Password</label>
             <input class="input form-control" id="confirmPassword" type="password" [value]="confirmPassword()"
               (input)="setConfirmPassword(($any($event.target).value))" (blur)="markConfirmTouched()" (keydown)="allowOnlyEnglish($event)"
               placeholder="••••••••" maxlength="20" />
@@ -62,7 +62,7 @@
         Passwords do not match
       </div>
       <div>
-        <label class="label form-label fw-semibold text-secondary small" for="address">Address <span class="text-danger">*</span></label>
+        <label class="label form-label fw-semibold text-secondary small" for="address">Address</label>
         <input class="input form-control" id="address" [value]="address()" (input)="setAddress(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
           maxlength="200" />
       </div>
@@ -74,7 +74,7 @@
       <div>
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccNumber">Card Number <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="ccNumber">Card Number</label>
             <input class="input form-control" id="ccNumber" [value]="ccNumber()" (input)="setCcNumber(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
               (blur)="markCcNumberTouched()" placeholder="0000 0000 0000 0000" 
               maxlength="20" type="text" inputmode="numeric" pattern="[0-9 ]*"/>
@@ -86,7 +86,7 @@
           </div>
 
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccExpiration">Card Expiration Date <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="ccExpiration">Card Expiration Date</label>
             <input class="input form-control" id="ccExpiration" type="date" [value]="ccExpiration()" [min]="today"
               (input)="setCcExpiration(($any($event.target).value))" maxlength="50" />
           </div>
@@ -97,7 +97,7 @@
       <div>
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccFirstName">Name on Card (First Name) <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="ccFirstName">Name on Card (First Name)</label>
             <input class="input form-control" id="ccFirstName" [value]="ccFirstName()"
               (input)="setCcFirstName(($any($event.target).value))" (blur)="markCcFirstNameTouched()" (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
@@ -110,7 +110,7 @@
           </div>
 
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccLastName">Name on Card (Last Name) <span class="text-danger">*</span></label>
+            <label class="label form-label fw-semibold text-secondary small" for="ccLastName">Name on Card (Last Name)</label>
             <input class="input form-control" id="ccLastName" [value]="ccLastName()"
               (input)="setCcLastName(($any($event.target).value))" (blur)="markCcLastNameTouched()" (keydown)="allowOnlyEnglish($event)"
               />
