@@ -52,7 +52,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldReturnAllMovies_whenNoFiltersProvided() {
+	void shouldReturnAllMovies_whenNoSearchCriteriaProvided() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -81,7 +81,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldFilterByTitle() {
+	void shouldSearchByTitle() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -111,7 +111,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldFilterByYear() {
+	void shouldSearchByYear() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -139,7 +139,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldApplyMultipleFiltersTogether() {
+	void shouldApplyMultipleSearchCriteriaTogether() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -251,7 +251,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void browseMoviesByFirstLetter_matchingMovies_returnsResults() {
+	void browseMoviesByFirstLetter_returnsResults() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -279,7 +279,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldReturnEmptyPage_whenNoMoviesMatch() {
+	void browseByFirstLetter_whenNoMoviesMatch_shouldReturnEmptyPage() {
 		Mockito.when(movieRepository.countMoviesByFirstLetter("Z")).thenReturn(0);
 		MoviesPageState result = movieService.browseMoviesByFirstLetter("Z", 1, 10);
 
@@ -288,7 +288,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void getMovieByIdReturnsMovieDetails() {
+	void getMovieById_ReturnsMovieDetails() {
 		String movieId = "tt0422896";
 
 		Record5<String, String, Integer, String, Double> movieRow = Mockito.mock(Record5.class);
@@ -447,7 +447,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldFilterMoviesByStarName_whenStarNameProvided() {
+	void shouldSearchMoviesByStarName_whenStarNameProvided() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
@@ -476,7 +476,7 @@ class MovieServiceImplUnitTest {
 	}
 
 	@Test
-	void shouldFilterByDirector_whenDirectorProvided() {
+	void shouldSearchByDirector_whenDirectorProvided() {
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
