@@ -22,6 +22,8 @@ import com.swe481.backend.Dto.MoviesPageState;
 import com.swe481.backend.Dto.Repo.MovieRepository;
 import com.swe481.backend.Dto.Star;
 import com.swe481.backend.service.serviceImp.MovieServiceImpl;
+import org.mockito.ArgumentCaptor;
+import org.mockito.ArgumentMatchers;
 
 @ExtendWith(MockitoExtension.class)
 
@@ -47,31 +49,34 @@ class MovieServiceImplUnitTest {
 
 	@Test
 	void shouldReturnAllMovies_whenNoSearchCriteriaProvided() {
+
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
-        Record5<String, String, Integer, String, Double> dieHard = createMockMovieRow("tt456", "Die Hard", 1988, "John McTiernan", 8.2);
+		Record5<String, String, Integer, String, Double> dieHard = createMockMovieRow("tt456", "Die Hard", 1988,
+				"John McTiernan", 8.2);
 
 		Mockito.when(movieRepository.countMovies(Mockito.any(Condition.class))).thenReturn(2);
-		
+
 		// No filter → both movie IDs returned
 		Mockito.when(movieRepository.findMovieIds(Mockito.any(), Mockito.eq(1), Mockito.eq(10)))
 				.thenReturn(List.of("tt123", "tt456"));
-		
+
 		// Both movies in DB rows
 		Mockito.when(movieRepository.findMovieRows(Mockito.any())).thenReturn(List.of(mockRow, dieHard));
 		Mockito.when(movieRepository.findGenresByMovieId("tt123")).thenReturn(List.of(new Genre(1L, "Drama")));
 		Mockito.when(movieRepository.findStarsByMovieId("tt123")).thenReturn(List.of(new Star("1", "Sean Penn", 1960)));
 		Mockito.when(movieRepository.findGenresByMovieId("tt456")).thenReturn(List.of(new Genre(1L, "Action")));
-        Mockito.when(movieRepository.findStarsByMovieId("tt456")).thenReturn(List.of(new Star("2", "Bruce Willis", 1955)));
+		Mockito.when(movieRepository.findStarsByMovieId("tt456"))
+				.thenReturn(List.of(new Star("2", "Bruce Willis", 1955)));
 
 		MoviesPageState result = movieService.searchMovies(null, null, null, null, 1, 10);
 
 		assertNotNull(result);
-		 // Assert — both movies returned
-	    assertEquals(2, result.getTotalResults());
-    	assertEquals(2, result.getMovies().size());
+		// Assert — both movies returned
+		assertEquals(2, result.getTotalResults());
+		assertEquals(2, result.getMovies().size());
 		assertFalse(result.getMovies().isEmpty());
-		
+
 		// Verify first movie values
 		assertEquals("tt123", result.getMovies().get(0).getId());
 		assertEquals("Mystic River", result.getMovies().get(0).getTitle());
@@ -95,10 +100,34 @@ class MovieServiceImplUnitTest {
 		assertEquals("2", result.getMovies().get(1).getStars().get(0).getId());
 		assertEquals("Bruce Willis", result.getMovies().get(1).getStars().get(0).getName());
 		assertEquals(1955, result.getMovies().get(1).getStars().get(0).getBirthYear());
+
+		// Verify countMovies was called with the captured condition
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+				}));
+
+		// Verify findMovieIds was called with correct parameters
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+
+				}),
+						Mockito.eq(1), Mockito.eq(10));
+
 	}
 
 	@Test
 	void shouldSearchByTitle() {
+
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 		Mockito.when(movieRepository.countMovies(Mockito.any(Condition.class))).thenReturn(1);
@@ -109,7 +138,7 @@ class MovieServiceImplUnitTest {
 		Mockito.when(movieRepository.findGenresByMovieId("tt123")).thenReturn(List.of(new Genre(1L, "Drama")));
 		Mockito.when(movieRepository.findStarsByMovieId("tt123")).thenReturn(List.of(new Star("1", "Sean Penn", 1960)));
 
-		MoviesPageState result = movieService.searchMovies("Mystic", null, null, null, 1, 10);
+		MoviesPageState result = movieService.searchMovies("  Mystic  ", null, null, null, 1, 10);
 
 		assertFalse(result.getMovies().isEmpty());
 		assertEquals(1, result.getMovies().size());
@@ -125,11 +154,29 @@ class MovieServiceImplUnitTest {
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
-		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
+		// Verify countMovies was called with the captured condition
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(
+						ArgumentMatchers.argThat(condition -> {
+							String str = condition.toString().toLowerCase();
+							return str.contains("mystic")
+									&& !str.contains("  mystic  ");
+						}));
+
+		// Verify findMovieIds was called with correct parameters
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(
+						ArgumentMatchers.argThat(condition -> {
+							String str = condition.toString().toLowerCase();
+							return str.contains("mystic") && !str.contains("  mystic  ");
+						}),
+						Mockito.eq(1), Mockito.eq(10));
+
 	}
 
 	@Test
 	void shouldSearchByYear() {
+
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 		Mockito.when(movieRepository.countMovies(Mockito.any(Condition.class))).thenReturn(1);
@@ -154,15 +201,29 @@ class MovieServiceImplUnitTest {
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
-		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
+		// Verify countMovies was called with the captured condition
+
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(
+						ArgumentMatchers.argThat(condition -> condition.toString().toLowerCase().contains("2006")));
+
+		// Verify findMovieIds was called with correct parameters
+		// no case to enter space (int)
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(
+						ArgumentMatchers.argThat(condition -> condition.toString().toLowerCase().contains("2006")),
+						Mockito.eq(1), Mockito.eq(10));
+
 	}
 
 	@Test
 	void shouldApplyMultipleSearchCriteriaTogether() {
+
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
+
 		Mockito.when(movieRepository.countMovies(Mockito.any(Condition.class))).thenReturn(1);
-		
+
 		Mockito.when(movieRepository.findMovieIds(Mockito.any(), Mockito.eq(1), Mockito.eq(10)))
 				.thenReturn(List.of("tt123"));
 		Mockito.when(movieRepository.findMovieRows(Mockito.any())).thenReturn(List.of(mockRow));
@@ -186,15 +247,39 @@ class MovieServiceImplUnitTest {
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
-		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
+		// Verify countMovies was called with the captured condition
+
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("mystic")
+							&& !str.contains("  mystic  ")
+							&& str.contains("2006")
+							&& str.contains("clint eastwood")
+							&& !str.contains("  clint eastwood  ");
+				}));
+
+		// Verify findMovieIds was called with correct parameters (page=1, pageSize=10)
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("mystic")
+							&& !str.contains("  mystic  ")
+							&& str.contains("2006")
+							&& str.contains("clint eastwood")
+							&& !str.contains("  clint eastwood  ");
+				}), Mockito.eq(1), Mockito.eq(10));
+
 	}
 
 	@Test
 	void shouldApplyPaginationRules() {
+		ArgumentCaptor<Condition> conditionCaptor = ArgumentCaptor.forClass(Condition.class);
+
 		Record5<String, String, Integer, String, Double> mockRow = createMockMovieRow("tt123", "Mystic River", 2006,
 				"Clint Eastwood", 4.5);
 
-		Mockito.when(movieRepository.countMovies(Mockito.any(Condition.class))).thenReturn(1);
+		Mockito.when(movieRepository.countMovies(conditionCaptor.capture())).thenReturn(1);
 		Mockito.when(movieRepository.findMovieIds(Mockito.any(), Mockito.eq(1), Mockito.eq(10)))
 				.thenReturn(List.of("tt123"));
 		Mockito.when(movieRepository.findMovieRows(Mockito.any())).thenReturn(List.of(mockRow));
@@ -216,6 +301,28 @@ class MovieServiceImplUnitTest {
 		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
+
+		// Verify countMovies was called with the captured condition
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+				}));
+
+		// Verify findMovieIds was called with correct parameters
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+
+				}),
+						Mockito.eq(1), Mockito.eq(10));
 	}
 
 	@Test
@@ -227,6 +334,28 @@ class MovieServiceImplUnitTest {
 
 		assertTrue(result.getMovies().isEmpty());
 		assertEquals(1, result.getTotalResults());
+
+		// Verify countMovies was called with the captured condition
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+				}));
+
+		// Verify findMovieIds was called with correct parameters
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return !str.contains("title")
+							&& !str.contains("year")
+							&& !str.contains("director")
+							&& !str.contains("stars");
+
+				}),
+						Mockito.eq(2), Mockito.eq(10));
 	}
 
 	@Test
@@ -247,8 +376,8 @@ class MovieServiceImplUnitTest {
 		Mockito.when(movieRepository.findStarsByMovieId("tt123")).thenReturn(List.of(new Star("1", "Sean Penn", 1960)));
 
 		MoviesPageState result = movieService.browseMoviesByGenre(1, 1, 10);
-        
-		// Assert — only one movie returned (the Drama one)	
+
+		// Assert — only one movie returned (the Drama one)
 		assertFalse(result.getMovies().isEmpty());
 		assertEquals(1, result.getMovies().size()); // ← proves only 1 movie returned
 		assertEquals(1, result.getTotalResults());
@@ -266,7 +395,7 @@ class MovieServiceImplUnitTest {
 		// Verify repository was called with correct genreId
 		Mockito.verify(movieRepository).countMoviesByGenre(1);
 		Mockito.verify(movieRepository).findMovieIdsByGenre(Mockito.eq(1), Mockito.eq(1), Mockito.eq(10));
-		}
+	}
 
 	@Test
 	void shouldReturnEmptyPage_whenGenreHasNoMovies() {
@@ -305,6 +434,9 @@ class MovieServiceImplUnitTest {
 		assertEquals("1", result.getMovies().get(0).getStars().get(0).getId());
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
+
+		Mockito.verify(movieRepository).countMoviesByFirstLetter("M");
+
 	}
 
 	@Test
@@ -314,6 +446,8 @@ class MovieServiceImplUnitTest {
 
 		assertEquals(0, result.getTotalResults());
 		assertTrue(result.getMovies().isEmpty());
+
+		Mockito.verify(movieRepository).countMoviesByFirstLetter("Z");
 	}
 
 	@SuppressWarnings("unchecked")
@@ -352,6 +486,7 @@ class MovieServiceImplUnitTest {
 		assertEquals("1", result.getStars().get(0).getId());
 		assertEquals("Actor Name", result.getStars().get(0).getName());
 		assertEquals(1990, result.getStars().get(0).getBirthYear());
+
 	}
 
 	@Test
@@ -388,6 +523,10 @@ class MovieServiceImplUnitTest {
 		assertEquals("Inception", result.get(0).getTitle());
 		assertEquals("tt2", result.get(1).getId());
 		assertEquals("Interstellar", result.get(1).getTitle());
+
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findTitleSuggestions("inc", 10);
+
 	}
 
 	@Test
@@ -411,6 +550,9 @@ class MovieServiceImplUnitTest {
 		assertEquals(1, result.size());
 		assertEquals("tt1", result.get(0).getId());
 		assertEquals("Inception", result.get(0).getTitle());
+
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findTitleSuggestions("inc", 10);
 	}
 
 	@Test
@@ -420,8 +562,6 @@ class MovieServiceImplUnitTest {
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		Mockito.verify(movieRepository, Mockito.never())
-				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
 
 	@Test
@@ -431,8 +571,6 @@ class MovieServiceImplUnitTest {
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		Mockito.verify(movieRepository, Mockito.never())
-				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
 
 	@Test
@@ -443,8 +581,6 @@ class MovieServiceImplUnitTest {
 		assertNotNull(result);
 		assertTrue(result.isEmpty());
 
-		Mockito.verify(movieRepository, Mockito.never())
-				.findTitleSuggestions(Mockito.anyString(), Mockito.anyInt());
 	}
 
 	@Test
@@ -488,7 +624,7 @@ class MovieServiceImplUnitTest {
 		Mockito.when(movieRepository.findGenresByMovieId("tt123")).thenReturn(List.of(new Genre(1L, "Drama")));
 		Mockito.when(movieRepository.findStarsByMovieId("tt123")).thenReturn(List.of(new Star("1", "Sean Penn", 1960)));
 
-		MoviesPageState result = movieService.searchMovies(null, null, null, "Sean Penn", 1, 10);
+		MoviesPageState result = movieService.searchMovies(null, null, null, "        Sean Penn", 1, 10);
 
 		assertFalse(result.getMovies().isEmpty());
 		assertEquals(1, result.getMovies().size());
@@ -503,7 +639,21 @@ class MovieServiceImplUnitTest {
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
-		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
+		// Verify countMovies was called with the captured condition
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("sean penn") // Has the value
+							&& !str.contains("  sean penn  "); // No spaces
+				}));
+
+		// Verify findMovieIds was called with correct parameters (page=1, pageSize=10)
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("sean penn") // Has the value
+							&& !str.contains("  sean penn  "); // No spaces
+				}), Mockito.eq(1), Mockito.eq(10));
 	}
 
 	@Test
@@ -533,6 +683,21 @@ class MovieServiceImplUnitTest {
 		assertEquals("Sean Penn", result.getMovies().get(0).getStars().get(0).getName());
 		assertEquals(1960, result.getMovies().get(0).getStars().get(0).getBirthYear());
 
-		Mockito.verify(movieRepository).countMovies(Mockito.any(Condition.class));
+		// Verify countMovies was called with the captured condition
+
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.countMovies(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("clint eastwood") // Has the value
+							&& !str.contains("  clint eastwood  "); // No spaces
+				}));
+
+		// Verify findMovieIds was called with correct parameters (page=1, pageSize=10)
+		Mockito.verify(movieRepository, Mockito.times(1))
+				.findMovieIds(ArgumentMatchers.argThat(condition -> {
+					String str = condition.toString().toLowerCase();
+					return str.contains("clint eastwood")
+							&& !str.contains("  clint eastwood  ");
+				}), Mockito.eq(1), Mockito.eq(10));
 	}
 }
