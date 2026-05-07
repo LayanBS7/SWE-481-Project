@@ -1,102 +1,143 @@
 <div class="container py-4">
 
   <div class="mb-4">
-    <h1 class="mb-3">Search Results</h1>
+    <h1 class="fw-bold text-light mb-3">Search Results</h1>
   </div>
 
   <div
-    class="alert alert-light border d-flex flex-wrap gap-3"
+    class="alert bg-dark border border-secondary text-light d-flex flex-wrap gap-3 rounded-4"
     *ngIf="query.title || query.year || query.director || query.star"
   >
-    <span><b>Title:</b> {{ query.title || '-' }}</span>
-    <span><b>Year:</b> {{ query.year || '-' }}</span>
-    <span><b>Director:</b> {{ query.director || '-' }}</span>
-    <span><b>Star:</b> {{ query.star || '-' }}</span>
+    <span><b class="text-info">Title:</b> {{ query.title || '-' }}</span>
+    <span><b class="text-info">Year:</b> {{ query.year || '-' }}</span>
+    <span><b class="text-info">Director:</b> {{ query.director || '-' }}</span>
+    <span><b class="text-info">Star:</b> {{ query.star || '-' }}</span>
   </div>
 
-  <div class="text-center my-4" *ngIf="loading()">
+  <div class="text-center text-light my-4" *ngIf="loading()">
     Loading...
   </div>
 
-  <div class="alert alert-danger" *ngIf="!loading() && errorMessage()">
+  <div class="alert alert-danger rounded-4" *ngIf="!loading() && errorMessage()">
     {{ errorMessage() }}
   </div>
 
   <div
-    class="alert alert-warning"
+    class="alert alert-warning rounded-4"
     *ngIf="!loading() && !errorMessage() && pageState() && movies().length === 0"
   >
     No movies found.
   </div>
 
   <div class="row g-4" *ngIf="!loading() && movies().length > 0">
+
     <div class="col-12" *ngFor="let movie of movies()">
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h3 class="h5 card-title mb-3">
-          <h3 class="h5 card-title mb-3">
-<a
-  [routerLink]="['/movies', movie.id]"
-  [queryParams]="{ originUrl: router.url }"
-  class="text-decoration-none"
->
-  {{ movie.title }}
-</a>
-</h3>
+
+      <div class="card bg-dark border-secondary shadow-sm rounded-4">
+
+        <div class="card-body p-4">
+
+          <h3 class="h5 fw-bold card-title mb-3">
+
+            <a
+              [routerLink]="['/movies', movie.id]"
+              [queryParams]="{ originUrl: router.url }"
+              class="link-info text-decoration-none"
+            >
+              {{ movie.title }}
+            </a>
+
           </h3>
 
-          <p class="mb-1"><strong>Year:</strong> {{ movie.year }}</p>
-          <p class="mb-1"><strong>Director:</strong> {{ movie.director }}</p>
-          <p class="mb-2"><strong>Rating:</strong> {{ movie.rating }}</p>
+          <p class="mb-1 text-light">
+            <strong class="text-white">Year:</strong> {{ movie.year }}
+          </p>
+
+          <p class="mb-1 text-light">
+            <strong class="text-white">Director:</strong> {{ movie.director }}
+          </p>
+
+          <p class="mb-2 text-light">
+            <strong class="text-white">Rating:</strong> {{ movie.rating }}
+          </p>
 
           <p class="mb-2">
-            <strong>Genres:</strong>
+
+            <strong class="text-white">Genres:</strong>
+
             <ng-container *ngFor="let g of movie.genres; let last = last">
+
               <a
                 [routerLink]="['/movies/genre', g.id]"
                 [queryParams]="{ genreName: g.name }"
-                class="text-decoration-none"
+                class="link-info text-decoration-none"
               >
+
                 {{ g.name }}
-              </a><span *ngIf="!last">, </span>
+
+              </a>
+
+              <span class="text-light" *ngIf="!last">, </span>
+
             </ng-container>
+
           </p>
 
           <p class="mb-0">
-            <strong>Stars:</strong>
+
+            <strong class="text-white">Stars:</strong>
+
             <ng-container *ngFor="let s of movie.stars; let last = last">
-              <a [routerLink]="['/stars', s.id]" class="text-decoration-none" [queryParams]="{ originUrl: router.url }"
->
+
+              <a
+                [routerLink]="['/stars', s.id]"
+                class="link-info text-decoration-none"
+                [queryParams]="{ originUrl: router.url }"
+              >
+
                 {{ s.name }}
-              </a><span *ngIf="!last">, </span>
+
+              </a>
+
+              <span class="text-light" *ngIf="!last">, </span>
+
             </ng-container>
+
           </p>
+
         </div>
+
       </div>
+
     </div>
+
   </div>
 
   <div
     class="d-flex justify-content-center align-items-center gap-3 mt-4"
     *ngIf="!loading() && pageState()"
   >
+
     <button
-      class="btn btn-primary"
+      class="btn btn-info rounded-pill px-4"
       (click)="previousPage()"
       [disabled]="!pageState()?.hasPrev"
     >
       Previous
     </button>
 
-    <span class="fw-semibold">Page {{ pageState()?.page }}</span>
+    <span class="fw-semibold text-light">
+      Page {{ pageState()?.page }}
+    </span>
 
     <button
-      class="btn btn-primary"
+      class="btn btn-info rounded-pill px-4"
       (click)="nextPage()"
       [disabled]="!pageState()?.hasNext"
     >
       Next
     </button>
+
   </div>
 
 </div>

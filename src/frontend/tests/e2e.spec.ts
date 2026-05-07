@@ -30,7 +30,7 @@
 
 import { test, expect } from '@playwright/test';
 
-const FRONTEND_URL = 'http://localhost:4200';
+const FRONTEND_URL = 'https://localhost:4200';
 
 // Real IDs that exist in the database — consistent with CI/CD yaml
 const MOVIE_ID = 'tt0378947';

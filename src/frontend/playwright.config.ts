@@ -17,6 +17,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true, //for CI workflow
       },
       testMatch: /e2e\.spec\.ts/,
     },
@@ -26,6 +27,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Firefox'],
         storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true, //for CI workflow
       },
       testMatch: /e2e\.spec\.ts/,
     },
@@ -35,6 +37,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Safari'],
         storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true, //for CI workflow
       },
       testMatch: /e2e\.spec\.ts/,
     },

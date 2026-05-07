@@ -6,7 +6,6 @@ import com.swe481.backend.Dto.Auth.LoginResponse;
 import com.swe481.backend.Dto.Auth.RegisterRequest;
 import com.swe481.backend.Dto.Auth.RegisterResponse;
 import com.swe481.backend.service.serviceInterface.AuthService;
-import static com.jooq.swe481.generated.tables.Customers.CUSTOMERS;
 
 import java.time.LocalDate;
 
@@ -19,11 +18,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthServiceImpl implements AuthService {
 
-    private final DSLContext dsl; // enable JOOQ type-safe queries
     private final CustomerRepository customerRepository;
 
     public AuthServiceImpl(DSLContext dsl, CustomerRepository customerRepository) {
-        this.dsl = dsl;
         this.customerRepository = customerRepository;
     }
 

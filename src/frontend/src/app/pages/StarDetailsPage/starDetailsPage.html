@@ -1,123 +1,112 @@
-<!-- Update the whole code by using bootstrap layout, no inling styling, and preserves selectors/tests-->
-
-
 <div class="container py-4">
-  <div class="card shadow-sm">
+
+  <div class="card bg-dark border-secondary shadow-sm rounded-4">
+
     <div class="card-body p-4 p-md-5">
 
-      <div *ngIf="isLoading()" class="text-muted">
+      <div *ngIf="isLoading()" class="text-light-emphasis">
         Loading star details…
       </div>
 
-      <div *ngIf="error()" class="alert alert-danger mb-3">
+      <div *ngIf="error()" class="alert alert-danger rounded-4 mb-3">
         {{ error() }}
       </div>
 
       <ng-container *ngIf="!isLoading() && star() as s">
 
-        <button class="btn btn-link ps-0 mb-3 text-decoration-none"
+        <button
+          class="btn btn-link link-info ps-0 mb-3 text-decoration-none"
           (click)="back()">
+
           ← Back
+
         </button>
 
         <div class="mb-4">
-          <p class="text-uppercase text-muted fw-bold small mb-2">Star Details</p>
-          <h2 class="fw-bold mb-0">{{ s.name }}</h2>
+
+          <p class="text-uppercase text-info fw-bold small mb-2">
+            Star Details
+          </p>
+
+          <h2 class="fw-bold text-light mb-0">
+            {{ s.name }}
+          </h2>
+
         </div>
 
         <div class="row g-4">
 
-
           <div class="col-12 col-lg-4" *ngIf="s.birthYear != null">
-  <div class="card h-100 border-0 bg-light">
-    <div class="card-body">
-      <h5 class="fw-bold mb-3">Profile</h5>
 
-      <p class="mb-0">
-        <span class="fw-bold">Birth Year: </span>
-        <span>{{ s.birthYear }}</span>
-      </p>
-    </div>
-  </div>
-</div>
+            <div class="card h-100 bg-dark border-secondary rounded-4">
 
-
-
-     <div [class]="s.birthYear != null ? 'col-12 col-lg-8' : 'col-12'">
-            <div class="card h-100 border-0 bg-light">
               <div class="card-body">
-                <h5 class="fw-bold mb-3">Movies</h5>
 
-                <div *ngIf="!movies()?.length" class="text-muted">
+                <h5 class="fw-bold text-light mb-3">
+                  Profile
+                </h5>
+
+                <p class="mb-0 text-light">
+
+                  <span class="fw-bold">Birth Year: </span>
+
+                  <span>{{ s.birthYear }}</span>
+
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div [class]="s.birthYear != null ? 'col-12 col-lg-8' : 'col-12'">
+
+            <div class="card h-100 bg-dark border-secondary rounded-4">
+
+              <div class="card-body">
+
+                <h5 class="fw-bold text-light mb-3">
+                  Movies
+                </h5>
+
+                <div *ngIf="!movies()?.length" class="text-light-emphasis">
                   No movies found.
                 </div>
 
-                <ul class="list-group list-group-flush movie-list" *ngIf="movies()?.length">
-                  <li class="list-group-item bg-transparent px-0" *ngFor="let m of movies()">
-                    <a class="text-decoration-none movie-link"
-                      [routerLink]="['/movies', m.id]"   [queryParams]="{originUrl: originUrl}">
+                <ul
+                  class="list-group list-group-flush movie-list"
+                  *ngIf="movies()?.length">
+
+                  <li
+                    class="list-group-item bg-transparent border-secondary px-0"
+                    *ngFor="let m of movies()">
+
+                    <a
+                      class="link-info text-decoration-none movie-link"
+                      [routerLink]="['/movies', m.id]"
+                      [queryParams]="{originUrl: originUrl}">
+
                       {{ m.title }}
+
                     </a>
+
                   </li>
+
                 </ul>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
+
       </ng-container>
 
     </div>
+
   </div>
+
 </div>
-
-
-
-
-
-<!-- <div class="container my-4">
-  <div class="card shadow-sm">
-    <div class="card-body">
-
-      <div *ngIf="isLoading()" class="text-muted" data-testid="star-loading">
-        Loading star details…
-      </div>
-
-      <div *ngIf="error()" class="text-danger mb-3" data-testid="star-error">
-        {{ error() }}
-      </div>
-
-      <ng-container *ngIf="!isLoading() && star() as s">
-        <h2 class="fw-bold mb-4" data-testid="star-name">
-          {{ s.name }}
-        </h2>
-
-        <div class="mb-4">
-          <p class="mb-0" *ngIf="s.birthYear != null">
-            <strong>Birth Year:</strong>
-            <span data-testid="star-birthyear">{{ s.birthYear }}</span>
-          </p>
-        </div>
-
-        <div>
-          <h5 class="fw-bold mb-3">Movies</h5>
-
-          <div *ngIf="!movies()?.length" class="text-muted" data-testid="no-movies">
-            No movies found.
-          </div>
-
-          <ul class="movie-list ps-3 mb-0" *ngIf="movies()?.length" data-testid="movies-list">
-            <li *ngFor="let m of movies()" class="mb-1">
-              <a
-                class="movie-link"
-                data-testid="movie-link"
-                [routerLink]="['/movies', m.id]">
-                {{ m.title }}
-              </a>
-            </li>
-          </ul>
-        </div>
-      </ng-container>
-
-    </div>
-  </div>
-</div> -->

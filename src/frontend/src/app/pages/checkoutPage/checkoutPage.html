@@ -5,79 +5,102 @@
          
       
     <div class="d-flex flex-column gap-3">
-      <label class="form-label" for="checkoutFirstName">Name on Card (First Name)</label>
+
+      <label class="form-label text-light" for="checkoutFirstName">
+        Name on Card (First Name)
+      </label>
+
       <input
-  class="form-control"
-  id="checkoutFirstName"
-  [value]="firstName()"
-  (input)="setFirstName(($any($event.target).value))"
-  (blur)="firstNameTouched.set(true)"
-  placeholder="First name"
-/>
+        class="form-control bg-dark text-light border-secondary rounded-pill"
+        id="checkoutFirstName"
+        [value]="firstName()"
+        (input)="setFirstName(($any($event.target).value))"
+        (blur)="firstNameTouched.set(true)"
+        placeholder="First name"
+      />
 
-<div *ngIf="firstName() && !isValidCardName(firstName())"
-  class="text-danger small">
-  Name on card must contain English letters only
-</div>
+      <div
+        *ngIf="firstName() && !isValidCardName(firstName())"
+        class="text-danger small">
 
-      <label class="form-label" for="checkoutLastName">Name on Card (Last Name)</label>
+        Name on card must contain English letters only
+
+      </div>
+
+      <label class="form-label text-light" for="checkoutLastName">
+        Name on Card (Last Name)
+      </label>
+
       <input
-  class="form-control"
-  id="checkoutLastName"
-  [value]="lastName()"
-  (input)="setLastName(($any($event.target).value))"
-  (blur)="lastNameTouched.set(true)"
-  placeholder="Last name"
-/>
+        class="form-control bg-dark text-light border-secondary rounded-pill"
+        id="checkoutLastName"
+        [value]="lastName()"
+        (input)="setLastName(($any($event.target).value))"
+        (blur)="lastNameTouched.set(true)"
+        placeholder="Last name"
+      />
 
-<div *ngIf="lastName() && !isValidCardName(lastName())"
-  class="text-danger small">
-  Name on card must contain English letters only
-</div>
+      <div
+        *ngIf="lastName() && !isValidCardName(lastName())"
+        class="text-danger small">
 
-      <label class="form-label" for="checkoutCard">Card Number</label>
+        Name on card must contain English letters only
+
+      </div>
+
+      <label class="form-label text-light" for="checkoutCard">
+        Card Number
+      </label>
+
       <input
-  class="form-control"
-  id="checkoutCard"
-  [value]="cardNumber()"
-  (input)="setCardNumber(($any($event.target).value))"
-  placeholder="0000 0000 0000 0000"
-  maxlength="20"
-  type="text"
-  inputmode="numeric"
-  pattern="[0-9 ]*"
-  
-/>
-<div *ngIf="cardNumber() && !isValidCcNumber(cardNumber())"
-  class="text-danger small">
-  Card number must contain digits only
-</div>
+        class="form-control bg-dark text-light border-secondary rounded-pill"
+        id="checkoutCard"
+        [value]="cardNumber()"
+        (input)="setCardNumber(($any($event.target).value))"
+        placeholder="0000 0000 0000 0000"
+        maxlength="20"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9 ]*"
+      />
 
+      <div
+        *ngIf="cardNumber() && !isValidCcNumber(cardNumber())"
+        class="text-danger small">
 
+        Card number must contain digits only
 
-      <label class="form-label" for="checkoutExpiration">Card Expiration Date</label>
+      </div>
+
+      <label class="form-label text-light" for="checkoutExpiration">
+        Card Expiration Date
+      </label>
+
       <input
-  class="input form-control"
-  id="checkoutExpiration"
-  type="date"
-  [value]="expiration()"
-
-  (input)="setExpiration(($any($event.target).value))"
-  maxlength="50"
-/>
+        class="form-control bg-dark text-light border-secondary rounded-pill"
+        id="checkoutExpiration"
+        type="date"
+        [value]="expiration()"
+        (input)="setExpiration(($any($event.target).value))"
+        maxlength="50"
+      />
 
       <button
-        class="btn btn-primary mt-2"
+        class="btn btn-info rounded-pill mt-2"
         (click)="submit()"
         [disabled]="isLoading() || !firstName() || !lastName() || !cardNumber() || !expiration() || !isValidCardName(firstName()) || !isValidCardName(lastName()) || !isValidCcNumber(cardNumber())"
       >
+
         {{ isLoading() ? 'Processing…' : 'Pay Now' }}
+
       </button>
 
-      <div *ngIf="error()" class="alert alert-danger mt-2">
+      <div *ngIf="error()" class="alert alert-danger rounded-4 mt-2">
         {{ error() }}
       </div>
 
     </div>
+
   </div>
-</section> 
+
+</section>

@@ -1,110 +1,134 @@
 <div class="container my-4">
 
 
- <h2 class="text-center fw-bold mb-1" >IMDB Movie Store</h2>
+ <h2 class="text-center fw-bold text-light mb-1">IMDB Movie Store</h2>
 
 
- <div class="card shadow-sm mb-4">
+ <div class="card bg-dark border-secondary shadow-sm rounded-4 mb-4">
    <div class="card-body">
 
 
-     <h5 class="fw-bold mb-3">Search Movies</h5>
+     <h5 class="fw-bold text-light mb-3">Search Movies</h5>
 
 
      <div class="row g-3 align-items-end">
 
 
        <div class="col-md-2 position-relative">
-         <label class="form-label" for="titleInput">Title</label>
+         <label class="form-label text-light" for="titleInput">Title</label>
+
          <input
-           class="form-control"
+           class="form-control bg-dark-subtle border-secondary"
            id="titleInput"
            placeholder="Search by title"
            name="title"
            [(ngModel)]="filters.title"
            (ngModelChange)="onTitleInputChange($event)"
-          (keydown)="allowOnlyEnglish($event)" 
+           (keydown)="allowOnlyEnglish($event)" 
            autocomplete="off" />
 
+        <div
+          class="list-group position-absolute w-100 shadow-sm z-3 autocomplete-dropdown"
+          *ngIf="showSuggestions"
+        >
 
-    <div
-  class="list-group position-absolute w-100 shadow-sm z-3 autocomplete-dropdown"
-  *ngIf="showSuggestions"
->
-  <button
-    type="button"
-    class="list-group-item list-group-item-action"
-    *ngFor="let suggestion of titleSuggestions"
-    (click)="selectSuggestion(suggestion)"
-  >
-    {{ suggestion.title }}
-  </button>
-</div>
+          <button
+            type="button"
+            class="list-group-item list-group-item-action"
+            *ngFor="let suggestion of titleSuggestions"
+            (click)="selectSuggestion(suggestion)"
+          >
+
+            {{ suggestion.title }}
+
+          </button>
+
+        </div>
+
        </div>
 
 
        <div class="col-md-2">
-         <label class="form-label" for="yearInput">Year</label>
+
+         <label class="form-label text-light" for="yearInput">Year</label>
+
          <input
            type="number"
-           class="form-control"
+           class="form-control bg-dark-subtle border-secondary"
            id="yearInput"
            placeholder=" e.g. 1994"
            [(ngModel)]="filters.year" />
-         <div class="text-danger small mt-1" *ngIf="yearError">
+
+         <div class="text-info small mt-1" *ngIf="yearError">
            {{ yearError }}
          </div>
+
        </div>
 
 
        <div class="col-md-2">
-         <label class="form-label" for="directorInput">Director</label>
+
+         <label class="form-label text-light" for="directorInput">Director</label>
+
          <input
-           class="form-control"
+           class="form-control bg-dark-subtle border-secondary"
            id="directorInput"
            placeholder="Search by director..."
            name="director"
            (keydown)="allowOnlyEnglish($event)" 
            [(ngModel)]="filters.director" />
+
        </div>
 
 
        <div class="col-md-2">
-         <label class="form-label" for="starInput">Star Name</label>
+
+         <label class="form-label text-light" for="starInput">Star Name</label>
+
          <input
-           class="form-control"
+           class="form-control bg-dark-subtle border-secondary"
            id="starInput"
            placeholder="Search by star..."
            name="star"
            (keydown)="allowOnlyEnglish($event)" 
            [(ngModel)]="filters.star" />
+
        </div>
 
 
        <div class="col-md-2 d-grid">
+
          <button
-           class="btn btn-primary"
+           class="btn btn-info"
            (click)="goToSearchResults()"
            [disabled]="isSearchDisabled">
+
            Search
+
          </button>
+
        </div>
 
 
        <div class="col-md-2 d-grid">
-         <button class="btn btn-outline-secondary" (click)="onClear()">
+
+         <button class="btn btn-outline-info" (click)="onClear()">
+
            Clear
+
          </button>
+
        </div>
+
      </div>
 
 
-     <div class="text-danger mt-2" *ngIf="searchError">
+     <div class="text-info mt-2" *ngIf="searchError">
        {{ searchError }}
      </div>
 
 
-     <small class="text-muted d-block mt-2">
+     <small class="text-light-emphasis d-block mt-2">
        * Enter at least one search criterion.
      </small>
 
@@ -113,23 +137,33 @@
  </div>
 
 
- <h6 class="fw-bold mb-2">Browse by Genre</h6>
+ <h6 class="fw-bold text-light mb-2">Browse by Genre</h6>
+
  <div class="d-flex flex-wrap gap-2 mb-4">
+
    <button *ngFor="let g of genres"
-           class="btn btn-sm btn-outline-secondary"
+           class="btn btn-sm btn-outline-info"
            (click)="goToBrowseGenre(g)">
+
      {{ g.name }}
+
    </button>
+
  </div>
 
 
- <h6 class="fw-bold mb-2">Browse by Title</h6>
+ <h6 class="fw-bold text-light mb-2">Browse by First Letter</h6>
+
  <div class="d-flex flex-wrap gap-2">
+
    <button *ngFor="let t of titleFilters"
-           class="btn btn-sm btn-outline-secondary"
+           class="btn btn-sm btn-outline-info"
            (click)="goToBrowseTitle(t)">
+
      {{ t }}
+
    </button>
+
  </div>
 
 </div>

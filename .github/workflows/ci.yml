@@ -563,7 +563,7 @@ jobs:
         run: |
           echo "Waiting for backend..."
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:8080/api/genres > /dev/null 2>&1; then
+            if curl -k -sf https://localhost:8443/api/genres > /dev/null 2>&1; then
               echo "Backend is ready after $((i * 10))s"
               break
             fi
@@ -582,7 +582,7 @@ jobs:
         run: |
           echo "Waiting for frontend..."
           for i in $(seq 1 20); do
-            if curl -sf http://localhost:4200 > /dev/null 2>&1; then
+            if curl -k -sf https://localhost:4200 > /dev/null 2>&1; then
               echo "Frontend is ready after $((i * 10))s"
               break
             fi
