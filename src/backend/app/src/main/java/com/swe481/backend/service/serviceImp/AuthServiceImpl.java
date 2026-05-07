@@ -74,12 +74,10 @@ public class AuthServiceImpl implements AuthService {
      *             ccNumber, ccExpiration, ccFirstName, ccLastName)
      *
      * 1) Validate all required fields are not null/blank
-     * 2) Validate ccExpiration is a parseable date (yyyy-MM-dd)
-     * 3) Validate ccExpiration is not in the past
-     * 4) Validate ccNumber is exactly 16 digits
-     * 5) Check email is not already taken
-     * 6) Insert credit card and customer into DB via CustomerRepository
-     * 7) Return generated customerId with success response
+     * 2) Validate ccExpiration is not in the past
+     * 3) Check email is not already taken
+     * 4) Insert credit card and customer into DB via CustomerRepository
+     * 5) Return generated customerId with success response
      *
      * @param request {
      *                "firstName": "Loba",
