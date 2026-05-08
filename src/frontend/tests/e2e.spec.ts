@@ -377,7 +377,6 @@ test.describe('Browse Movies', () => {
   });
 
 });
-
 // ============================================================
 // CART TESTS
 // ============================================================
@@ -440,10 +439,11 @@ test.describe('Cart', () => {
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
 
-    const finalClearBtn = page.getByRole('button', { name: 'Clear Cart' });
+    // Ensure all remaining cart items are removed before final assertion
+    const removeBtns = page.getByRole('button', { name: 'Remove' });
 
-    if (await finalClearBtn.isVisible()) {
-      await finalClearBtn.click();
+    while (await removeBtns.count() > 0) {
+      await removeBtns.first().click();
     }
 
     // Final empty cart assertion
