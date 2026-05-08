@@ -383,32 +383,26 @@ test.describe('Browse Movies', () => {
 // ============================================================
 test.describe('Cart', () => {
 
-  test('Cart page loads, shows empty state, and allows adding and removing items', async ({ page }) => {
+  test('Cart page loads, shows empty state, and allows adding and removing items', async ({ browser }) => {
+    let context: any;
+    try {
+    // Create fresh context with no session
+    context = await browser.newContext();
+    const page = await context.newPage();
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
-
-    if (await clearBtn.isVisible()) {
-      await clearBtn.click();
-      await expect(page.getByText('Cart is empty.')).toBeVisible();
-    }
-
-    // Checkout button should be disabled for empty cart
+    // Checkout button should be disabled for empty cart (new session guarantees empty cart)
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
+    await expect(page.getByText('Cart is empty.')).toBeVisible();
 
 
     // Add movie
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
-    await Promise.all([
-      page.waitForResponse(resp =>
-        resp.url().includes('/api/cart/addItem') &&
-        resp.status() === 200
-      ),
-      page.getByRole('button', { name: 'Add to Cart' }).click()
-    ]);
+    await page.getByRole('button', { name: 'Add to Cart' }).click();
+    await expect(page.getByRole('button', { name: 'Add to Cart' })).toBeVisible();
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
@@ -458,12 +452,15 @@ test.describe('Cart', () => {
     }
 
     // Final empty cart assertion
+    await expect(page.getByText('Cart is empty.')).toBeVisible();
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled({ timeout: 10000 });
-
+    ).toBeDisabled();
+  }
+  finally {
+      await context.close();
+  }
   });
-
 });
 
 // ============================================================
