@@ -1,4 +1,5 @@
 package com.swe481.backend.ControllerIntegrationTesting;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -18,6 +19,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class CheckoutControllerIntegrationTesting {
     @Autowired
     private MockMvc mockMvc;
+    private MockHttpSession session;
+    
+    @BeforeEach
+    public void setup() throws Exception {
+        // Create a fresh session for each test — ensures isolation
+        session = new MockHttpSession();
+        session.setAttribute("customerId", 135002);
+}
+
 
     @Test
     void checkoutWhenMissingFieldsShouldReturn400() throws Exception {
@@ -27,6 +37,7 @@ public class CheckoutControllerIntegrationTesting {
 
         mockMvc.perform(
                 post("/api/checkout")
+                        .session(session)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson)
         )
@@ -48,9 +59,6 @@ public class CheckoutControllerIntegrationTesting {
     
     @Test
     void checkoutWhenValidDataAndCartExistsShouldReturn200() throws Exception {
-        // Use shared session so cart and checkout share the same session
-        MockHttpSession session = new MockHttpSession();
-
         // Step 1 — add movie to cart
         String addToCartJson = """
             {
@@ -104,5 +112,34 @@ public class CheckoutControllerIntegrationTesting {
 
                 // 4. TYPES
                 .andExpect(jsonPath("$.success").isBoolean())
-                .andExpect(jsonPath("$.message").isString());
-    }   }
+                .andExpect(jsonPath("$.message").isString())
+                .andDo(result -> System.out.println(
+        result.getResponse().getContentAsString()
+));;
+    }  
+
+    /*
+ * Checkout endpoint should reject unauthorized requests
+ */
+@Test
+void checkoutShouldReturn401WhenUnauthorized()
+        throws Exception {
+
+    String requestJson = """
+        {
+          "firstName": "Janet",
+          "lastName": "Trink",
+          "cardNumber": "1354895485215896548",
+          "expiration": "2004-03-25"
+        }
+    """;
+
+    mockMvc.perform(
+            post("/api/checkout")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(requestJson))
+
+            .andExpect(status().isUnauthorized());
+}
+
+}
