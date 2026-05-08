@@ -86,14 +86,16 @@ export class CartPageComponent {
       });
   }
 
-  clearCartLocal() {
+  async clearCartLocal() {
     const current = this.cart();
     if (!current) return;
 
-    current.items.forEach(item => {
-    const result = this.cartService.deleteItem(item.movieId);
-    if (result) result.subscribe();
-    });
+    // Wait for ALL deletes to complete before updating local state
+    const deletePromises = current.items.map(item =>
+        this.cartService.deleteItem(item.movieId).toPromise()
+    );
+    
+    await Promise.all(deletePromises);
 
     this.cart.set({
         ...current,

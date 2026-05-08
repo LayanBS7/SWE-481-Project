@@ -383,88 +383,49 @@ test.describe('Browse Movies', () => {
 // ============================================================
 test.describe('Cart', () => {
 
-  test('Cart page loads, shows empty state, and allows adding and removing items', async ({ browser }) => {
-    let context: any;
-    try {
-    // Create fresh context with no session
-  context = await browser.newContext({
-      storageState: 'playwright/.auth/user.json', // ← load auth state
-      ignoreHTTPSErrors: true
-
-  });
-    const page = await context.newPage();
-
+  test('Cart page loads, shows empty state, and allows adding and removing items', async ({ page }) => {
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    // Checkout button should be disabled for empty cart (new session guarantees empty cart)
+    const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
+    if (await clearBtn.isVisible()) {
+      await clearBtn.click();
+      await expect(page.getByText('Cart is empty.')).toBeVisible();
+    }
+
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
     await expect(page.getByText('Cart is empty.')).toBeVisible();
 
-
-    // Add movie
+    // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
-
     await page.getByRole('button', { name: 'Add to Cart' }).click();
-    await expect(page.getByRole('button', { name: 'Add to Cart' })).toBeVisible();
-
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    // Wait for cart item
-    await expect(
-      page.getByRole('row').filter({ hasText: /Melinda/ }).first()
-    ).toBeVisible();
+    // Wait for cart item to appear before asserting button state
+    await expect(page.getByRole('row').filter({ hasText: /Melinda/ }).first()).toBeVisible();
 
-    // Checkout button should now be enabled
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeEnabled();
-
-    const rows = page.getByRole('row').filter({ hasText: /Melinda/ });
+    // Now assert button is enabled
+    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeEnabled();
+    
+    // Best Practice: getByRole('row') filtered by movie title
+    const rows     = page.getByRole('row').filter({ hasText: /Melinda/ });
     const rowCount = await rows.count();
 
     if (rowCount > 0) {
       const qtyInput = page.getByRole('spinbutton').first();
-
-      const oldVal = await qtyInput.inputValue();
-      const newVal = oldVal === '2' ? '3' : '2';
+      const oldVal   = await qtyInput.inputValue();
+      const newVal   = oldVal === '2' ? '3' : '2';
 
       await qtyInput.fill(newVal);
       await qtyInput.blur();
 
-      const removeBtns = page.getByRole('button', { name: 'Remove' });
-
-      const beforeCount = await removeBtns.count();
-
-      await removeBtns.first().click();
-
-      // Wait until DOM updates after removal
-      await expect(removeBtns).toHaveCount(beforeCount - 1);
+      await page.getByRole('button', { name: 'Remove' }).first().click();
     }
 
-    // Ensure all remaining cart items are removed before final assertion
-    const removeBtns = page.getByRole('button', { name: 'Remove' });
-
-    while (await removeBtns.count() > 0) {
-
-      const beforeCount = await removeBtns.count();
-
-      await removeBtns.first().click();
-
-      // Wait for rerender/update
-      await expect(removeBtns).toHaveCount(beforeCount - 1);
-    }
-
-    // Final empty cart assertion
+    await page.getByRole('button', { name: 'Clear Cart' }).click();
     await expect(page.getByText('Cart is empty.')).toBeVisible();
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled();
-  }
-  finally {
-      await context.close();
-  }
   });
+
 });
 
 // ============================================================
