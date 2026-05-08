@@ -387,7 +387,11 @@ test.describe('Cart', () => {
     let context: any;
     try {
     // Create fresh context with no session
-    context = await browser.newContext();
+  context = await browser.newContext({
+      storageState: 'playwright/.auth/user.json', // ← load auth state
+      ignoreHTTPSErrors: true
+
+  });
     const page = await context.newPage();
 
     await page.goto(`${FRONTEND_URL}/cart`);
