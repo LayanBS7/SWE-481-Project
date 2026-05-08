@@ -1,136 +1,291 @@
-<header class="px-4 py-3 border-bottom d-flex align-items-center gap-2">
-  <img src="/favicon.ico" alt="PLOT BOX logo" width="64" height="64" />
-  <span class="fw-bold fs-5">PLOT BOX</span>
+<header class="bg-black border-bottom border-secondary px-4 py-3 d-flex align-items-center gap-2">
+  <span class="fw-bold fs-5 text-light">PLOT BOX</span>
 </header>
 
 <section class="page-wrap container d-flex justify-content-center py-4">
-  <div class="card shadow-sm p-5 col-12">
-    <p class="text-muted text-center mb-0 fs-5">Millions of movies. One account.</p>
-    <h2 class="title text-center mb-4 mt-3 fs-3">Let's create your account</h2>
+
+  <div class="card bg-dark border-secondary shadow-sm rounded-4 p-5 col-12">
+
+    <p class="text-light-emphasis text-center mb-0 fs-5">
+      Millions of movies. One account.
+    </p>
+
+    <h2 class="title text-light text-center mb-4 mt-3 fs-3">
+      Let's create your account
+    </h2>
 
     <div class="form d-flex flex-column gap-3">
-      <p class="fw-semibold text-secondary small mb-0">Personal Information</p>
+
+      <p class="fw-semibold text-info small mb-0">
+        Personal Information
+      </p>
 
       <!-- Customer fields -->
       <div>
+
         <div class="row g-3">
+
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="firstName">First Name</label>
-            <input class="input form-control" id="firstName" [value]="firstName()" (input)="setFirstName(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
+
+            <label class="label form-label fw-semibold text-light small" for="firstName">
+              First Name
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="firstName"
+              [value]="firstName()"
+              (input)="setFirstName(($any($event.target).value))"
+              (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
+
           </div>
+
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="lastName">Last Name</label>
-            <input class="input form-control" id="lastName" [value]="lastName()" (input)="setLastName(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
+
+            <label class="label form-label fw-semibold text-light small" for="lastName">
+              Last Name
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="lastName"
+              [value]="lastName()"
+              (input)="setLastName(($any($event.target).value))"
+              (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
+
           </div>
+
         </div>
+
       </div>
 
       <div>
 
-        <label class="label form-label fw-semibold text-secondary small" for="email">Email</label>
-        <input class="input form-control" id="email" type="email" [value]="email()" (input)="setEmail(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
-          (blur)="markEmailTouched()" placeholder="name@example.com" maxlength="50" />
+        <label class="label form-label fw-semibold text-light small" for="email">
+          Email
+        </label>
+
+        <input
+          class="input form-control bg-dark text-light border-secondary rounded-3"
+          id="email"
+          type="email"
+          [value]="email()"
+          (input)="setEmail(($any($event.target).value))"
+          (keydown)="allowOnlyEnglish($event)"
+          (blur)="markEmailTouched()"
+          placeholder="name@example.com"
+          maxlength="50" />
+
       </div>
-      <div *ngIf="emailTouched() && !isValidEmail(email())" class="err-box text-danger small">
+
+      <div *ngIf="emailTouched() && !isValidEmail(email())"
+        class="err-box text-danger small">
+
         Invalid email format
+
       </div>
 
       <div>
+
         <div class="row g-3">
+
           <div class="col-md-6">
 
-            <label class="label form-label fw-semibold text-secondary small" for="password">Password</label>
-            <input class="input form-control" id="password" type="password" [value]="password()"
-              (input)="setPassword(($any($event.target).value))" placeholder="••••••••" (keydown)="allowOnlyEnglish($event)"
+            <label class="label form-label fw-semibold text-light small" for="password">
+              Password
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="password"
+              type="password"
+              [value]="password()"
+              (input)="setPassword(($any($event.target).value))"
+              placeholder="••••••••"
+              (keydown)="allowOnlyEnglish($event)"
               maxlength="20" />
+
           </div>
 
-
-          <!--confirm password field -->
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="confirmPassword">Confirm Password</label>
-            <input class="input form-control" id="confirmPassword" type="password" [value]="confirmPassword()"
-              (input)="setConfirmPassword(($any($event.target).value))" (blur)="markConfirmTouched()" (keydown)="allowOnlyEnglish($event)"
-              placeholder="••••••••" maxlength="20" />
+
+            <label class="label form-label fw-semibold text-light small" for="confirmPassword">
+              Confirm Password
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="confirmPassword"
+              type="password"
+              [value]="confirmPassword()"
+              (input)="setConfirmPassword(($any($event.target).value))"
+              (blur)="markConfirmTouched()"
+              (keydown)="allowOnlyEnglish($event)"
+              placeholder="••••••••"
+              maxlength="20" />
+
           </div>
+
         </div>
-      </div>
-      <!-- confirm password error -->
-      <div *ngIf="confirmTouched() && confirmPassword() && !passwordsMatch()" class="err-box text-danger small">
-        Passwords do not match
-      </div>
-      <div>
-        <label class="label form-label fw-semibold text-secondary small" for="address">Address</label>
-        <input class="input form-control" id="address" [value]="address()" (input)="setAddress(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
-          maxlength="200" />
+
       </div>
 
-      <hr class="my-2" />
-      <p class="fw-semibold text-secondary small mb-0">Payment Details</p>
+      <div *ngIf="confirmTouched() && confirmPassword() && !passwordsMatch()"
+        class="err-box text-danger small">
+
+        Passwords do not match
+
+      </div>
+
+      <div>
+
+        <label class="label form-label fw-semibold text-light small" for="address">
+          Address
+        </label>
+
+        <input
+          class="input form-control bg-dark text-light border-secondary rounded-3"
+          id="address"
+          [value]="address()"
+          (input)="setAddress(($any($event.target).value))"
+          (keydown)="allowOnlyEnglish($event)"
+          maxlength="200" />
+
+      </div>
+
+      <hr class="border-secondary my-2" />
+
+      <p class="fw-semibold text-info small mb-0">
+        Payment Details
+      </p>
 
       <!-- Credit card fields -->
       <div>
+
         <div class="row g-3">
+
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccNumber">Card Number</label>
-            <input class="input form-control" id="ccNumber" [value]="ccNumber()" (input)="setCcNumber(($any($event.target).value))" (keydown)="allowOnlyEnglish($event)"
-              (blur)="markCcNumberTouched()" placeholder="0000 0000 0000 0000" 
-              maxlength="20" type="text" inputmode="numeric" pattern="[0-9 ]*"/>
+
+            <label class="label form-label fw-semibold text-light small" for="ccNumber">
+              Card Number
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="ccNumber"
+              [value]="ccNumber()"
+              (input)="setCcNumber(($any($event.target).value))"
+              (keydown)="allowOnlyEnglish($event)"
+              (blur)="markCcNumberTouched()"
+              placeholder="0000 0000 0000 0000"
+              maxlength="20"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9 ]*"/>
+
           </div>
 
           <div *ngIf="ccNumber() && !isValidCcNumber(ccNumber())"
             class="err-box text-danger small">
+
             Card number must contain digits only
+
           </div>
 
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccExpiration">Card Expiration Date</label>
-            <input class="input form-control" id="ccExpiration" type="date" [value]="ccExpiration()" [min]="today"
-              (input)="setCcExpiration(($any($event.target).value))" maxlength="50" />
-          </div>
-        </div>
-      </div>
 
+            <label class="label form-label fw-semibold text-light small" for="ccExpiration">
+              Card Expiration Date
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="ccExpiration"
+              type="date"
+              [value]="ccExpiration()"
+              [min]="today"
+              (input)="setCcExpiration(($any($event.target).value))"
+              maxlength="50" />
+
+          </div>
+
+        </div>
+
+      </div>
 
       <div>
+
         <div class="row g-3">
+
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccFirstName">Name on Card (First Name)</label>
-            <input class="input form-control" id="ccFirstName" [value]="ccFirstName()"
-              (input)="setCcFirstName(($any($event.target).value))" (blur)="markCcFirstNameTouched()" (keydown)="allowOnlyEnglish($event)"
+
+            <label class="label form-label fw-semibold text-light small" for="ccFirstName">
+              Name on Card (First Name)
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="ccFirstName"
+              [value]="ccFirstName()"
+              (input)="setCcFirstName(($any($event.target).value))"
+              (blur)="markCcFirstNameTouched()"
+              (keydown)="allowOnlyEnglish($event)"
               maxlength="50" />
+
           </div>
 
-          <!-- cc first name error -->
           <div *ngIf="ccFirstName() && !isValidCardName(ccFirstName())"
             class="err-box text-danger small">
+
             Name on card must contain letters only
+
           </div>
 
           <div class="col-md-6">
-            <label class="label form-label fw-semibold text-secondary small" for="ccLastName">Name on Card (Last Name)</label>
-            <input class="input form-control" id="ccLastName" [value]="ccLastName()"
-              (input)="setCcLastName(($any($event.target).value))" (blur)="markCcLastNameTouched()" (keydown)="allowOnlyEnglish($event)"
-              />
+
+            <label class="label form-label fw-semibold text-light small" for="ccLastName">
+              Name on Card (Last Name)
+            </label>
+
+            <input
+              class="input form-control bg-dark text-light border-secondary rounded-3"
+              id="ccLastName"
+              [value]="ccLastName()"
+              (input)="setCcLastName(($any($event.target).value))"
+              (blur)="markCcLastNameTouched()"
+              (keydown)="allowOnlyEnglish($event)" />
+
           </div>
+
         </div>
+
       </div>
-      <!--cc last name error -->
+
       <div *ngIf="ccLastName() && !isValidCardName(ccLastName())"
         class="err-box text-danger small">
+
         Name on card must contain letters only
+
       </div>
 
-      <button class="btn btn-primary btn-lg mt-2 w-50 d-block mx-auto" (click)="submit()"
-        [disabled]="isLoading() || !firstName() || !lastName() || !isValidEmail(email()) || !password() || !passwordsMatch() || !address() || !ccNumber() || !ccExpiration() || !ccFirstName() || !ccLastName()"
-        >
+      <button
+        class="btn btn-info rounded-pill btn-lg mt-2 w-50 d-block mx-auto"
+        (click)="submit()"
+        [disabled]="isLoading() || !firstName() || !lastName() || !isValidEmail(email()) || !password() || !passwordsMatch() || !address() || !ccNumber() || !ccExpiration() || !ccFirstName() || !ccLastName()">
+
         {{ isLoading() ? 'Creating…' : 'Create Account' }}
+
       </button>
 
-      <p class="register-link text-center small text-muted mt-2">
-        Already have an account? <a routerLink="/login">Sign in here</a>
+      <p class="register-link text-center small text-light-emphasis mt-2">
+
+        Already have an account?
+        <a class="link-info text-decoration-none" routerLink="/login">
+          Sign in here
+        </a>
+
       </p>
 
       <div *ngIf="error()" class="err-box text-danger small">
@@ -138,5 +293,7 @@
       </div>
 
     </div>
+
   </div>
+
 </section>

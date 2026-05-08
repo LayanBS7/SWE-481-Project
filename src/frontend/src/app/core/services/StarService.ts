@@ -38,7 +38,7 @@ export class StarService {
       return of(this.starCache.get(starId)!);
     }
     console.log('[CACHE MISS] getStar - hitting backend, key:', starId);
-    return this.http.get<StarDto>(`${this.baseUrl}/api/stars/${starId}`).pipe(
+    return this.http.get<StarDto>(`${this.baseUrl}/api/stars/${starId}`, {withCredentials: true}).pipe(
       tap(res => this.starCache.set(starId, res))
     );
   }
@@ -75,7 +75,7 @@ export class StarService {
     return of(this.starMoviesCache.get(starId)!);
   }
   console.log('[CACHE MISS] getMoviesOfStar - hitting backend, starId:', starId);
-  return this.http.get<MovieDto[]>(`${this.baseUrl}/api/stars/${starId}/movies`).pipe(
+  return this.http.get<MovieDto[]>(`${this.baseUrl}/api/stars/${starId}/movies` , {withCredentials: true}).pipe(
     tap(res => this.starMoviesCache.set(starId, res))
   );
 }

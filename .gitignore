@@ -33,3 +33,10 @@ out/
 .idea_modules/
 
 playwright/.auth/
+
+
+# =========================
+# local certificate files
+# =========================
+*.p12
+*.pem

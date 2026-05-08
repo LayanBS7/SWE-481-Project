@@ -1,85 +1,166 @@
 <section class="container py-5">
-  <div class="card shadow-sm p-4">
-    <h2 class="cart-title">Shopping Cart</h2>
+
+  <div class="card bg-dark border-secondary shadow-sm rounded-4 p-4">
+
+    <h2 class="fw-bold fs-2 mb-4 text-light">
+      Shopping Cart
+    </h2>
 
     <!-- When cart is not loaded yet -->
-    <div *ngIf="!cart()" class="text-center py-5" >
-      <div class="text-muted" >No cart loaded.</div>
+    <div *ngIf="!cart()" class="text-center py-5">
+
+      <div class="text-light-emphasis">
+        No cart loaded.
+      </div>
+
     </div>
 
     <!-- When cart exists -->
     <div *ngIf="cart() as c">
+
       <div class="d-flex justify-content-between align-items-center mb-3">
-        <div class="meta-row">
-          <span class="text-muted">Total Quantity</span>
-          <span class="fw-bold">
+
+        <div class="d-flex align-items-center gap-2">
+
+          <span class="text-light-emphasis">
+            Total Quantity
+          </span>
+
+          <span class="fw-bold text-info">
             {{ c.totalQuantity }}
           </span>
+
         </div>
+
       </div>
 
       <div class="table-responsive">
-        <table class="table align-middle" *ngIf="c.items && c.items.length > 0; else emptyCart">
-          <thead class="table-light">
+
+        <table
+          class="table table-dark table-hover align-middle"
+          *ngIf="c.items && c.items.length > 0; else emptyCart">
+
+          <thead>
+
             <tr>
-              <th>Movie</th>
-              <th class="text-center">Quantity</th>
-              <th class="text-end">Actions</th>
+
+              <th class="fw-bold text-info">
+                Movie
+              </th>
+
+              <th class="text-center fw-bold text-info">
+                Quantity
+              </th>
+
+              <th class="text-end fw-bold text-info">
+                Actions
+              </th>
+
             </tr>
+
           </thead>
 
-          <tbody>
+          <tbody class="table-group-divider">
+
             <tr *ngFor="let it of c.items">
+
               <td>
-                <span class="fw-medium">
+
+                <span class="fw-medium text-light">
                   {{ it.title }}
                 </span>
+
               </td>
 
               <td class="text-center">
-                <input class="form-control text-center" type="number" min="0" [value]="it.quantity"
-                  (input)="updateItemById(it.movieId, +$any($event.target).value)" [disabled]="isLoading()"
+
+                <input
+                  class="form-control form-control-sm bg-dark text-light border-secondary text-center rounded-pill w-50 mx-auto"
+                  type="number"
+                  min="0"
+                  [value]="it.quantity"
+                  (input)="updateItemById(it.movieId, +$any($event.target).value)"
+                  [disabled]="isLoading()"
                   aria-label="Quantity"/>
+
               </td>
 
               <td class="text-end">
-                <button class="btn btn-danger btn-sm" (click)="deleteItemById(it.movieId)" [disabled]="isLoading()">
+
+                <button
+                  class="btn btn-danger btn-sm rounded-pill"
+                  (click)="deleteItemById(it.movieId)"
+                  [disabled]="isLoading()">
+
                   Remove
+
                 </button>
+
               </td>
+
             </tr>
+
           </tbody>
+
         </table>
 
         <ng-template #emptyCart>
-          <div class="text-center py-4 text-muted">Cart is empty.</div>
+
+          <div class="text-center py-4 text-light-emphasis">
+            Cart is empty.
+          </div>
+
         </ng-template>
+
       </div>
 
       <div class="d-flex align-items-center mt-4">
-        <button class="btn btn-danger" (click)="clearCartLocal()" [disabled]="isLoading()">
+
+        <button
+          class="btn btn-outline-danger rounded-pill"
+          (click)="clearCartLocal()"
+          [disabled]="isLoading()">
+
           Clear Cart
+
         </button>
 
         <div class="d-flex gap-2 ms-auto">
-          <button class="btn btn-outline-secondary" type="button" routerLink="/movies">
+
+          <button
+            class="btn btn-outline-info rounded-pill"
+            type="button"
+            routerLink="/movies">
+
             Continue Shopping
+
           </button>
-          <button class="btn btn-primary" type="button" routerLink="/checkout"
+
+          <button
+            class="btn btn-info rounded-pill px-4"
+            type="button"
+            routerLink="/checkout"
             [disabled]="c.items.length === 0">
+
             Proceed to Checkout
+
           </button>
+
         </div>
+
       </div>
 
       <!-- Loading / Error -->
-      <div *ngIf="isLoading()" class="text-muted mt-3">
+      <div *ngIf="isLoading()" class="text-light-emphasis mt-3">
         Loading…
       </div>
 
-      <div *ngIf="error()" class="alert alert-danger mt-3">
+      <div *ngIf="error()" class="alert alert-danger rounded-4 mt-3">
         {{ error() }}
       </div>
+
     </div>
+
   </div>
+
 </section>

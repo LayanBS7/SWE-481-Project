@@ -6,10 +6,16 @@
   </div>
 </header>
 
-<section class="api-stack">
-<!-- visible on all pages except login -->
- <app-navbar *ngIf="router.url !== '/login' && router.url !== '/register'"></app-navbar>
-<router-outlet></router-outlet>
-<app-footer *ngIf="router.url !== '/login' && router.url !== '/register'"></app-footer>
+<section class="api-stack d-flex flex-column min-vh-100">
+
+  <!-- visible on all pages except login and register -->
+  <app-navbar *ngIf="router.url !== '/login' && router.url !== '/register'"></app-navbar>
+
+  <main class="flex-fill">
+    <router-outlet></router-outlet>
+  </main>
+
+    <!-- visible on all pages -->
+  <app-footer></app-footer>
 
 </section>
