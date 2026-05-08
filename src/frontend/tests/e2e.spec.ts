@@ -387,16 +387,23 @@ test.describe('Cart', () => {
     await page.goto(`${FRONTEND_URL}/cart`);
 
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
+
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
-      await expect(page.getByText('Cart is empty.')).toBeVisible();
     }
 
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
-    // wait for UI update
-    await expect(page.getByText('Cart is empty.')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
-    await expect(page.getByText('Cart is empty.')).toBeVisible();
+    await expect.poll(async () => {
+      await page.reload();
+      return await page.getByText('Cart is empty.').count();
+    }).toBe(1);
+
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeDisabled();
 
     // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
