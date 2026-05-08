@@ -118,6 +118,7 @@ public class CheckoutServiceImplUnitTest {
         when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
         when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548")).thenReturn(1);
         when(httpSession.getAttribute("cart")).thenReturn(null);
+        when(httpSession.getAttribute("customerId")).thenReturn(1);
 
         // Act
         CheckoutResult result = checkoutService.processCheckout(
@@ -165,6 +166,8 @@ public class CheckoutServiceImplUnitTest {
         when(httpSession.getAttribute("cart")).thenReturn(cart);
         
         // Act
+        when(httpSession.getAttribute("customerId")).thenReturn(1);
+
         CheckoutResult result = checkoutService.processCheckout(
                 "Janet",
                 "Trink",
