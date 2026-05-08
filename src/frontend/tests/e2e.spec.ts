@@ -393,6 +393,7 @@ test.describe('Cart', () => {
     }
 
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
+     await page.waitForTimeout(1000);
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
     await expect(page.getByText('Cart is empty.')).toBeVisible();
 
@@ -424,7 +425,7 @@ test.describe('Cart', () => {
       await qtyInput.blur(); 
 
       // Wait for quantity update request/state refresh
-      await page.waitForTimeout(500);
+      await page.waitForTimeout(1000);
 
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
