@@ -5,13 +5,13 @@
   </div>
 
   <div
-    class="alert bg-dark border border-secondary text-light d-flex flex-wrap gap-3 rounded-4"
-    *ngIf="query.title || query.year || query.director || query.star"
+    class="alert alert-light border d-flex flex-wrap gap-3"
+    *ngIf="query.title || query.year || query.director || query.starName"
   >
-    <span><b class="text-info">Title:</b> {{ query.title || '-' }}</span>
-    <span><b class="text-info">Year:</b> {{ query.year || '-' }}</span>
-    <span><b class="text-info">Director:</b> {{ query.director || '-' }}</span>
-    <span><b class="text-info">Star:</b> {{ query.star || '-' }}</span>
+    <span><b>Title:</b> {{ query.title || '-' }}</span>
+    <span><b>Year:</b> {{ query.year || '-' }}</span>
+    <span><b>Director:</b> {{ query.director || '-' }}</span>
+<span><b>Star:</b> {{ query.starName || '-' }}</span>
   </div>
 
   <div class="text-center text-light my-4" *ngIf="loading()">
@@ -141,3 +141,4 @@
   </div>
 
 </div>
+

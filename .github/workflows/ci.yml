@@ -96,7 +96,7 @@ jobs:
         run: |
           psql -h localhost -U testuser -d testdb <<'SQL'
 
-          -- ── Schema (matches real DB exactly) ──────────────────────────────
+          -- ── Schema ──────────────────────────────────────────────────────────────────
 
           CREATE TABLE IF NOT EXISTS movies (
             id       VARCHAR(10) PRIMARY KEY,
@@ -158,101 +158,102 @@ jobs:
             "numVotes" INT NOT NULL
           );
 
-          -- Movies ────────────────────────────────────────────────────────
-          INSERT INTO movies (id, title, year, director) VALUES
-            ('tt0378947','Melinda and Melinda',2004,'Woody Allen'),
-            ('tt0400548','An Italian Affair',2003,'Unknown Director'),
-            ('tt0461892','15',2003,'Royston Tan'),
-            ('tt0422896','Study',2004,'Layan'),
-            ('tt0413051','No Longer My Twin',2002,'Robert G. Christie'),
-            ('tt0421974','Sky Fighters',2005,'Gerard Pires'),
-            ('tt0278823','Hollywood Ending',2002,'Woody Allen'),
-            ('tt0344510','A Very Long Engagement',2004,'Jean-Pierre Jeunet'),
-            ('tt0313792','Anything Else',2003,'Woody Allen'),
-            ('tt0395796','Trudell',2005,'Heather Rae'),
-            ('tt0111161','A Shawshank Story',1994,'Frank Darabont'),
-            ('tt0068646','Another Godfather',1972,'Francis Ford Coppola'),
-            ('tt0816692','2001 Space Journey',2014,'Christopher Nolan'),
-            ('tt1375666','Inception',2010,'Christopher Nolan'),
-            ('tt0449881','Letters from Iwo Jima',2006,'Clint Eastwood'),
-            ('tt0000001','Alpha Movie',2000,'Some Director'),
-            ('tt0000002','Another Alpha Film',2001,'Another Director')
-          ON CONFLICT DO NOTHING;
+          -- ── Movies ───────────────────────────────────────────────────────────────────
 
-          -- Ratings ───────────────────────────────────────────────────────
-          INSERT INTO ratings ("movieId", rating, "numVotes") VALUES
-            ('tt0378947',6.5,50000),('tt0400548',5.8,12000),
-            ('tt0461892',7.2,8000),('tt0422896',4.2,3000),
-            ('tt0413051',1.4,500),('tt0421974',5.9,15000),
-            ('tt0278823',6.1,20000),('tt0344510',7.5,30000),
-            ('tt0313792',6.3,18000),('tt0395796',6.3,4000),
-            ('tt0111161',9.3,2000000),('tt0068646',9.2,1500000),
-            ('tt0816692',8.6,1200000),('tt1375666',8.8,2200000),
-            ('tt0449881',7.9,200000),('tt0000001',6.0,1000),
-            ('tt0000002',5.5,800)
-          ON CONFLICT DO NOTHING;
+          -- Used by: MovieController getMovieById test (fetches tt0278823)
+          INSERT INTO movies VALUES('tt0278823','Hollywood Ending',2002,'Woody Allen') ON CONFLICT DO NOTHING;
 
-          -- Genres ────────────────────────────────────────────────────────
-          INSERT INTO genres (id, name) VALUES
-            (1,'Action'),(2,'Adult'),(3,'Adventure'),(4,'Animation'),
-            (5,'Biography'),(6,'Comedy'),(7,'Crime'),(8,'Documentary'),
-            (9,'Drama'),(10,'Family'),(11,'Fantasy'),(12,'History'),
-            (13,'Horror'),(14,'Music'),(15,'Musical'),(16,'Mystery'),
-            (17,'Reality-TV'),(18,'Romance'),(19,'Sci-Fi'),(20,'Sport'),
-            (21,'Thriller'),(22,'War'),(23,'Western')
-          ON CONFLICT DO NOTHING;
+          -- Used by: MovieController searchMovies year=2005 test
+          INSERT INTO movies VALUES('tt0421974','Sky Fighters',2005,'Gerard Pires') ON CONFLICT DO NOTHING;
 
-          -- Genres in movies ──────────────────────────────────────────────
-          INSERT INTO genres_in_movies ("genreId","movieId") VALUES
-            (9,'tt0378947'),(6,'tt0378947'),(18,'tt0378947'),
-            (16,'tt0413051'),(9,'tt0461892'),(9,'tt0111161'),
-            (7,'tt0068646'),(19,'tt0816692'),(19,'tt1375666'),
-            (22,'tt0449881'),(1,'tt0000001'),(1,'tt0000002')
-          ON CONFLICT DO NOTHING;
+          -- Used by: MovieController searchMovies title=Letters year=2006 director=Clint Eastwood test
+          INSERT INTO movies VALUES('tt0449881','Letters from Iwo Jima',2006,'Clint Eastwood') ON CONFLICT DO NOTHING;
 
-          -- Stars ─────────────────────────────────────────────────────────
-          INSERT INTO stars (id, name, "birthYear") VALUES
-            ('nm0591555','Lorenzo Minoli',1950),
-            ('nm1651765','Gregory Bayne',1973),
-            ('nm1636964','Phantom Artsy',1970),
-            ('nm0000095','Woody Allen',1935),
-            ('nm0000168','Chiwetel Ejiofor',1974),
-            ('nm0001706','Wallace Shawn',1943)
-          ON CONFLICT DO NOTHING;
+          -- Used by: MovieController autocomplete query=mel test
+          INSERT INTO movies VALUES('tt0378947','Melinda and Melinda',2004,'Woody Allen') ON CONFLICT DO NOTHING;
 
-          -- Stars in movies ───────────────────────────────────────────────
-          INSERT INTO stars_in_movies ("starId","movieId") VALUES
-            ('nm0591555','tt0400548'),
-            ('nm1651765','tt0395796'),
-            ('nm1651765','tt0000001'),
-            ('nm1636964','tt0413051'),
-            ('nm0000095','tt0378947'),
-            ('nm0000168','tt0378947'),
-            ('nm0001706','tt0378947')
-          ON CONFLICT DO NOTHING;
+          -- Used by: CheckoutController checkout test (added to cart before checkout)
+          INSERT INTO movies VALUES('tt0461892','15',2003,'Royston Tan') ON CONFLICT DO NOTHING;
 
-          -- Credit cards ──────────────────────────────────────────────────
-          INSERT INTO creditcards (id, "firstName", "lastName", expiration) VALUES
-            ('1354895485215896548','Janet','Trink','2004/03/25'),
-            ('0011223344556677','Jana','Alshreef','2027/12/31'),
-            ('98859312428636453511', 'Frank', 'Parker', '2007/12/23'),
-            ('755003', 'Chris', 'Carr', '2007/01/01'),
-            ('1234567890123456', 'Hailah', 'Saad', '2025/05/31')
-          ON CONFLICT DO NOTHING;
+          -- Used by: MovieController searchMovies title=a page=2 test (needs enough movies)
+          INSERT INTO movies VALUES('tt0344510','A Very Long Engagement',2004,'Jean-Pierre Jeunet') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0313792','Anything Else',2003,'Woody Allen') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0395796','Trudell',2005,'Heather Rae') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0111161','A Shawshank Story',1994,'Frank Darabont') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0068646','Another Godfather',1972,'Francis Ford Coppola') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0816692','2001 Space Journey',2014,'Christopher Nolan') ON CONFLICT DO NOTHING;
 
-          -- Customers ─────────────────────────────────────────────────────
-          INSERT INTO customers VALUES
-            (150001, 'Frank', 'Parker', '98859312428636453511', '4324 St. College Blvd., Anaheim, CA', 'Parker234@aol.com', 'test'),
-            (150002, 'Chris', 'Carr', '755003', 'Test City', 'cc@msn.com', '1111'),
-            (150003, 'Janet', 'Trink', '1354895485215896548', 'Test City', 'janet@trink.com', 'pw'),
-            (150004, 'Hailah', 'Saad', '1234567890123456', 'Riyadh', 'hailah@email.com', '1234')
-          ON CONFLICT DO NOTHING;
+          -- ── Ratings ──────────────────────────────────────────────────────────────────
 
-          -- Sync sequences ────────────────────────────────────────────────
+          -- Used by: MovieController getMovieById test (rating field must exist)
+          INSERT INTO ratings VALUES('tt0278823',6.6,23200) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0421974',5.8,3920) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0449881',6,48) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0378947',6.5,28591) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0461892',5.9,678) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0344510',7.7,65582) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0313792',6.4,26737) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0395796',6.3,414) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0111161',9.3,2000000) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0068646',9.2,1500000) ON CONFLICT DO NOTHING;
+          INSERT INTO ratings VALUES('tt0816692',8.6,1200000) ON CONFLICT DO NOTHING;
+
+          -- ── Genres ───────────────────────────────────────────────────────────────────
+
+          -- Used by: GenreController getAllGenres test (needs at least one genre)
+          -- Used by: MovieController getMovieById test (genres array must exist)
+          INSERT INTO genres VALUES(1,'Action') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(6,'Comedy') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(9,'Drama') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(18,'Romance') ON CONFLICT DO NOTHING;
+
+          -- ── Genres in movies ─────────────────────────────────────────────────────────
+
+          -- Used by: MovieController getMovieById test (genres array for tt0278823)
+          INSERT INTO genres_in_movies VALUES(6,'tt0278823') ON CONFLICT DO NOTHING;
+          INSERT INTO genres_in_movies VALUES(9,'tt0278823') ON CONFLICT DO NOTHING;
+
+          -- ── Stars ─────────────────────────────────────────────────────────────────────
+
+          -- Used by: StarController getStar and getStarMovies tests
+          INSERT INTO stars VALUES('nm1651765','Gregory Bayne',1973) ON CONFLICT DO NOTHING;
+
+          -- Used by: MovieController getMovieById test (stars array for tt0278823)
+          INSERT INTO stars VALUES('nm0000095','Woody Allen',1935) ON CONFLICT DO NOTHING;
+
+          -- ── Stars in movies ───────────────────────────────────────────────────────────
+
+          -- Used by: MovieController getMovieById test (stars array for tt0278823)
+          INSERT INTO stars_in_movies VALUES('nm0000095','tt0278823') ON CONFLICT DO NOTHING;
+
+          -- Used by: StarController getStarMovies test (Gregory Bayne must have at least one movie)
+          INSERT INTO stars_in_movies VALUES('nm1651765','tt0395796') ON CONFLICT DO NOTHING;
+
+          -- ── Credit cards ──────────────────────────────────────────────────────────────
+
+          -- Used by: AuthController login test (Parker234@aol.com)
+          INSERT INTO creditcards VALUES('98859312428636453511','Frank','Parker','2007/12/23') ON CONFLICT DO NOTHING;
+
+          -- Used by: CheckoutController checkout test (Janet Trink)
+          INSERT INTO creditcards VALUES('1354895485215896548','Janet','Trink','2004/03/25') ON CONFLICT DO NOTHING;
+
+          -- ── Customers ─────────────────────────────────────────────────────────────────
+
+          -- Used by: AuthController login test
+          INSERT INTO customers VALUES(150001,'Frank','Parker','98859312428636453511','4324 St. College Blvd., Anaheim, CA','Parker234@aol.com','test') ON CONFLICT DO NOTHING;
+
+          -- Used by: CheckoutController checkout test
+          INSERT INTO customers VALUES(150003,'Janet','Trink','1354895485215896548','Test City','janet@trink.com','pw') ON CONFLICT DO NOTHING;
+
+          -- Used by: AuthController register test
+          -- Note: Hailah is NOT pre-inserted as customer — the register test creates her
+          -- But her credit card must exist first (foreign key constraint)
+
+          -- ── Sync sequences ────────────────────────────────────────────────────────────
+
           SELECT setval(pg_get_serial_sequence('genres',    'id'), COALESCE((SELECT MAX(id) FROM genres),    1), true);
           SELECT setval(pg_get_serial_sequence('customers', 'id'), COALESCE((SELECT MAX(id) FROM customers), 1), true);
           SELECT setval(pg_get_serial_sequence('sales',     'id'), COALESCE((SELECT MAX(id) FROM sales),     1), true);
-
           SQL
 
       - name: Build and Run Tests
@@ -365,7 +366,7 @@ jobs:
         run: |
           psql -h localhost -U testuser -d testdb <<'SQL'
 
-          -- ── Schema (matches real DB exactly) ──────────────────────────────
+          -- ── Schema ──────────────────────────────────────────────────────────────────
 
           CREATE TABLE IF NOT EXISTS movies (
             id       VARCHAR(10) PRIMARY KEY,
@@ -427,97 +428,135 @@ jobs:
             "numVotes" INT NOT NULL
           );
 
-          -- Movies ────────────────────────────────────────────────────────
-          INSERT INTO movies (id, title, year, director) VALUES
-            ('tt0378947','Melinda and Melinda',2004,'Woody Allen'),
-            ('tt0400548','An Italian Affair',2003,'Unknown Director'),
-            ('tt0461892','15',2003,'Royston Tan'),
-            ('tt0422896','Study',2004,'Layan'),
-            ('tt0413051','No Longer My Twin',2002,'Robert G. Christie'),
-            ('tt0421974','Sky Fighters',2005,'Gerard Pires'),
-            ('tt0278823','Hollywood Ending',2002,'Woody Allen'),
-            ('tt0344510','A Very Long Engagement',2004,'Jean-Pierre Jeunet'),
-            ('tt0313792','Anything Else',2003,'Woody Allen'),
-            ('tt0395796','Trudell',2005,'Heather Rae'),
-            ('tt0111161','A Shawshank Story',1994,'Frank Darabont'),
-            ('tt0068646','Another Godfather',1972,'Francis Ford Coppola'),
-            ('tt0816692','2001 Space Journey',2014,'Christopher Nolan'),
-            ('tt1375666','Inception',2010,'Christopher Nolan'),
-            ('tt0449881','Letters from Iwo Jima',2006,'Clint Eastwood'),
-            ('tt0000001','Alpha Movie',2000,'Some Director'),
-            ('tt0000002','Another Alpha Film',2001,'Another Director')
-          ON CONFLICT DO NOTHING;
+          -- ── Movies ───────────────────────────────────────────────────────────────────
 
-          -- Ratings ───────────────────────────────────────────────────────
-          INSERT INTO ratings ("movieId", rating, "numVotes") VALUES
-            ('tt0378947',6.5,50000),('tt0400548',5.8,12000),
-            ('tt0461892',7.2,8000),('tt0422896',4.2,3000),
-            ('tt0413051',1.4,500),('tt0421974',5.9,15000),
-            ('tt0278823',6.1,20000),('tt0344510',7.5,30000),
-            ('tt0313792',6.3,18000),('tt0395796',6.3,4000),
-            ('tt0111161',9.3,2000000),('tt0068646',9.2,1500000),
-            ('tt0816692',8.6,1200000),('tt1375666',8.8,2200000),
-            ('tt0449881',7.9,200000),('tt0000001',6.0,1000),
-            ('tt0000002',5.5,800)
-          ON CONFLICT DO NOTHING;
+          -- Used by: Movie Details test, Search test, Cart test, Checkout test
+          INSERT INTO movies VALUES('tt0378947','Melinda and Melinda',2004,'Woody Allen') ON CONFLICT DO NOTHING;
 
-          -- Genres ────────────────────────────────────────────────────────
-          INSERT INTO genres (id, name) VALUES
-            (1,'Action'),(2,'Adult'),(3,'Adventure'),(4,'Animation'),
-            (5,'Biography'),(6,'Comedy'),(7,'Crime'),(8,'Documentary'),
-            (9,'Drama'),(10,'Family'),(11,'Fantasy'),(12,'History'),
-            (13,'Horror'),(14,'Music'),(15,'Musical'),(16,'Mystery'),
-            (17,'Reality-TV'),(18,'Romance'),(19,'Sci-Fi'),(20,'Sport'),
-            (21,'Thriller'),(22,'War'),(23,'Western')
-          ON CONFLICT DO NOTHING;
+          -- Used by: Star Details test (Lorenzo Minoli's only movie)
+          INSERT INTO movies VALUES('tt0400548','An Italian Affair',2003,'Unknown Director') ON CONFLICT DO NOTHING;
 
-          --- Genres in movies ──────────────────────────────────────────────
-          INSERT INTO genres_in_movies ("genreId","movieId") VALUES
-            (9,'tt0378947'),(6,'tt0378947'),(18,'tt0378947'),
-            (16,'tt0413051'),(9,'tt0461892'),(9,'tt0111161'),
-            (7,'tt0068646'),(19,'tt0816692'),(19,'tt1375666'),
-            (22,'tt0449881'),(1,'tt0000001'),(1,'tt0000002')
-          ON CONFLICT DO NOTHING;
+          -- Used by: Autocomplete test (typing 'mel' → first suggestion is Camel(s))
+          INSERT INTO movies VALUES('tt0332260','Camel(s)',2001,'Ki-yong Park') ON CONFLICT DO NOTHING;
 
-          -- Stars ─────────────────────────────────────────────────────────
-          INSERT INTO stars (id, name, "birthYear") VALUES
-            ('nm0591555','Lorenzo Minoli',1950),
-            ('nm1651765','Gregory Bayne',1973),
-            ('nm1636964','Phantom Artsy',1970),
-            ('nm0000095','Woody Allen',1935),
-            ('nm0000168','Chiwetel Ejiofor',1974),
-            ('nm0001706','Wallace Shawn',1943)
-          ON CONFLICT DO NOTHING;
+          -- Used by: Autocomplete test (typing 'mel' → suggestions)
+          INSERT INTO movies VALUES('tt0484383','Catching the Chameleon',2005,'Geoff P. Browne') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0383975','Chameli',2003,'Sudhir Mishra') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0386388','Corazón de melón',2003,'Luis Vélez') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0456127','Duhamel',2005,'Stephan Gravel') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0291004','Farewell Homeland',2003,'Philippe Ramos') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0438097','Ice Age: The Meltdown',2006,'Carlos Saldanha') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0160398','Imelda',2003,'Ramona S. Diaz') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0349642','Jamel... en vrai!',2002,'Karim Debbouze') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0301499','Kameleon',2001,'Janusz Kijowski') ON CONFLICT DO NOTHING;
 
-          -- Stars in movies ───────────────────────────────────────────────
-          INSERT INTO stars_in_movies ("starId","movieId") VALUES
-            ('nm0591555','tt0400548'),
-            ('nm1651765','tt0395796'),
-            ('nm1651765','tt0000001'),
-            ('nm1636964','tt0413051'),
-            ('nm0000095','tt0378947'),
-            ('nm0000168','tt0378947'),
-            ('nm0001706','tt0378947')
-          ON CONFLICT DO NOTHING;
+          -- Used by: Browse by letter A test (titles must start with A)
+          INSERT INTO movies VALUES('tt0344779','A',2002,'Darren Almond') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0473598','A Área - Das Gebiet',2004,'Cristiano Civitillo') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0448022','A Bird of the Air',2011,'Margaret Whitton') ON CONFLICT DO NOTHING;
 
-           -- Credit cards ──────────────────────────────────────────────────
-          INSERT INTO creditcards (id, "firstName", "lastName", expiration) VALUES
-            ('1354895485215896548','Janet','Trink','2004/03/25'),
-            ('0011223344556677','Jana','Alshreef','2027/12/31'),
-            ('98859312428636453511', 'Frank', 'Parker', '2007/12/23'),
-            ('755003', 'Chris', 'Carr', '2007/01/01'),
-            ('1234567890123456', 'Hailah', 'Saad', '2025/05/31')
-          ON CONFLICT DO NOTHING;
+          -- Used by: Browse by number 2 test (titles must start with 2)
+          INSERT INTO movies VALUES('tt0322259','2 Fast 2 Furious',2003,'John Singleton') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0422460','2 Girls',2005,'Kutlug Ataman') ON CONFLICT DO NOTHING;
+          INSERT INTO movies VALUES('tt0457004','2 Young',2005,'Tung-Shing Yee') ON CONFLICT DO NOTHING;
 
-          -- Customers ─────────────────────────────────────────────────────
-          INSERT INTO customers VALUES
-            (150001, 'Frank', 'Parker', '98859312428636453511', '4324 St. College Blvd., Anaheim, CA', 'Parker234@aol.com', 'test'),
-            (150002, 'Chris', 'Carr', '755003', 'Test City', 'cc@msn.com', '1111'),
-            (150003, 'Janet', 'Trink', '1354895485215896548', 'Test City', 'janet@trink.com', 'pw'),
-            (150004, 'Hailah', 'Saad', '1234567890123456', 'Riyadh', 'hailah@email.com', '1234')
-          ON CONFLICT DO NOTHING;
+          -- Used by: Browse by genre Action test (genre id=1)
+          INSERT INTO movies VALUES('tt0443649','10,000 BC',2008,'Roland Emmerich') ON CONFLICT DO NOTHING;
+          -- tt0461892 already exists below as '15' — reused for Action genre
+          INSERT INTO movies VALUES('tt0179626','15 Minutes',2001,'John Herzfeld') ON CONFLICT DO NOTHING;
 
-          -- ── Sync sequences ────────────────────────────────────────────────
+          -- ── Ratings ──────────────────────────────────────────────────────────────────
+
+          -- Used by: Movie Details test (rating shows 6.5/10)
+          INSERT INTO ratings VALUES('tt0378947',6.5,28591) ON CONFLICT DO NOTHING;
+
+          -- Used by: Autocomplete test → Camel(s) details page (rating shows 6.4/10)
+          INSERT INTO ratings VALUES('tt0332260',6.4,103) ON CONFLICT DO NOTHING;
+
+          -- ── Genres ───────────────────────────────────────────────────────────────────
+
+          -- Used by: all genre-related tests and Movie Details test
+          INSERT INTO genres VALUES(1,'Action') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(6,'Comedy') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(9,'Drama') ON CONFLICT DO NOTHING;
+          INSERT INTO genres VALUES(18,'Romance') ON CONFLICT DO NOTHING;
+
+          -- ── Genres in movies ─────────────────────────────────────────────────────────
+
+          -- Used by: Movie Details test (Melinda genres: Comedy, Drama, Romance)
+          INSERT INTO genres_in_movies VALUES(9,'tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO genres_in_movies VALUES(6,'tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO genres_in_movies VALUES(18,'tt0378947') ON CONFLICT DO NOTHING;
+
+          -- Used by: Autocomplete test → Camel(s) details page (genre: Drama)
+          INSERT INTO genres_in_movies VALUES(9,'tt0332260') ON CONFLICT DO NOTHING;
+
+          -- Used by: Browse by genre Action test (genre id=1)
+          INSERT INTO genres_in_movies VALUES(1,'tt0443649') ON CONFLICT DO NOTHING;
+          INSERT INTO genres_in_movies VALUES(1,'tt0179626') ON CONFLICT DO NOTHING;
+
+          -- ── Stars ─────────────────────────────────────────────────────────────────────
+
+          -- Used by: Star Details test
+          INSERT INTO stars VALUES('nm0591555','Lorenzo Minoli',1950) ON CONFLICT DO NOTHING;
+
+          -- Used by: Movie Details test (Melinda stars)
+          INSERT INTO stars VALUES('nm0503429','Alisa Lepselter') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0252230','Chiwetel Ejiofor',1977) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0036981','Letty Aronson') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0520288','Santo Loquasto',1944) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0005936','Vilmos Zsigmond',1930) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0005416','Vinessa Shaw',1976) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0001728','Wallace Shawn',1943) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0002071','Will Ferrell',1967) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0000095','Woody Allen',1935) ON CONFLICT DO NOTHING;
+
+          -- Used by: Autocomplete test → Camel(s) details page (Camel(s) stars)
+          INSERT INTO stars VALUES('nm1095816','Chan-min Choi') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm1139514','Dae-yeon Lee',1964) ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm1245492','Jin-suk Park') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm0661883','Ki-yong Park') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm1241993','Myung-shin Park') ON CONFLICT DO NOTHING;
+          INSERT INTO stars VALUES('nm1245494','Zoo-hi Park') ON CONFLICT DO NOTHING;
+
+          -- ── Stars in movies ───────────────────────────────────────────────────────────
+
+          -- Used by: Star Details test (Lorenzo Minoli → An Italian Affair)
+          INSERT INTO stars_in_movies VALUES('nm0591555','tt0400548') ON CONFLICT DO NOTHING;
+
+          -- Used by: Movie Details test (Melinda stars)
+          INSERT INTO stars_in_movies VALUES('nm0503429','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0252230','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0036981','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0520288','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0005936','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0005416','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0001728','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0002071','tt0378947') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0000095','tt0378947') ON CONFLICT DO NOTHING;
+
+          -- Used by: Autocomplete test → Camel(s) details page
+          INSERT INTO stars_in_movies VALUES('nm1095816','tt0332260') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm1139514','tt0332260') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm1245492','tt0332260') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm0661883','tt0332260') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm1241993','tt0332260') ON CONFLICT DO NOTHING;
+          INSERT INTO stars_in_movies VALUES('nm1245494','tt0332260') ON CONFLICT DO NOTHING;
+
+          -- ── Credit cards ──────────────────────────────────────────────────────────────
+
+          -- Used by: auth setup (login as Parker234@aol.com)
+          -- Used by: Register test (Jana Alshreef's card)
+          INSERT INTO creditcards VALUES('98859312428636453511','Frank','Parker','2007/12/23') ON CONFLICT DO NOTHING;
+          INSERT INTO creditcards VALUES('0011223344556677','Jana','Alshreef','2027/12/31') ON CONFLICT DO NOTHING;
+
+          -- ── Customers ─────────────────────────────────────────────────────────────────
+
+          -- Used by: auth setup and Login test (Parker234@aol.com / test)
+          INSERT INTO customers VALUES(150001, 'Frank', 'Parker', '98859312428636453511', '4324 St. College Blvd., Anaheim, CA', 'Parker234@aol.com', 'test');
+
+          -- ── Sync sequences ────────────────────────────────────────────────────────────
+
           SELECT setval(pg_get_serial_sequence('genres',    'id'), COALESCE((SELECT MAX(id) FROM genres),    1), true);
           SELECT setval(pg_get_serial_sequence('customers', 'id'), COALESCE((SELECT MAX(id) FROM customers), 1), true);
           SELECT setval(pg_get_serial_sequence('sales',     'id'), COALESCE((SELECT MAX(id) FROM sales),     1), true);
