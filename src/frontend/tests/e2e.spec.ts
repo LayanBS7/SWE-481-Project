@@ -384,30 +384,25 @@ test.describe('Browse Movies', () => {
 test.describe('Cart', () => {
 
   test('Cart page loads, shows empty state, and allows adding and removing items', async ({ page }) => {
+
     await page.goto(`${FRONTEND_URL}/cart`);
 
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
+
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
     }
 
-    await expect.poll(async () => {
-      await page.reload();
-
-      return await page
-        .getByRole('button', { name: 'Proceed to Checkout' })
-        .isDisabled();
-
-    }).toBe(true);
+    // Wait until checkout button becomes disabled
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeDisabled({ timeout: 10000 });
 
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
     ).toBeVisible();
 
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled();
-    // Add Melinda and Melinda to cart
+    // Add movie
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
     await Promise.all([
@@ -420,18 +415,22 @@ test.describe('Cart', () => {
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    // Wait for cart item to appear before asserting button state
-    await expect(page.getByRole('row').filter({ hasText: /Melinda/ }).first()).toBeVisible();
+    // Wait for cart item
+    await expect(
+      page.getByRole('row').filter({ hasText: /Melinda/ }).first()
+    ).toBeVisible();
 
-    // Now assert button is enabled
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeEnabled();
+    // Button enabled
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeEnabled();
 
-    // Best Practice: getByRole('row') filtered by movie title
     const rows = page.getByRole('row').filter({ hasText: /Melinda/ });
     const rowCount = await rows.count();
 
     if (rowCount > 0) {
       const qtyInput = page.getByRole('spinbutton').first();
+
       const oldVal = await qtyInput.inputValue();
       const newVal = oldVal === '2' ? '3' : '2';
 
@@ -440,16 +439,14 @@ test.describe('Cart', () => {
 
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
+
     await page.getByRole('button', { name: 'Clear Cart' }).click();
 
-    await expect.poll(async () => {
-      await page.reload();
+    // Final empty cart assertion
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeDisabled({ timeout: 10000 });
 
-      return await page
-        .getByRole('button', { name: 'Proceed to Checkout' })
-        .isDisabled();
-
-    }).toBe(true);
   });
 
 });
