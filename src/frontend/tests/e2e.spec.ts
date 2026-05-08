@@ -391,21 +391,13 @@ test.describe('Cart', () => {
 
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
-
-      // Wait for cart to actually become empty
-      await expect(
-        page.getByRole('button', { name: 'Proceed to Checkout' })
-      ).toBeDisabled({ timeout: 10000 });
+      await expect(page.getByText('Cart is empty.')).toBeVisible();
     }
 
     // Checkout button should be disabled for empty cart
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
 
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeVisible();
 
     // Add movie
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
