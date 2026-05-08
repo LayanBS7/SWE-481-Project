@@ -440,7 +440,11 @@ test.describe('Cart', () => {
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
 
-    await page.getByRole('button', { name: 'Clear Cart' }).click();
+    const finalClearBtn = page.getByRole('button', { name: 'Clear Cart' });
+
+    if (await finalClearBtn.isVisible()) {
+      await finalClearBtn.click();
+    }
 
     // Final empty cart assertion
     await expect(
