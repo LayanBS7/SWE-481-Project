@@ -24,17 +24,6 @@ public class CheckoutController {
     public ResponseEntity<CheckoutModel> checkout(@RequestBody CheckoutModel request) {
         CheckoutModel response = new CheckoutModel();
 
-        if (request == null
-                || isBlank(request.getFirstName())
-                || isBlank(request.getLastName())
-                || isBlank(request.getCardNumber())
-                || isBlank(request.getExpiration())) {
-
-            response.setSuccess(false);
-            response.setMessage("First name, last name, card number, and expiration are required.");
-            return ResponseEntity.badRequest().body(response);
-        }
-
         CheckoutResult result = checkoutService.processCheckout(
                 request.getFirstName(),
                 request.getLastName(),
@@ -58,9 +47,5 @@ public class CheckoutController {
             default ->
                     ResponseEntity.badRequest().body(response);
         };
-    }
-
-    private boolean isBlank(String s) {
-        return s == null || s.trim().isEmpty();
     }
 }
