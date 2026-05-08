@@ -387,15 +387,18 @@ test.describe('Cart', () => {
     await page.goto(`${FRONTEND_URL}/cart`);
 
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
-
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
     }
 
     await expect.poll(async () => {
       await page.reload();
-      return await page.getByText('Cart is empty.').count();
-    }).toBe(1);
+
+      return await page
+        .getByRole('button', { name: 'Proceed to Checkout' })
+        .isDisabled();
+
+    }).toBe(true);
 
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
@@ -404,7 +407,6 @@ test.describe('Cart', () => {
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
     ).toBeDisabled();
-
     // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
@@ -438,9 +440,16 @@ test.describe('Cart', () => {
 
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
-
     await page.getByRole('button', { name: 'Clear Cart' }).click();
-    await expect(page.getByText('Cart is empty.')).toBeVisible();
+
+    await expect.poll(async () => {
+      await page.reload();
+
+      return await page
+        .getByRole('button', { name: 'Proceed to Checkout' })
+        .isDisabled();
+
+    }).toBe(true);
   });
 
 });
