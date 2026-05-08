@@ -1,8 +1,12 @@
 package com.swe481.backend.ControllerIntegrationTesting;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.mock.web.MockHttpSession;
+
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -22,6 +26,14 @@ class AuthControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    private MockHttpSession session;
+
+    @BeforeEach
+    void setUp() {
+        session = new MockHttpSession();
+        session.setAttribute("customerId", 150001);
+    }
+
     @Test
     void login_returns200() throws Exception {
         mockMvc.perform(
@@ -34,9 +46,9 @@ class AuthControllerTest {
                                     }
                                 """))
 
-                 // 1. CONNECTION
+                // 1. CONNECTION
                 .andExpect(status().isOk())
-                 
+
                 // 2. CONTENT TYPE
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
 
@@ -80,13 +92,13 @@ class AuthControllerTest {
 
                 // 5. customerId should be null on failure
                 .andExpect(jsonPath("$.customerId").doesNotExist());
-                }
+    }
 
     @Test
     void logout_withActiveSession_shouldReturn200() throws Exception {
         mockMvc.perform(post("/api/auth/logout")
-                         // Simulate an active session
-                        .sessionAttr("customerId", 150001))
+                // Simulate an active session
+                .session(session))
 
                 // 1. CONNECTION
                 .andExpect(status().isOk())
@@ -103,36 +115,35 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.success").isBoolean());
     }
 
+    @Test
+    void logout_withoutActiveSession_shouldReturn401() throws Exception {
+        mockMvc.perform(
+                post("/api/auth/logout"))
+                // No session set
 
-        @Test
-        void logout_withoutActiveSession_shouldReturn401() throws Exception {
-            mockMvc.perform(
-                    post("/api/auth/logout"))
-                    // No session set
+                // 1. CONNECTION
+                .andExpect(status().isUnauthorized())
 
-                    // 1. CONNECTION
-                    .andExpect(status().isUnauthorized())
+                // 2. CONTENT TYPE
+                .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
 
-                    // 2. CONTENT TYPE
-                    .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+                // 3. RESPONSE KEYS EXIST
+                .andExpect(jsonPath("$.message").exists())
+                .andExpect(jsonPath("$.success").exists())
 
-                    // 3. RESPONSE KEYS EXIST
-                    .andExpect(jsonPath("$.message").exists())
-                    .andExpect(jsonPath("$.success").exists())
-
-                    // 4. TYPES
-                    .andExpect(jsonPath("$.message").isString())
-                    .andExpect(jsonPath("$.success").isBoolean());
-        }
+                // 4. TYPES
+                .andExpect(jsonPath("$.message").isString())
+                .andExpect(jsonPath("$.success").isBoolean());
+    }
 
     @Test
     void session_withActiveSession_shouldReturn200() throws Exception {
 
         mockMvc.perform(get("/api/auth/session")
-                 // Simulate an active session by setting a session attribute
-                .sessionAttr("customerId", "150001"))
+                // Simulate an active session by setting a session attribute
+                .session(session))
 
-                 // 1. CONNECTION — session exists → 200
+                // 1. CONNECTION — session exists → 200
                 .andExpect(status().isOk());
     }
 
@@ -158,18 +169,18 @@ class AuthControllerTest {
                 post("/api/auth/register")
                         .contentType(APPLICATION_JSON)
                         .content("""
-                        {
-                          "firstName": "Hailah",
-                          "lastName": "Saad",
-                          "email": "%s",
-                          "password": "1234",
-                          "address": "Riyadh",
-                          "ccNumber": "%s",
-                          "ccExpiration": "2027-01-01",
-                          "ccFirstName": "Hailah",
-                          "ccLastName": "Saad"
-                        }
-                        """.formatted(uniqueEmail, uniqueCard)))
+                                {
+                                  "firstName": "Hailah",
+                                  "lastName": "Saad",
+                                  "email": "%s",
+                                  "password": "1234",
+                                  "address": "Riyadh",
+                                  "ccNumber": "%s",
+                                  "ccExpiration": "2027-01-01",
+                                  "ccFirstName": "Hailah",
+                                  "ccLastName": "Saad"
+                                }
+                                """.formatted(uniqueEmail, uniqueCard)))
 
                 // 1. CONNECTION — controller always returns 200
                 .andExpect(status().isOk())
@@ -185,8 +196,8 @@ class AuthControllerTest {
                 // 4. TYPES
                 .andExpect(jsonPath("$.message").isString())
                 .andExpect(jsonPath("$.success").isBoolean())
-                .andExpect(jsonPath("$.customerId").isNumber());  
-                 
+                .andExpect(jsonPath("$.customerId").isNumber());
+
     }
 
 }

@@ -7,8 +7,6 @@ public class SessionValidator {
     public static boolean isUnauthorized(HttpServletRequest request) {
 
         HttpSession session = request.getSession(false);
-        return session == null;
-
-    }
+        return session == null || session.getAttribute("customerId") == null;}
 
 }

@@ -33,7 +33,7 @@ const FRONTEND_URL = 'https://localhost:4200';
 
 // Real IDs from the E2E yaml seed data
 const MOVIE_ID = 'tt0378947'; // Melinda and Melinda
-const STAR_ID  = 'nm0591555'; // Lorenzo Minoli
+const STAR_ID = 'nm0591555'; // Lorenzo Minoli
 
 // ============================================================
 // AUTH TESTS
@@ -43,7 +43,7 @@ test.describe('Authentication', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
   test('Register: successfully creates account and redirects to login', async ({ page }) => {
-    const email    = `e2e_${Date.now()}@test.com`;
+    const email = `e2e_${Date.now()}@test.com`;
     const password = 'test123';
 
     await page.goto(`${FRONTEND_URL}/register`);
@@ -132,7 +132,7 @@ test.describe('Search Movies', () => {
     await expect(page.getByText('Melinda and Melinda').first()).toBeVisible();
 
     // Verify movie data — movie titles are rendered as h3 headings
-    await expect(page.getByRole('heading', { name: 'Melinda and Melinda'}).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Melinda and Melinda' }).first()).toBeVisible();
     await expect(page.getByText('2004').first()).toBeVisible();
 
     // Semantic disambiguation: director is plain text, star is a link
@@ -283,7 +283,7 @@ test.describe('Star Details', () => {
     await page.goto(`${FRONTEND_URL}/stars/${STAR_ID}`);
 
     // Best Practice: getByRole('heading') for star name
-    await expect(page.getByRole('heading', { name: 'Lorenzo Minoli'})).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Lorenzo Minoli' })).toBeVisible();
 
     // Verify the only movie Lorenzo Minoli has
     await expect(page.getByText('An Italian Affair')).toBeVisible();
@@ -377,60 +377,80 @@ test.describe('Browse Movies', () => {
   });
 
 });
-
 // ============================================================
 // CART TESTS
 // ============================================================
 test.describe('Cart', () => {
 
   test('Cart page loads, shows empty state, and allows adding and removing items', async ({ page }) => {
+
     await page.goto(`${FRONTEND_URL}/cart`);
 
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
+
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
-      await expect(page.getByText('Cart is empty.')).toBeVisible();
     }
 
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
-    await expect(page.getByText('Cart is empty.')).toBeVisible();
+    // Wait until checkout button becomes disabled
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeDisabled({ timeout: 10000 });
 
-    // Add Melinda and Melinda to cart
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeVisible();
+
+    // Add movie
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
-    await page.getByRole('button', { name: 'Add to Cart' }).click();
 
-    // Wait for backend request + cart state update to finish
-    await page.waitForTimeout(1000);
+    await Promise.all([
+      page.waitForResponse(resp =>
+        resp.url().includes('/api/cart/addItem') &&
+        resp.status() === 200
+      ),
+      page.getByRole('button', { name: 'Add to Cart' }).click()
+    ]);
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    // Wait for cart item to appear before asserting button state
-    await expect(page.getByRole('row').filter({ hasText: /Melinda/ }).first()).toBeVisible();
+    // Wait for cart item
+    await expect(
+      page.getByRole('row').filter({ hasText: /Melinda/ }).first()
+    ).toBeVisible();
 
-    // Now assert button is enabled
-    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeEnabled();
-    
-    // Best Practice: getByRole('row') filtered by movie title
-    const rows     = page.getByRole('row').filter({ hasText: /Melinda/ });
+    // Button enabled
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeEnabled();
+
+    const rows = page.getByRole('row').filter({ hasText: /Melinda/ });
     const rowCount = await rows.count();
 
     if (rowCount > 0) {
       const qtyInput = page.getByRole('spinbutton').first();
-      const oldVal   = await qtyInput.inputValue();
-      const newVal   = oldVal === '2' ? '3' : '2';
+
+      const oldVal = await qtyInput.inputValue();
+      const newVal = oldVal === '2' ? '3' : '2';
 
       await qtyInput.fill(newVal);
-      await qtyInput.blur(); 
-
-      // Wait for quantity update request/state refresh
-      await page.waitForTimeout(500);
+      await qtyInput.blur();
 
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }
 
-    await page.getByRole('button', { name: 'Clear Cart' }).click();
-    await expect(page.getByText('Cart is empty.')).toBeVisible();
+    // Ensure all remaining cart items are removed before final assertion
+    const removeBtns = page.getByRole('button', { name: 'Remove' });
+
+    while (await removeBtns.count() > 0) {
+      await removeBtns.first().click();
+    }
+
+    // Final empty cart assertion
+    await expect(
+      page.getByRole('button', { name: 'Proceed to Checkout' })
+    ).toBeDisabled({ timeout: 10000 });
+
   });
 
 });

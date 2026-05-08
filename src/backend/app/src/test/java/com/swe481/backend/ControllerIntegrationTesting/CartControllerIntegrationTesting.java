@@ -27,6 +27,7 @@ class CartControllerIntegrationTesting {
         public void setup() throws Exception {
         // Create a fresh session for each test — ensures isolation
         session = new MockHttpSession();
+        session.setAttribute("customerId", 135002);
 
         String addJson = """
                 {
@@ -180,4 +181,23 @@ class CartControllerIntegrationTesting {
                 .andExpect(jsonPath("$.totalQuantity").isNumber());    
         
         }
+
+        @Test
+        void checkoutShouldReturn401WhenUnauthorized() throws Exception {
+                String requestJson = """
+        {
+          "firstName": "Janet",
+          "lastName": "Trink",
+          "cardNumber": "1354895485215896548",
+          "expiration": "2004-03-25"
+        }
+    """;
+    mockMvc.perform(
+            post("/api/checkout")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(requestJson))
+
+            .andExpect(status().isUnauthorized());
+}
+
 }
