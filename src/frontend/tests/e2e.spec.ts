@@ -359,6 +359,9 @@ test.describe('Cart', () => {
     // Best Practice: getByRole('button') auto-waits until button is ready
     await page.getByRole('button', { name: 'Add to Cart' }).click();
 
+    // Wait for backend request + cart state update to finish
+    await page.waitForTimeout(1000);
+
     await page.goto(`${FRONTEND_URL}/cart`);
 
     // Best Practice: toBeEnabled is a web-first assertion
@@ -375,7 +378,10 @@ test.describe('Cart', () => {
       const newVal   = oldVal === '2' ? '3' : '2';
 
       await qtyInput.fill(newVal);
-      await qtyInput.blur();
+      await qtyInput.blur(); 
+
+      // Wait for quantity update request/state refresh
+      await page.waitForTimeout(500);
 
       // Best Practice: getByRole('button') for Remove button
       await page.getByRole('button', { name: 'Remove' }).first().click();
