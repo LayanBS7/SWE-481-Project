@@ -390,9 +390,14 @@ test.describe('Cart', () => {
 
     if (await clearBtn.isVisible()) {
       await clearBtn.click();
+
+      // Wait for cart to actually become empty
+      await expect(
+        page.getByRole('button', { name: 'Proceed to Checkout' })
+      ).toBeDisabled({ timeout: 10000 });
     }
 
-    // Wait until checkout button becomes disabled
+    // Checkout button should be disabled for empty cart
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
     ).toBeDisabled({ timeout: 10000 });
@@ -419,7 +424,7 @@ test.describe('Cart', () => {
       page.getByRole('row').filter({ hasText: /Melinda/ }).first()
     ).toBeVisible();
 
-    // Button enabled
+    // Checkout button should now be enabled
     await expect(
       page.getByRole('button', { name: 'Proceed to Checkout' })
     ).toBeEnabled();
@@ -436,14 +441,27 @@ test.describe('Cart', () => {
       await qtyInput.fill(newVal);
       await qtyInput.blur();
 
-      await page.getByRole('button', { name: 'Remove' }).first().click();
+      const removeBtns = page.getByRole('button', { name: 'Remove' });
+
+      const beforeCount = await removeBtns.count();
+
+      await removeBtns.first().click();
+
+      // Wait until DOM updates after removal
+      await expect(removeBtns).toHaveCount(beforeCount - 1);
     }
 
     // Ensure all remaining cart items are removed before final assertion
     const removeBtns = page.getByRole('button', { name: 'Remove' });
 
     while (await removeBtns.count() > 0) {
+
+      const beforeCount = await removeBtns.count();
+
       await removeBtns.first().click();
+
+      // Wait for rerender/update
+      await expect(removeBtns).toHaveCount(beforeCount - 1);
     }
 
     // Final empty cart assertion
