@@ -2375,3 +2375,55 @@ jOOQ tip of the day:
 2026-05-08 05:53:52 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 11.43 ms ✅ OK
 2026-05-08 05:54:01 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
 2026-05-08 05:54:01 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-05-08 18:17:09 [INFO] c.swe481.backend.BackendApplication - Starting BackendApplication using Java 17.0.12 with PID 92505 (/Users/loba/Web481Project/SWE-481-Project/src/backend/app/target/classes started by loba in /Users/loba/Web481Project/SWE-481-Project/src/backend/app)
+2026-05-08 18:17:09 [INFO] c.swe481.backend.BackendApplication - No active profile set, falling back to 1 default profile: "default"
+2026-05-08 18:17:09 [INFO] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-05-08 18:17:09 [INFO] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-05-08 18:17:10 [INFO] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-05-08 18:17:10 [INFO] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-05-08 18:17:10 [INFO] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-05-08 18:17:10 [INFO] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 483 ms
+2026-05-08 18:17:24 [INFO] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-05-08 18:17:24 [INFO] c.swe481.backend.BackendApplication - Started BackendApplication in 14.872 seconds (process running for 15.052)
+2026-05-08 18:17:25 [INFO] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-08 18:17:25 [INFO] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-05-08 18:17:25 [INFO] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+2026-05-08 18:17:26 [INFO] org.jooq.Constants - 
+                                      
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@  @@@@  @@  @@    @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@    @@  @@  @@@@  @@@@@@@@@@
+@@@@@@@@@@        @@  @  @  @@@@@@@@@@
+@@@@@@@@@@        @@        @@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  Thank you for using jOOQ 3.19.29 (Build date: 2025-12-05T09:11:16Z)
+                                      
+2026-05-08 18:17:26 [INFO] org.jooq.Constants - 
+
+jOOQ tip of the day: Common SQL patterns can be matched and transformed into more optimal or simpler SQL using pattern transformation, both on jOOQ queries or ordinary JDBC based queries: https://www.jooq.org/doc/latest/manual/sql-building/queryparts/sql-transformation/transform-patterns/
+
+2026-05-08 18:17:26 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-08 18:17:26 [INFO] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@25382be1
+2026-05-08 18:17:26 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-08 18:17:26 [INFO] o.j.i.D.logVersionSupport - Version                  : Database version is supported by dialect POSTGRES: 15.17 (Homebrew)
+2026-05-08 18:17:26 [INFO] c.s.backend.QueryPerformanceAspect - [CustomerRepository] [findByEmail] Query time: 189.91 ms ✅ OK
+2026-05-08 18:17:26 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findAllGenres] Query time: 7.17 ms ✅ OK
+2026-05-08 18:17:31 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [countMovies] Query time: 37.79 ms ✅ OK
+2026-05-08 18:17:31 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieIds] Query time: 9.93 ms ✅ OK
+2026-05-08 18:17:31 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findMovieRows] Query time: 21.44 ms ✅ OK
+2026-05-08 18:17:31 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findGenresByMovieId] Query time: 6.07 ms ✅ OK
+2026-05-08 18:17:31 [INFO] c.s.backend.QueryPerformanceAspect - [MovieRepository] [findStarsByMovieId] Query time: 16.10 ms ✅ OK
+2026-05-08 18:18:13 [INFO] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-05-08 18:18:13 [INFO] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-05-08 18:18:13 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-05-08 18:18:13 [INFO] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

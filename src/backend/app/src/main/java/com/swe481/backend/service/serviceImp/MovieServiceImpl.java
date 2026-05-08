@@ -75,29 +75,12 @@ public class MovieServiceImpl implements MovieService {
 		String normalizedDirector = normalize(director);
 		String normalizedStarName = normalize(starName);
 
-		Condition condition = DSL.trueCondition();
-
-		if (normalizedTitle != null) {
-			condition = condition.and(MOVIES.TITLE.containsIgnoreCase(normalizedTitle));
-		}
-
-		if (year != null) {
-			condition = condition.and(MOVIES.YEAR.eq(year));
-		}
-
-		if (normalizedDirector != null) {
-			condition = condition.and(MOVIES.DIRECTOR.containsIgnoreCase(normalizedDirector));
-		}
-
-		if (normalizedStarName != null) {
-			condition = condition.and(
-					DSL.exists(
-							DSL.selectOne()
-									.from(STARS_IN_MOVIES)
-									.join(STARS).on(STARS.ID.eq(STARS_IN_MOVIES.STARID))
-									.where(STARS_IN_MOVIES.MOVIEID.eq(MOVIES.ID))
-									.and(STARS.NAME.containsIgnoreCase(normalizedStarName))));
-		}
+		var condition = movieRepository.buildSearchCondition(
+			normalizedTitle,
+			year,
+			normalizedDirector,
+			normalizedStarName
+		);
 
 		int totalResults = movieRepository.countMovies(condition);
 
