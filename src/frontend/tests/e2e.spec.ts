@@ -393,6 +393,8 @@ test.describe('Cart', () => {
     }
 
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeVisible();
+    // wait for UI update
+    await expect(page.getByText('Cart is empty.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeDisabled();
     await expect(page.getByText('Cart is empty.')).toBeVisible();
 
