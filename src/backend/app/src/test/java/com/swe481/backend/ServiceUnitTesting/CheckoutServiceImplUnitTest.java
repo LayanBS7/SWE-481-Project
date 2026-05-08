@@ -117,6 +117,7 @@ public class CheckoutServiceImplUnitTest {
         // Arrange — no cart in session at all
         when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
         when(checkoutRepository.findCustomerId("Janet", "Trink", "1354895485215896548")).thenReturn(1);
+      
         when(httpSession.getAttribute("cart")).thenReturn(null);
         when(httpSession.getAttribute("customerId")).thenReturn(1);
 
@@ -186,4 +187,25 @@ public class CheckoutServiceImplUnitTest {
         // Verify cart is cleared from session after successful checkout
         verify(httpSession).removeAttribute("cart");
     }
+
+@Test
+void processCheckout_emptyItemsList_returnsEmptyCart() {
+    Cart cart = new Cart(new ArrayList<>(), 0);
+
+    when(checkoutRepository.isValidCreditCard(any(), any(), any(), any())).thenReturn(true);
+    when(checkoutRepository.findCustomerId(any(), any(), any())).thenReturn(1);
+    when(httpSession.getAttribute("customerId")).thenReturn(1);
+    when(httpSession.getAttribute("cart")).thenReturn(cart);
+
+    CheckoutResult result = checkoutService.processCheckout(
+            "Janet",
+            "Trink",
+            "1354895485215896548",
+            "2004-03-25");
+
+    assertFalse(result.isSuccess());
+    assertEquals("EMPTY_CART", result.getCode());
+    assertEquals("Your cart is empty.", result.getMessage());
+}
+
 }
