@@ -4,15 +4,32 @@
     <h1 class="fw-bold text-light mb-3">Search Results</h1>
   </div>
 
-  <div
-    class="alert alert-light border d-flex flex-wrap gap-3"
-    *ngIf="query.title || query.year || query.director || query.starName"
-  >
-    <span><b>Title:</b> {{ query.title || '-' }}</span>
-    <span><b>Year:</b> {{ query.year || '-' }}</span>
-    <span><b>Director:</b> {{ query.director || '-' }}</span>
-<span><b>Star:</b> {{ query.starName || '-' }}</span>
-  </div>
+<div
+  class="alert bg-dark border-secondary text-light d-flex flex-wrap gap-3 rounded-4"
+  *ngIf="query.title || query.year || query.director || query.starName"
+>
+
+  <span>
+    <strong class="text-info">Title:</strong>
+    {{ query.title || '-' }}
+  </span>
+
+  <span>
+    <strong class="text-info">Year:</strong>
+    {{ query.year || '-' }}
+  </span>
+
+  <span>
+    <strong class="text-info">Director:</strong>
+    {{ query.director || '-' }}
+  </span>
+
+  <span>
+    <strong class="text-info">Star:</strong>
+    {{ query.starName || '-' }}
+  </span>
+
+</div>
 
   <div class="text-center text-light my-4" *ngIf="loading()">
     Loading...
