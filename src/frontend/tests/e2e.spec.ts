@@ -29,7 +29,7 @@
 
 import { test, expect } from '@playwright/test';
 
-const FRONTEND_URL = 'http://localhost:4200';
+const FRONTEND_URL = 'https://localhost:4200';
 
 // Real IDs from the E2E yaml seed data
 const MOVIE_ID = 'tt0378947'; // Melinda and Melinda
@@ -399,6 +399,10 @@ test.describe('Cart', () => {
     // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
     await page.getByRole('button', { name: 'Add to Cart' }).click();
+
+    // Wait for backend request + cart state update to finish
+    await page.waitForTimeout(1000);
+
     await page.goto(`${FRONTEND_URL}/cart`);
 
     // Wait for cart item to appear before asserting button state
@@ -417,7 +421,10 @@ test.describe('Cart', () => {
       const newVal   = oldVal === '2' ? '3' : '2';
 
       await qtyInput.fill(newVal);
-      await qtyInput.blur();
+      await qtyInput.blur(); 
+
+      // Wait for quantity update request/state refresh
+      await page.waitForTimeout(500);
 
       await page.getByRole('button', { name: 'Remove' }).first().click();
     }

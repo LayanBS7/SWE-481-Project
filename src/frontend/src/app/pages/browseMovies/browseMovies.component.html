@@ -1,150 +1,174 @@
 <div class="container py-4">
 
-
-
   <!-- Header -->
   <div class="mb-4">
-    <h1 class="mb-3">Browse Movies</h1>
 
-<div
-  class="d-flex flex-wrap align-items-center gap-3"
->
+    <h1 class="fw-bold text-light mb-3">Browse Movies</h1>
 
-  <!-- Context -->
-  <span
-    class="badge text-bg-light border px-3 py-2"
-    *ngIf="contextTitle"
-  >
-    <strong>{{ contextTitle }}</strong>
-  </span>
+    <div class="d-flex flex-wrap align-items-center gap-3">
 
-  <!-- Sort -->
-  <select
-    class="form-select form-select-sm w-auto"
-    (change)="onSortChange($event)"
-  >
-    <option value="Title">Title</option>
-    <option value="Rating">Rating</option>
-  </select>
+      <!-- Context -->
+      <span class="badge bg-dark border border-secondary rounded-pill px-3 py-2 fw-semibold text-light"
+        *ngIf="contextTitle">
 
-  <!-- Order -->
-  <select
-    class="form-select form-select-sm w-auto"
-    (change)="onOrderChange($event)"
-  >
-    <option value="asc">Ascending</option>
-    <option value="desc">Descending</option>
-  </select>
+        <strong>{{ contextTitle }}</strong>
 
-  <!-- Page size -->
-  <div class="d-flex align-items-center gap-2">
-    <label for="pageSizeSelect" class="mb-0 fw-medium">
-      Page Size:
-    </label>
+      </span>
 
-    <select
-      id="pageSizeSelect"
-      class="form-select form-select-sm w-auto"
-      (change)="onPageSizeChange($event)"
-    >
-      <option value="10">10</option>
-      <option value="20">20</option>
-      <option value="50">50</option>
-      <option value="100">100</option>
-    </select>
-  </div>
+      <!-- Sort -->
+      <select
+        class="form-select form-select-sm w-auto rounded-pill bg-dark border-secondary text-light"
+        (change)="onSortChange($event)">
 
-</div>
+        <option value="Title">Title</option>
+        <option value="Rating">Rating</option>
+
+      </select>
+
+      <!-- Order -->
+      <select
+        class="form-select form-select-sm w-auto rounded-pill bg-dark border-secondary text-light"
+        (change)="onOrderChange($event)">
+
+        <option value="asc">Ascending</option>
+        <option value="desc">Descending</option>
+
+      </select>
+
+      <!-- Page size -->
+      <div class="d-flex align-items-center gap-2">
+
+        <label for="pageSizeSelect" class="mb-0 fw-medium text-light">
+          Page Size:
+        </label>
+
+        <select
+          id="pageSizeSelect"
+          class="form-select form-select-sm w-auto rounded-pill bg-dark border-secondary text-light"
+          (change)="onPageSizeChange($event)">
+
+          <option value="10">10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
   </div>
 
   <!-- Movies List -->
- <div class="row g-4 mt-4">
-    <div
-      class="col-12"
-      *ngFor="let movie of sortedMovies"
-    >
-      <div class="card shadow-sm">
-        <div class="card-body">
-          <h3 class="h5 card-title mb-3">
-          <a
-  class="text-decoration-none movie-title-browseMovies-link"
-  [routerLink]="['/movies', movie.id]"
-  [queryParams]="{ originUrl: router.url }"
->
-  {{ movie.title }}
-</a>
+  <div class="row g-4 mt-4">
+
+    <div class="col-12" *ngFor="let movie of sortedMovies">
+
+      <div class="card bg-dark border-secondary shadow-sm rounded-4">
+
+        <div class="card-body p-4">
+
+          <h3 class="h5 fw-bold card-title mb-3">
+
+            <a class="link-info text-decoration-none movie-title-browseMovies-link"
+              [routerLink]="['/movies', movie.id]"
+              [queryParams]="{ originUrl: router.url }">
+
+              {{ movie.title }}
+
+            </a>
+
           </h3>
 
-          <p class="mb-1">
-            <strong>Year:</strong> {{ movie.year }}
+          <p class="mb-1 text-light">
+            <strong class="text-white">Year:</strong> {{ movie.year }}
           </p>
 
-          <p class="mb-1">
-            <strong>Director:</strong> {{ movie.director }}
+          <p class="mb-1 text-light">
+            <strong class="text-white">Director:</strong> {{ movie.director }}
           </p>
 
-          <p class="mb-2">
-            <strong>Rating:</strong> {{ movie.rating }}
+          <p class="mb-2 text-light">
+            <strong class="text-white">Rating:</strong> {{ movie.rating }}
           </p>
 
           <!-- Genres -->
           <p class="mb-2">
-            <strong>Genres:</strong>
+
+            <strong class="text-white">Genres:</strong>
+
             <ng-container *ngFor="let g of movie.genres; let last = last">
-              <a
-                class="text-decoration-none genre-browseMovies-link"
+
+              <a class="link-info text-decoration-none genre-browseMovies-link"
                 [routerLink]="['/movies/genre', g.id]"
-                [queryParams]="{ genreName: g.name }"
-              >
+                [queryParams]="{ genreName: g.name }">
+
                 {{ g.name }}
+
               </a>
-              <span *ngIf="!last">, </span>
+
+              <span class="text-light" *ngIf="!last">, </span>
+
             </ng-container>
+
           </p>
 
           <!-- Stars -->
           <p class="mb-0">
-            <strong>Stars:</strong>
+
+            <strong class="text-white">Stars:</strong>
+
             <ng-container *ngFor="let s of movie.stars; let last = last">
-              <a
-                class="text-decoration-none star-browseMovies-link"
+
+              <a class="link-info text-decoration-none star-browseMovies-link"
                 [routerLink]="['/stars', s.id]"
-                [queryParams]="{ originUrl: router.url }"
-  
-              >
+                [queryParams]="{ originUrl: router.url }">
+
                 {{ s.name }}
+
               </a>
-              <span *ngIf="!last">, </span>
+
+              <span class="text-light" *ngIf="!last">, </span>
+
             </ng-container>
+
           </p>
+
         </div>
+
       </div>
+
     </div>
+
   </div>
 
   <!-- Pagination -->
-  <div
-    class="d-flex justify-content-center align-items-center gap-3 mt-4"
-    *ngIf="pageState"
-  >
+  <div class="d-flex justify-content-center align-items-center gap-3 mt-4"
+    *ngIf="pageState">
+
     <button
-      class="btn btn-primary"
+      class="btn btn-info rounded-pill px-4"
       (click)="previousPage()"
-      [disabled]="!pageState.hasPrev"
-    >
+      [disabled]="!pageState.hasPrev">
+
       Previous
+
     </button>
 
-    <span class="fw-semibold">
+    <span class="fw-semibold text-light">
       Page {{ pageState.page }}
     </span>
 
     <button
-      class="btn btn-primary"
+      class="btn btn-info rounded-pill px-4"
       (click)="nextPage()"
-      [disabled]="!pageState.hasNext"
-    >
+      [disabled]="!pageState.hasNext">
+
       Next
+
     </button>
+
   </div>
+
 </div>

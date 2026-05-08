@@ -1,6 +1,6 @@
 import { test as setup, expect } from '@playwright/test';
 
-const FRONTEND_URL = 'http://localhost:4200';
+const FRONTEND_URL = 'https://localhost:4200';
 
 setup('authenticate', async ({ page }) => {
   await page.goto(`${FRONTEND_URL}/login`);
