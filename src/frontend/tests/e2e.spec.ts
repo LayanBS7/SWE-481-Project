@@ -491,7 +491,6 @@ test.describe('Cart', () => {
       name: 'Proceed to Checkout'
     });
 
-    // Auth setup should already save a clean empty cart session
     await expect(checkoutBtn).toBeVisible();
     await expect(checkoutBtn).toBeDisabled();
 
