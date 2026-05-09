@@ -17,7 +17,21 @@ public class GenreServiceImpl implements GenreService {
     public GenreServiceImpl(MovieRepository movieRepository) {
         this.movieRepository = movieRepository;
     }
-
+    /**
+     * Get all genres
+     *
+     * Logic:
+     * - No input required
+     *
+     * 1) Return list of all genres
+     *
+     * @return [
+     *         { "id": 1, "name": "Action"  },
+     *         { "id": 6, "name": "Comedy"  },
+     *         { "id": 9, "name": "Drama"   },
+     *         { "id": 18, "name": "Romance" }
+     *         ]
+     */
     @Override
     @Cacheable(value = "genres")
     public List<Genre> getAllGenres() {

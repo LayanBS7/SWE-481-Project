@@ -29,40 +29,48 @@ public class MovieServiceImpl implements MovieService {
 		this.movieRepository = movieRepository;
 	}
 
-	/**
-	 * Search movies.
-	 *
-	 * Logic:
-	 * - Applies optional filters (title, year, director, starName)
-	 * - Applies pagination
-	 * - Returns paged movie list
-	 *
-	 * @request GET /api/movies/search
-	 * @return {
-	 *         "page": 1,
-	 *         "pageSize": 20,
-	 *         "totalResults": 1,
-	 *         "totalPages": 1,
-	 *         "hasPrev": false,
-	 *         "hasNext": false,
-	 *         "movies": [
-	 *         {
-	 *         "id": "tt123",
-	 *         "title": "Inception",
-	 *         "year": 2010,
-	 *         "director": "Christopher Nolan",
-	 *         "rating": 4.7,
-	 *         "genres": [
-	 *         { "id": 1, "name": "Action" }
-	 *         ],
-	 *         "stars": [
-	 *         { "id": "1", "name": "Leonardo DiCaprio", "birthYear": 1974 }
-	 *         ]
-	 *         }
-	 *         ]
-	 *         }
-	 *
-	 */
+    /**
+     * Search movies with optional filters and pagination.
+     *
+     * Logic:
+     * - Receives: title, year, director, starName (all optional), page, pageSize
+     *
+     * 1) Validate page and pageSize — throws IllegalArgumentException if invalid
+     * 2) Normalize filters (trim whitespace, treat blank as null)
+     * 3) Build SQL condition from non-null filters
+     * 4) Count total matching movies — return empty page if none found
+     * 5) Fetch matching movie IDs for the requested page
+     * 6) Fetch full movie rows for those IDs
+     * 7) For each movie, fetch its genres and stars
+     * 8) Return paged result
+     *
+     * @param title     "Melinda"   (optional)
+     * @param year      2004        (optional)
+     * @param director  "Woody Allen" (optional)
+     * @param starName  "Will Ferrell" (optional)
+     * @param page      1
+     * @param pageSize  20
+     *
+     * @return {
+     *         "page": 1,
+     *         "pageSize": 20,
+     *         "totalResults": 1,
+     *         "totalPages": 1,
+     *         "hasPrev": false,
+     *         "hasNext": false,
+     *         "movies": [
+     *           {
+     *             "id": "tt0378947",
+     *             "title": "Melinda and Melinda",
+     *             "year": 2004,
+     *             "director": "Woody Allen",
+     *             "rating": 6.5,
+     *             "genres": [ { "id": 9, "name": "Drama" } ],
+     *             "stars":  [ { "id": "nm0000095", "name": "Woody Allen", "birthYear": 1935 } ]
+     *           }
+     *         ]
+     *         }
+     */
 	@Override
 	@Cacheable(value = "movieSearch", key = "{#title, #year, #director, #starName, #page, #pageSize}")
 	public MoviesPageState searchMovies(String title, Integer year, String director, String starName, int page,
@@ -136,6 +144,24 @@ public class MovieServiceImpl implements MovieService {
 		return new MoviesPageState(page, pageSize, totalResults, movies);
 	}
 
+	/**
+     * Autocomplete movie titles by query prefix.
+     *
+     * Logic:
+     * - Receives: query (String)
+     *
+     * 1) Normalize query (trim whitespace, treat blank as null)
+     * 2) Return empty list if query is null or shorter than 3 characters
+     * 3) Fetch up to 10 title suggestions matching the query
+     * 4) Return list of suggestions
+     *
+     * @param query "mel"
+     *
+     * @return [
+     *         { "id": "tt0332260", "title": "Camel(s)" },
+     *         { "id": "tt0484383", "title": "Catching the Chameleon" }
+     *         ]
+     */
 	@Override
 	@Cacheable(value = "movieTitleSuggestions", key = "#query?.trim()?.toLowerCase()")
 	public List<MovieSuggestion> autocompleteTitles(String query) {
@@ -148,9 +174,43 @@ public class MovieServiceImpl implements MovieService {
 		return movieRepository.findTitleSuggestions(normalizedQuery, 10);
 	}
 
-	// Retrieves a paginated list of movies that belong to the selected genre.
-	// Used by the frontend "Browse by Genre" page.
-
+	/**
+     * Browse movies by genre with pagination.
+     *
+     * Logic:
+     * - Receives: genreId, page, pageSize
+     *
+     * 1) Validate page and pageSize — throws IllegalArgumentException if invalid
+     * 2) Count total movies belonging to this genre — return empty page if none
+     * 3) Fetch movie IDs for this genre for the requested page
+     * 4) Fetch full movie rows for those IDs
+     * 5) For each movie, fetch its genres and stars
+     * 6) Return paged result
+     *
+     * @param genreId  1
+     * @param page     1
+     * @param pageSize 20
+     *
+     * @return {
+     *         "page": 1,
+     *         "pageSize": 20,
+     *         "totalResults": 2,
+     *         "totalPages": 1,
+     *         "hasPrev": false,
+     *         "hasNext": false,
+     *         "movies": [
+     *           {
+     *             "id": "tt0443649",
+     *             "title": "10,000 BC",
+     *             "year": 2008,
+     *             "director": "Roland Emmerich",
+     *             "rating": 0.0,
+     *             "genres": [ { "id": 1, "name": "Action" } ],
+     *             "stars":  []
+     *           }
+     *         ]
+     *         }
+     */
 	@Override
 	@Cacheable(value = "moviesByGenre", key = "{#genreId, #page, #pageSize}")
 	public MoviesPageState browseMoviesByGenre(Integer genreId, int page, int pageSize) {
@@ -194,9 +254,46 @@ public class MovieServiceImpl implements MovieService {
 		return new MoviesPageState(page, pageSize, totalResults, movies);
 	}
 
-	// Retrieves a paginated list of movies whose titles start with the specified
-	// letter(s).
-	// Used by the frontend "Browse by First Letter" page.
+
+	/**
+     * Browse movies by first letter of title with pagination.
+     *
+     * Logic:
+     * - Receives: startsWith, page, pageSize
+     *
+     * 1) Validate page and pageSize — throws IllegalArgumentException if invalid
+     * 2) Return empty page if startsWith is null or blank
+     * 3) Count total movies whose title starts with the given letter
+     * 4) Return empty page if no movies found
+     * 5) Fetch movie IDs matching the first letter for the requested page
+     * 6) Fetch full movie rows for those IDs
+     * 7) For each movie, fetch its genres and stars
+     * 8) Return paged result
+     *
+     * @param startsWith "A"
+     * @param page       1
+     * @param pageSize   20
+     *
+     * @return {
+     *         "page": 1,
+     *         "pageSize": 20,
+     *         "totalResults": 3,
+     *         "totalPages": 1,
+     *         "hasPrev": false,
+     *         "hasNext": false,
+     *         "movies": [
+     *           {
+     *             "id": "tt0344779",
+     *             "title": "A",
+     *             "year": 2002,
+     *             "director": "Darren Almond",
+     *             "rating": 0.0,
+     *             "genres": [],
+     *             "stars":  []
+     *           }
+     *         ]
+     *         }
+     */
 	@Override
 	@Cacheable(value = "moviesByFirstLetter", key = "{#startsWith, #page, #pageSize}")
 	public MoviesPageState browseMoviesByFirstLetter(String startsWith, int page, int pageSize) {
@@ -248,6 +345,38 @@ public class MovieServiceImpl implements MovieService {
 		return new MoviesPageState(page, pageSize, totalResults, movies);
 	}
 
+	/**
+     * Get a single movie by its ID.
+     *
+     * Logic:
+     * - Receives: movieId (String)
+     *
+     * 1) Validate movieId is not null or blank — throws IllegalArgumentException if invalid
+     * 2) Fetch movie row by ID — return null if not found
+     * 3) Build Movie object from row
+     * 4) Fetch genres and stars for the movie
+     * 5) Return complete movie with genres and stars
+     *
+     * @param movieId "tt0378947"
+     *
+     * @return {
+     *         "id": "tt0378947",
+     *         "title": "Melinda and Melinda",
+     *         "year": 2004,
+     *         "director": "Woody Allen",
+     *         "rating": 6.5,
+     *         "genres": [
+     *           { "id": 6,  "name": "Comedy"  },
+     *           { "id": 9,  "name": "Drama"   },
+     *           { "id": 18, "name": "Romance" }
+     *         ],
+     *         "stars": [
+     *           { "id": "nm0000095", "name": "Woody Allen",      "birthYear": 1935 },
+     *           { "id": "nm0002071", "name": "Will Ferrell",     "birthYear": 1967 },
+     *           { "id": "nm0001728", "name": "Wallace Shawn",    "birthYear": 1943 }
+     *         ]
+     *         }
+     */
 	@Override
 	@Cacheable(value = "movieById", key = "#movieId")
 	public Movie getMovieById(String movieId) {
