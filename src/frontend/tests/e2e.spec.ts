@@ -487,6 +487,14 @@ test.describe('Cart', () => {
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
+    // Clear cart first to ensure isolation
+    const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
+    if (await clearBtn.isVisible()) {
+        await clearBtn.click();
+        await expect(page.getByText('Cart is empty.')).toBeVisible();
+    }
+
+
     const checkoutBtn = page.getByRole('button', {
       name: 'Proceed to Checkout'
     });
@@ -497,6 +505,10 @@ test.describe('Cart', () => {
     // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
     await page.getByRole('button', { name: 'Add to Cart' }).click();
+
+    // Wait for add to complete before navigating
+    await expect(page.getByText('Added to cart')).toBeVisible()
+
     await page.goto(`${FRONTEND_URL}/cart`);
 
     // Wait for cart item to appear before asserting button state
