@@ -76,8 +76,9 @@ public class AuthServiceImpl implements AuthService {
      * 1) Validate all required fields are not null/blank
      * 2) Validate ccExpiration is not in the past
      * 3) Check email is not already taken
-     * 4) Insert credit card and customer into DB via CustomerRepository
-     * 5) Return generated customerId with success response
+     * 4) Check credit card number is not already registered
+     * 5) Insert credit card and customer into DB via CustomerRepository
+     * 6) Return generated customerId with success response
      *
      * @param request {
      *                "firstName": "Loba",
