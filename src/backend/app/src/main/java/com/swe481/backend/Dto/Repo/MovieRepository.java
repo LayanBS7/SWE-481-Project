@@ -27,7 +27,7 @@ public class MovieRepository {
 	public MovieRepository(DSLContext dsl) {
     	this.dsl = dsl;
 	}
- 
+	
 	public int countMovies(Condition condition) {
     	return dsl
             	.selectCount()

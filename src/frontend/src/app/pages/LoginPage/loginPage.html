@@ -1,61 +1,99 @@
-<header class="px-4 py-3 border-bottom d-flex align-items-center gap-2">
-  <span class="fw-bold fs-5">PLOT BOX</span>
+<header class="bg-black border-secondary px-4 py-3 d-flex align-items-center gap-2">
+  <span class="fw-bold fs-5 text-light">PLOT BOX</span>
 </header>
-<section class="page-wrap container d-flex justify-content-center align-items-center pt-5">
+
+<section class="container d-flex justify-content-center align-items-center py-5">
+
   <div class="row w-100 justify-content-center">
 
-    <div class="card shadow-sm p-5 col-12 col-md-7 col-lg-6 mb-5">
+    <div class="card bg-dark border-secondary shadow-sm rounded-4 p-5 col-12 col-md-7 col-lg-6 mb-5">
 
-      <p class="text-muted text-center mb-0 fs-5">Welcome back </p>
-      <h2 class="title text-center mb-4 mt-3 fs-3">Sign in</h2>
+      <p class="text-light-emphasis text-center mb-0 fs-5">
+        Welcome back
+      </p>
 
-      <div class="form d-flex flex-column gap-3">
+      <h2 class="text-light text-center mb-4 mt-3 fs-3 fw-bold">
+        Sign in
+      </h2>
+
+      <div class="d-flex flex-column gap-3">
 
         <!-- Email -->
         <div>
-          <label class="label form-label fw-semibold text-secondary small" for="email">Email</label>
-          <input class="input form-control" id="email" type="email" [value]="email()" (keydown)="allowOnlyEnglish($event)"
-            (input)="onEmailInput(($any($event.target).value))" (blur)="markEmailTouched()"
+
+          <label class="form-label fw-semibold text-light small" for="email">
+            Email
+          </label>
+
+          <input
+            class="form-control bg-dark text-light border-secondary rounded-3"
+            id="email"
+            type="email"
+            [value]="email()"
+            (keydown)="allowOnlyEnglish($event)"
+            (input)="onEmailInput(($any($event.target).value))"
+            (blur)="markEmailTouched()"
             placeholder="name@example.com"/>
+
         </div>
 
-        <div *ngIf="emailTouched() && !isValidEmail(email())" class="err-box text-danger small">
+        <div *ngIf="emailTouched() && !isValidEmail(email())" class="text-danger small">
           Invalid email format
         </div>
 
         <!-- Password -->
         <div>
-          <label class="label form-label fw-semibold text-secondary small" for="password">Password</label>
-          <input class="input form-control" id="password" type="password" [value]="password()" (keydown)="allowOnlyEnglish($event)"
-            (input)="onPasswordInput(($any($event.target).value))" placeholder="••••••••"
-            />
+
+          <label class="form-label fw-semibold text-light small" for="password">
+            Password
+          </label>
+
+          <input
+            class="form-control bg-dark text-light border-secondary rounded-3"
+            id="password"
+            type="password"
+            [value]="password()"
+            (keydown)="allowOnlyEnglish($event)"
+            (input)="onPasswordInput(($any($event.target).value))"
+            placeholder="••••••••"/>
+
         </div>
 
         <!-- Button -->
-        <button class="btn btn-primary w-100" (click)="submit()"
+        <button
+          class="btn btn-info rounded-pill w-100"
+          (click)="submit()"
           [disabled]="isLoading() || !isValidEmail(email()) || !password()">
+
           {{ isLoading() ? 'Signing in…' : 'Sign in' }}
+
         </button>
 
         <!-- Register -->
-        <p class="register-link text-center small text-muted mt-2">
+        <p class="text-center small text-light-emphasis mt-2">
+
           Don't have an account?
-          <a routerLink="/register">Register here</a>
+
+          <a class="link-info text-decoration-none" routerLink="/register">
+            Register here
+          </a>
+
         </p>
 
         <!-- Error -->
-        <div *ngIf="error()" class="err-box text-danger small mt-2">
+        <div *ngIf="error()" class="text-danger small mt-2">
           {{ error() }}
         </div>
 
         <!-- Success -->
-        <div *ngIf="result()" class="ok-box alert alert-success mt-2">
+        <div *ngIf="result()" class="alert alert-success rounded-4 mt-2">
           {{ result()?.message }}
         </div>
 
       </div>
 
     </div>
+
   </div>
 
 </section>

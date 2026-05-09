@@ -1,257 +1,204 @@
- <!-- Update the whole code by using bootstrap layout, no inling styling, with keeping all existing test ids and does not touch the TS logic -->
+<div class="container py-4">
 
- 
- <div class="container py-4">
-  <div class="card shadow-sm">
+  <div class="card bg-dark border-secondary shadow-sm rounded-4">
+
     <div class="card-body p-4 p-md-5">
 
-      <div *ngIf="isLoading()" class="text-muted">
+      <div *ngIf="isLoading()" class="text-light-emphasis">
         Loading movie details…
       </div>
 
-      <div *ngIf="error()" class="alert alert-danger mb-3">
+      <div *ngIf="error()" class="alert alert-danger rounded-4 mb-3">
         {{ error() }}
       </div>
 
       <ng-container *ngIf="!isLoading() && movie() as m">
 
+        <button type="button" class="btn btn-link link-info ps-0 mb-3 text-decoration-none" (click)="back()">
 
-  <button
-    type="button"
-    class="btn btn-link ps-0 mb-3 text-decoration-none"
-    (click)="back()"
-  >
-    ← Back
-  </button>
+          ← Back
 
-    <div *ngIf="showSuccessToast()" class="alert alert-success mt-2" role="alert">
-        Added to cart!
-     </div>
+        </button>
 
-  <div class="mb-4">
-    <p class="text-uppercase text-muted fw-bold small mb-2">Movie Details</p>
-    <h2 class="fw-bold mb-0">{{ m.title }}</h2>
-  </div>
+
+
+        <div class="mb-4">
+
+          <p class="text-uppercase text-info fw-bold small mb-2">
+            Movie Details
+          </p>
+
+          <h2 class="fw-bold text-light mb-0">
+            {{ m.title }}
+          </h2>
+
+        </div>
 
         <div class="row g-4">
+
           <div class="col-12 col-lg-7">
-            <div class="card h-100 border-0 bg-light">
+
+            <div class="card h-100 bg-dark border-secondary rounded-4">
+
               <div class="card-body">
-                <h5 class="fw-bold mb-3">Overview</h5>
 
-                <div class="mb-3">
-                  <span class="fw-bold d-block">Year</span>
+                <h5 class="fw-bold text-light mb-3">
+                  Overview
+                </h5>
+
+                <div class="mb-3 text-light">
+
+                  <span class="fw-bold d-block text-info">
+                    Year
+                  </span>
+
                   <span>{{ m.year }}</span>
+
                 </div>
 
-                <div class="mb-3">
-                  <span class="fw-bold d-block">Director</span>
+                <div class="mb-3 text-light">
+
+                  <span class="fw-bold d-block text-info">
+                    Director
+                  </span>
+
                   <span>{{ m.director }}</span>
+
                 </div>
 
-                <div class="mb-3">
-                  <span class="fw-bold d-block">Rating</span>
+                <div class="mb-3 text-light">
+
+                  <span class="fw-bold d-block text-info">
+                    Rating
+                  </span>
+
                   <span>{{ formatRating(m.rating) }}</span>
+
                 </div>
 
                 <div>
-                  <span class="fw-bold d-block mb-2">Genres</span>
+
+                  <span class="fw-bold d-block text-info mb-2">
+                    Genres
+                  </span>
+
                   <div>
+
                     <ng-container *ngIf="m.genres?.length; else noGenres">
-                      <span
-                        *ngFor="let g of m.genres; let last = last"
-                        class="badge text-bg-light border me-2 mb-2">
+
+                      <span *ngFor="let g of m.genres; let last = last"
+                        class="badge bg-dark text-info border border-secondary rounded-pill px-3 py-2 fs-6 me-2 mb-2">
+
                         {{ g.name }}
+
                       </span>
+
                     </ng-container>
 
                     <ng-template #noGenres>
-                      <span>-</span>
+                      <span class="text-light">-</span>
                     </ng-template>
+
                   </div>
+
                 </div>
+
               </div>
+
             </div>
+
           </div>
 
           <div class="col-12 col-lg-5">
-            <div class="card h-100 border-0 bg-light">
-              <div class="card-body">
-                <h5 class="fw-bold mb-3">Stars</h5>
 
-                <div *ngIf="!m.stars?.length" class="text-muted">
+            <div class="card h-100 bg-dark border-secondary rounded-4">
+
+              <div class="card-body">
+
+                <h5 class="fw-bold text-light mb-3">
+                  Stars
+                </h5>
+
+                <div *ngIf="!m.stars?.length" class="text-light-emphasis">
                   No stars found.
                 </div>
 
                 <ul class="list-group list-group-flush link-list" *ngIf="m.stars?.length">
-                  <li class="list-group-item bg-transparent px-0" *ngFor="let s of m.stars">
-                    <a class="text-decoration-none link" [routerLink]="['/stars', s.id]"
-                        [queryParams]="{originUrl: originUrl}">
+
+                  <li class="list-group-item bg-transparent border-secondary px-0" *ngFor="let s of m.stars">
+
+                    <a class="link-info text-decoration-none link" [routerLink]="['/stars', s.id]"
+                      [queryParams]="{originUrl: originUrl}">
+
                       {{ s.name }}
+
                     </a>
+
                   </li>
+
                 </ul>
+
               </div>
+
             </div>
+
           </div>
 
           <div class="col-12">
-            <div class="card border-0 bg-light">
+
+            <div class="card bg-dark border-secondary rounded-4">
+
               <div class="card-body">
-                <h5 class="fw-bold mb-3">Add to Cart</h5>
+
+                <h5 class="fw-bold text-light mb-3">
+                  Add to Cart
+                </h5>
 
                 <div class="d-flex align-items-center gap-2 mb-3">
-                  <button
-                    type="button"
-                    class="btn btn-outline-secondary"
-                    (click)="decQty()">
+
+                  <button type="button" class="btn btn-outline-info rounded-pill" (click)="decQty()">
+
                     -
+
                   </button>
 
-                  <input
-                    class="form-control text-center w-auto"
-                    type="number"
-                    min="1"
-                    [value]="quantity()"
-                    (input)="onQtyInput(($any($event.target)).value)" />
-                  <button
-                    type="button"
-                    class="btn btn-outline-secondary"
-                    (click)="incQty()">
+                  <input class="form-control bg-dark text-light border-secondary text-center rounded-pill w-auto"
+                    type="number" min="1" [value]="quantity()" (input)="onQtyInput(($any($event.target)).value)" />
+
+                  <button type="button" class="btn btn-outline-info rounded-pill" (click)="incQty()">
+
                     +
+
                   </button>
+
                 </div>
 
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  (click)="addToCart()">
+                <button type="button" class="btn btn-info rounded-pill px-4" (click)="addToCart()">
+
                   Add to Cart
+
                 </button>
 
                 <div *ngIf="cartError()" class="text-danger mt-2">
                   {{ cartError() }}
                 </div>
+
+                <div *ngIf="showSuccessToast()" class="alert alert-success rounded-4 mt-2" role="alert">
+                  Added to cart!
+                </div>
+
               </div>
+
             </div>
+
           </div>
+
         </div>
+
       </ng-container>
 
     </div>
+
   </div>
+
 </div>
- 
- 
- <!-- <div class="container my-4">
-  <div class="card shadow-sm">
-    <div class="card-body">
-      <div *ngIf="isLoading()" class="text-muted" data-testid="movie-loading">
-        Loading movie details…
-      </div>
-
-      <div *ngIf="error()" class="text-danger mb-3" data-testid="movie-error">
-        {{ error() }}
-      </div>
-
-      <ng-container *ngIf="!isLoading() && movie() as m">
-        <h2 class="fw-bold mb-4" data-testid="movie-title">
-          {{ m.title }}
-        </h2>
-
-        <div class="mb-4">
-          <p class="mb-2">
-            <strong>Year:</strong>
-            <span data-testid="movie-year">{{ m.year }}</span>
-          </p>
-
-          <p class="mb-2">
-            <strong>Director:</strong>
-            <span data-testid="movie-director">{{ m.director }}</span>
-          </p>
-
-          <p class="mb-2">
-            <strong>Rating:</strong>
-            <span data-testid="movie-rating">{{ formatRating(m.rating) }}</span>
-          </p>
-
-          <p class="mb-0">
-            <strong>Genres:</strong>
-            <span data-testid="movie-genres">
-              <ng-container *ngIf="m.genres?.length; else noGenres">
-                <span *ngFor="let g of m.genres; let last = last" data-testid="genre-item">
-                  {{ g.name }}<span *ngIf="!last">, </span>
-                </span>
-              </ng-container>
-              <ng-template #noGenres>
-                <span data-testid="no-genres">-</span>
-              </ng-template>
-            </span>
-          </p>
-        </div>
-
-        <div class="mb-4">
-          <h5 class="fw-bold mb-3">Stars</h5>
-
-          <div *ngIf="!m.stars?.length" class="text-muted" data-testid="no-stars">
-            No stars found.
-          </div>
-
-          <ul class="link-list ps-3 mb-0" *ngIf="m.stars?.length" data-testid="stars-list">
-            <li *ngFor="let s of m.stars" class="mb-1">
-              <a
-                class="link"
-                data-testid="star-link"
-                [routerLink]="['/stars', s.id]">
-                {{ s.name }}
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h5 class="fw-bold mb-3">Add to Cart</h5>
-
-          <div class="d-flex align-items-center gap-2 mb-3">
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              (click)="decQty()"
-              data-testid="qty-dec">
-              -
-            </button>
-
-            <input
-              class="form-control text-center"
-              data-testid="qty-input"
-              type="number"
-              min="1"
-              [value]="quantity()"
-              (input)="onQtyInput(($any($event.target)).value)" />
-
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              (click)="incQty()"
-              data-testid="qty-inc">
-              +
-            </button>
-          </div>
-
-          <button
-            type="button"
-            class="btn btn-primary"
-            (click)="addToCart()"
-            data-testid="add-to-cart">
-            Add to Cart
-          </button>
-
-          <div *ngIf="cartError()" class="text-danger mt-2" data-testid="cart-error">
-            {{ cartError() }}
-          </div>
-        </div>
-      </ng-container>
-
-    </div>
-  </div>
-</div> -->

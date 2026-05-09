@@ -7,7 +7,6 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.cache.caffeine.CaffeineCacheManager;
 import org.springframework.context.annotation.Bean;
 import com.github.benmanes.caffeine.cache.Caffeine;
-import java.util.concurrent.TimeUnit;
 
 @SpringBootApplication
 @EnableCaching
@@ -44,7 +43,6 @@ public class BackendApplication {
 			"starMovies"
 		);
 		cacheManager.setCaffeine(Caffeine.newBuilder()
-			.expireAfterWrite(10, TimeUnit.MINUTES)
 			.maximumSize(500) 
 		);
 		return cacheManager;

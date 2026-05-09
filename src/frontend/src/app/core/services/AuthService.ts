@@ -101,7 +101,8 @@ export class AuthService {
   register(body: RegisterRequestDto): Observable<RegisterResponseDto> {
     return this.http.post<RegisterResponseDto>(
       `${environment.backendUrl}/api/auth/register`,
-      body
+      body,
+      { withCredentials: true }
     );
   }
 }

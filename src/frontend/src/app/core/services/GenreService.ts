@@ -27,7 +27,7 @@ export class GenreService {
     }
     console.log('[CACHE MISS] getAllGenres - hitting backend');
     // This method makes a GET request to the backend API to fetch all genres. It returns an Observable that emits an array of GenreDto objects when the data is received.
-    return this.http.get<GenreDto[]>(this.apiUrl).pipe(
+    return this.http.get<GenreDto[]>(this.apiUrl,{ withCredentials: true }).pipe(
       tap(genres => this.cachedGenres = genres) // store on first fetch
     );
   }

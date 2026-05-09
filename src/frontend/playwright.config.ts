@@ -7,35 +7,37 @@ export default defineConfig({
   fullyParallel: true,
 
   projects: [
-    {
-      name: 'setup',
-      testMatch: /auth\.setup\.ts/,
-    },
+
     {
       name: 'chromium',
-      dependencies: ['setup'],
+
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true,
       },
+
       testMatch: /e2e\.spec\.ts/,
     },
+
     {
       name: 'firefox',
-      dependencies: ['setup'],
+
       use: {
         ...devices['Desktop Firefox'],
-        storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true,
       },
+
       testMatch: /e2e\.spec\.ts/,
     },
+
     {
       name: 'webkit',
-      dependencies: ['setup'],
+
       use: {
         ...devices['Desktop Safari'],
-        storageState: 'playwright/.auth/user.json',
+        ignoreHTTPSErrors: true,
       },
+
       testMatch: /e2e\.spec\.ts/,
     },
   ],

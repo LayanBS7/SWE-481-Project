@@ -97,7 +97,7 @@ public class MovieServiceImpl implements MovieService {
 									.join(STARS).on(STARS.ID.eq(STARS_IN_MOVIES.STARID))
 									.where(STARS_IN_MOVIES.MOVIEID.eq(MOVIES.ID))
 									.and(STARS.NAME.containsIgnoreCase(normalizedStarName))));
-		}
+		}	
 
 		int totalResults = movieRepository.countMovies(condition);
 

@@ -58,7 +58,7 @@ if (this.searchCache.has(key)) {
 console.log('[CACHE MISS] searchMovies - hitting backend, key:', key);
 return this.http.get<MoviesPageStateDto>(
   `${environment.backendUrl}/api/movies/search`,
-  { params }
+  { params, withCredentials: true }
 ).pipe(
   tap((res) => {
     this.searchCache.set(key, res);
@@ -71,7 +71,7 @@ return this.http.get<MoviesPageStateDto>(
  
 	return this.http.get<MovieSuggestionDto[]>(
     	`${environment.backendUrl}/api/movies/autocomplete`,
-    	{ params }
+    	{ params, withCredentials: true }
 	);
 }
  
@@ -95,7 +95,8 @@ return this.http.get<MoviesPageStateDto>(
         genreId,
         page,
         pageSize
-      }
+      },
+      withCredentials: true
     }
   ).pipe(
     tap((res) => {
@@ -123,7 +124,8 @@ browseMoviesByFirstLetter(
         startsWith,
         page,
         pageSize
-      }
+      },
+      withCredentials: true
     }
   ).pipe(
     tap((res) => {
@@ -139,7 +141,7 @@ browseMoviesByFirstLetter(
     }
     console.log('[CACHE MISS] getMovieById - hitting backend, movieId:', movieId);
     	return this.http.get<MovieDto>(
-        	`${environment.backendUrl}/api/movies/${movieId}`).pipe(
+        	`${environment.backendUrl}/api/movies/${movieId}`, { withCredentials: true }).pipe(
             tap(res => this.movieByIdCache.set(movieId, res))
 );
 	}

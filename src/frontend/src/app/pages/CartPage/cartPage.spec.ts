@@ -124,12 +124,22 @@ it('should render footer actions (Clear Cart, Continue Shopping, Proceed to Chec
     expect(cartService.updateItem).toHaveBeenCalledWith('tt1', 5);
   });
 
-  it('should clear cart locally when clicking Clear Cart', () => {
+  it('should clear cart when clicking Clear Cart', () => {
+
+    cartService.deleteItem.mockReturnValue(
+      of({
+        items: [],
+        totalQuantity: 0,
+      })
+    );
+
     cartService.getCart.mockReturnValue(of({
-        items: [{ movieId: 'tt1', title: 'Dummy Movie', quantity: 2 }],
-        totalQuantity: 2,
+      items: [{ movieId: 'tt1', title: 'Dummy Movie', quantity: 2 }],
+      totalQuantity: 2,
     }));
+
     fixture.detectChanges();
+
     const el = fixture.nativeElement as HTMLElement;
 
     const clearBtn = Array.from(el.querySelectorAll('button'))
@@ -141,6 +151,7 @@ it('should render footer actions (Clear Cart, Continue Shopping, Proceed to Chec
     fixture.detectChanges();
 
     const c = component.cart();
+
     expect(c).toBeTruthy();
     expect((c as any).items.length).toBe(0);
     expect((c as any).totalQuantity).toBe(0);

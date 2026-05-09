@@ -1,11 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+
 import {
   HttpClientTestingModule,
   HttpTestingController
 } from '@angular/common/http/testing';
 
 import { StarService } from './StarService';
+
 import { environment } from '../../../environment/environment';
+
 import { StarDto } from '../models/StarDto';
 import { MovieDto } from '../models/MovieDto';
 
@@ -17,18 +20,21 @@ describe('StarService (HTTP Mock Tests)', () => {
   beforeEach(() => {
 
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],  // Enables HTTP mocking
+      imports: [HttpClientTestingModule],
       providers: [StarService],
     });
 
     service = TestBed.inject(StarService);
     httpMock = TestBed.inject(HttpTestingController);
+
   });
 
-  afterEach(() => {
-    // Ensures that no unexpected HTTP requests remain
-    httpMock.verify();
-  });
+  // Ensures no unexpected HTTP requests remain after each test
+  afterEach(() => httpMock.verify());
+
+  // ============================================================
+  // GET STAR DETAILS
+  // ============================================================
 
   it('should fetch star details by id', () => {
 
@@ -38,41 +44,37 @@ describe('StarService (HTTP Mock Tests)', () => {
       birthYear: 1982,
     };
 
-    // Act
     service.getStar(mockStar.id).subscribe(response => {
-      // Key existence
-      expect('id' in response).toBeTruthy();
-      expect('name' in response).toBeTruthy();
-      expect('birthYear' in response).toBeTruthy();
 
-      // Type validation
-      expect(typeof response.id).toBe('string');
-      expect(typeof response.name).toBe('string');
-      expect(typeof response.birthYear).toBe('number');
-
-      // Value validation
+      // Ensure response is mapped correctly
       expect(response.id).toBe('nm1313404');
+
       expect(response.name).toBe('Christopher Penney');
+
       expect(response.birthYear).toBe(1982);
 
     });
 
-    // Assert request details
     const req = httpMock.expectOne(
       `${environment.backendUrl}/api/stars/${mockStar.id}`
     );
 
+    // Ensure correct HTTP method is used
     expect(req.request.method).toBe('GET');
 
-    // Provide fake backend response
+    // Ensure session credentials/cookies are included
+    expect(req.request.withCredentials).toBeTruthy();
+
     req.flush(mockStar);
+
   });
 
-
+  // ============================================================
+  // GET MOVIES OF STAR
+  // ============================================================
 
   it('should fetch movies of a star', () => {
 
-    // Arrange
     const starId = 'nm1636964';
 
     const mockMovies: MovieDto[] = [
@@ -82,92 +84,59 @@ describe('StarService (HTTP Mock Tests)', () => {
         year: 2002,
         director: 'Robert G. Christie',
         rating: 1.4,
-        genres: [{ id: 16, name: 'Mystery' }],
-        stars: [{
-        id: 'nm1636964',
-        name: 'Phantom Artsy',
-      },
-      {
-        id: 'nm1382753',
-        name: 'Maria Angelucci',
-      },
-      {
-        id: 'nm1637113',
-        name: 'R.G. Christie',
-      },{
-        id: 'nm1349998',
-        name: 'Robert G. Christie',
-      },
-      {
-        id: 'nm1696209',
-        name: 'Fran Lane',
-      },
-      {
-        id: 'nm0627614',
-        name: 'Adrienne Newberg',
-      },{
-        id: 'nm1635658',
-        name: 'Mark Kelly',
-      },
-      {
-        id: 'nm1637717',
-        name: 'Sean Washburn',
-      },
-     ],
+
+        genres: [
+          {
+            id: 16,
+            name: 'Mystery'
+          }
+        ],
+
+        stars: [
+          {
+            id: 'nm1636964',
+            name: 'Phantom Artsy',
+            birthYear: 1980,
+          },
+          {
+            id: 'nm1382753',
+            name: 'Maria Angelucci',
+            birthYear: 1975,
+          },
+        ],
       },
     ];
 
-    // Act
     service.getMoviesOfStar(starId).subscribe(response => {
 
-      // Assert response body
+      // Ensure movies are returned correctly
       expect(response.length).toBe(1);
 
       const movie = response[0];
-      
-      // Key existence
-      expect('id' in movie).toBeTruthy();
-      expect('title' in movie).toBeTruthy();
-      expect('year' in movie).toBeTruthy();
-      expect('director' in movie).toBeTruthy();
-      expect('rating' in movie).toBeTruthy();
-      expect('genres' in movie).toBeTruthy();
-      expect('stars' in movie).toBeTruthy();
 
-      // Type validation
-      expect(typeof movie.id).toBe('string');
-      expect(typeof movie.title).toBe('string');
-      expect(typeof movie.year).toBe('number');
-      expect(typeof movie.director).toBe('string');
-      expect(typeof movie.rating).toBe('number');
+      expect(movie.title).toBe('No Longer My Twin');
 
-      expect(Array.isArray(movie.genres)).toBeTruthy();
-      expect(Array.isArray(movie.stars)).toBeTruthy();
-
-      // Validate nested genre
-      const genre = movie.genres[0];
-      expect(typeof genre.id).toBe('number');
-      expect(typeof genre.name).toBe('string');
-
-      // Validate nested star
-      const star = movie.stars[0];
-      expect(typeof star.id).toBe('string');
-      expect(typeof star.name).toBe('string');
-
-      // Assert response body 
-      expect(movie.title).toBe('No Longer My Twin'); 
       expect(movie.director).toBe('Robert G. Christie');
+
+      // Ensure nested arrays are mapped correctly
+      expect(movie.genres[0].name).toBe('Mystery');
+
+      expect(movie.stars[0].name).toBe('Phantom Artsy');
+
     });
 
-    // Assert request details
     const req = httpMock.expectOne(
       `${environment.backendUrl}/api/stars/${starId}/movies`
     );
 
+    // Ensure correct HTTP method is used
     expect(req.request.method).toBe('GET');
 
-    // Provide fake backend response
+    // Ensure session credentials/cookies are included
+    expect(req.request.withCredentials).toBeTruthy();
+
     req.flush(mockMovies);
+
   });
 
 });

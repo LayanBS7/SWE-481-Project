@@ -5,6 +5,7 @@ import com.swe481.backend.Dto.Auth.LoginResponse;
 import com.swe481.backend.Dto.Auth.LogoutResponse;
 import com.swe481.backend.Dto.Auth.RegisterRequest;
 import com.swe481.backend.Dto.Auth.RegisterResponse;
+import com.swe481.backend.security.SessionValidator;
 import com.swe481.backend.service.serviceInterface.AuthService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -35,13 +36,11 @@ public class AuthController {
     @GetMapping("/session")
     public ResponseEntity<?> checkSession(HttpServletRequest request) {
 
-        HttpSession session = request.getSession(false);
+    if (SessionValidator.isUnauthorized(request)) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+    }
 
-        if (session == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
-
-        return ResponseEntity.ok().build();
+    return ResponseEntity.ok().build();
     }
 
     @PostMapping("/login")
@@ -68,15 +67,14 @@ public class AuthController {
     @PostMapping("/logout")
     public ResponseEntity<LogoutResponse> logout(HttpServletRequest request) {
 
-        HttpSession session = request.getSession(false);
-
-        if (session != null) {
-            session.invalidate();
-            return ResponseEntity.ok(new LogoutResponse("Logout successful", true));
-        }
-
-        return ResponseEntity.status(401)
+       if (SessionValidator.isUnauthorized(request)) {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(new LogoutResponse("No active session", false));
+    }
+
+    request.getSession(false).invalidate();
+
+    return ResponseEntity.ok(new LogoutResponse("Logout successful", true));
     }
 
     @PostMapping("/register")
