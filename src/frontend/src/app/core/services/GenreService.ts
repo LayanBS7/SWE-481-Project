@@ -12,7 +12,7 @@ import { tap } from 'rxjs/operators';
   providedIn: 'root'
 })
 export class GenreService {
-  // The apiUrl is the base URL for the backend API endpoint that provides genre data. In this case, it points to a local server running on port 8080.
+  // The apiUrl is the base URL for the backend API endpoint that provides genre data. In this case, it points to a local server running on port 8443.
   private apiUrl = environment.backendUrl + '/api/genres';
   private cachedGenres: GenreDto[] | null = null; // cache stored here
 
