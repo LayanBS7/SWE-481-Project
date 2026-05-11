@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { finalize } from 'rxjs';
+import { finalize, switchMap } from 'rxjs';
 
 import { CartService } from '../../core/services/CartService';
 import { CartDto } from '../../core/models/CartDto';
@@ -88,18 +88,39 @@ export class CartPageComponent {
 
   clearCartLocal() {
     const current = this.cart();
-    if (!current) return;
 
-    current.items.forEach(item => {
-    const result = this.cartService.deleteItem(item.movieId);
-    if (result) result.subscribe();
-    });
+    if (!current || !current.items || current.items.length === 0) {
+      this.cart.set({ items: [], totalQuantity: 0 });
+      return;
+    }
 
-    this.cart.set({
-        ...current,
-        items: [],
-        totalQuantity: 0,
-    } as any);
+    this.error.set(null);
+    this.isLoading.set(true);
 
+    const deleteCalls = current.items.flatMap(item =>
+      Array(item.quantity).fill(item.movieId)
+    );
+
+    let request$ = this.cartService.deleteItem(deleteCalls[0]);
+
+    for (let i = 1; i < deleteCalls.length; i++) {
+      request$ = request$.pipe(
+        switchMap(() => this.cartService.deleteItem(deleteCalls[i]))
+      );
+    }
+
+    request$
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: () => {
+          this.cart.set({
+            items: [],
+            totalQuantity: 0
+          });
+        },
+        error: (err) => {
+          this.error.set(err?.message ?? 'Clear cart failed');
+        }
+      });
   }
 }

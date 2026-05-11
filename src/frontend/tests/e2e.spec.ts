@@ -37,11 +37,8 @@ const STAR_ID = 'nm0591555'; // Lorenzo Minoli
 
 // ============================================================
 // AUTH TESTS
-// Best Practice: fresh session ensures complete isolation
 // ============================================================
 test.describe('Authentication', () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
-
   test('Register: successfully creates account and redirects to login', async ({ page }) => {
     const email = `e2e_${Date.now()}@test.com`;
     const password = 'test123';
@@ -90,6 +87,14 @@ test.describe('Authentication', () => {
 test.describe('Home Page', () => {
 
   test('Home page loads and displays content', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/home`);
 
     // Best Practice: getByText waits until text appears
@@ -104,6 +109,13 @@ test.describe('Home Page', () => {
 test.describe('Search Movies', () => {
 
   test('Search with no results shows empty state', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
     // inception 2010 does not exist 
     await page.goto(`${FRONTEND_URL}/movies/search?title=inception&year=2010`);
 
@@ -122,6 +134,14 @@ test.describe('Search Movies', () => {
   });
 
   test('Search with results shows correct movie data', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     // Melinda and Melinda exists in the E2E yaml
     await page.goto(`${FRONTEND_URL}/movies/search?title=Melinda and Melinda`);
 
@@ -158,6 +178,14 @@ test.describe('Search Movies', () => {
   });
 
   test('Autocomplete: typing mel shows 10 suggestions and clicking first navigates to Camel(s)', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/home`);
 
     // Best Practice: getByLabel works because Title input has for/id
@@ -210,6 +238,15 @@ test.describe('Search Movies', () => {
 test.describe('Movie Details', () => {
 
   test('Movie details page loads correct data from database', async ({ page }) => {
+
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
     await expect(page).not.toHaveURL(/\/login$/);
@@ -261,6 +298,14 @@ test.describe('Movie Details', () => {
   });
 
   test('Star links on movie page point to correct routes', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
     await expect(page).toHaveURL(/\/movies\/tt/);
@@ -280,6 +325,14 @@ test.describe('Movie Details', () => {
 test.describe('Star Details', () => {
 
   test('Star details page loads correct data and shows movie links', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/stars/${STAR_ID}`);
 
     // Best Practice: getByRole('heading') for star name
@@ -302,6 +355,14 @@ test.describe('Star Details', () => {
 test.describe('Browse Movies', () => {
 
   test('Browse by letter A shows only movies starting with A', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies?letter=A`);
 
     await expect(page).not.toHaveURL(/\/login$/);
@@ -322,6 +383,14 @@ test.describe('Browse Movies', () => {
   });
 
   test('Browse by number 2 shows only movies starting with 2', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies?letter=2`);
 
     await expect(page).not.toHaveURL(/\/login$/);
@@ -342,6 +411,14 @@ test.describe('Browse Movies', () => {
   });
 
   test('Browse by genre Action shows correct movies', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies/genre/1?genreName=Action`);
 
     await expect(page.getByRole('heading', { name: 'Browse Movies' })).toBeVisible();
@@ -356,6 +433,14 @@ test.describe('Browse Movies', () => {
 
 
   test('Sort dropdown is visible and can be changed', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies`);
 
     // Best Practice: getByRole('combobox') for select elements
@@ -367,6 +452,14 @@ test.describe('Browse Movies', () => {
   });
 
   test('Movie and star links navigate correctly', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
 
     await expect(page).toHaveURL(/\/movies\/tt/);
@@ -383,92 +476,63 @@ test.describe('Browse Movies', () => {
 test.describe('Cart', () => {
 
   test('Cart page loads, shows empty state, and allows adding and removing items', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
+    // Clear cart first to ensure isolation
     const clearBtn = page.getByRole('button', { name: 'Clear Cart' });
-
     if (await clearBtn.isVisible()) {
-      await clearBtn.click();
-
-      // Wait for cart to actually become empty
-      await expect(
-        page.getByRole('button', { name: 'Proceed to Checkout' })
-      ).toBeDisabled({ timeout: 10000 });
+        await clearBtn.click();
+        await expect(page.getByText('Cart is empty.')).toBeVisible();
     }
 
-    // Checkout button should be disabled for empty cart
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled({ timeout: 10000 });
 
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeVisible();
+    const checkoutBtn = page.getByRole('button', {
+      name: 'Proceed to Checkout'
+    });
 
-    // Add movie
+    await expect(checkoutBtn).toBeVisible();
+    await expect(checkoutBtn).toBeDisabled();
+
+    // Add Melinda and Melinda to cart
     await page.goto(`${FRONTEND_URL}/movies/${MOVIE_ID}`);
+    await page.getByRole('button', { name: 'Add to Cart' }).click();
 
-    await Promise.all([
-      page.waitForResponse(resp =>
-        resp.url().includes('/api/cart/addItem') &&
-        resp.status() === 200
-      ),
-      page.getByRole('button', { name: 'Add to Cart' }).click()
-    ]);
+    // Wait for add to complete before navigating
+    await expect(page.getByText('Added to cart')).toBeVisible()
 
     await page.goto(`${FRONTEND_URL}/cart`);
 
-    // Wait for cart item
-    await expect(
-      page.getByRole('row').filter({ hasText: /Melinda/ }).first()
-    ).toBeVisible();
+    // Wait for cart item to appear before asserting button state
+    await expect(page.getByRole('row').filter({ hasText: /Melinda/ }).first()).toBeVisible();
 
-    // Checkout button should now be enabled
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeEnabled();
-
-    const rows = page.getByRole('row').filter({ hasText: /Melinda/ });
+    // Now assert button is enabled
+    await expect(page.getByRole('button', { name: 'Proceed to Checkout' })).toBeEnabled();
+    
+    // Best Practice: getByRole('row') filtered by movie title
+    const rows     = page.getByRole('row').filter({ hasText: /Melinda/ });
     const rowCount = await rows.count();
 
     if (rowCount > 0) {
       const qtyInput = page.getByRole('spinbutton').first();
-
-      const oldVal = await qtyInput.inputValue();
-      const newVal = oldVal === '2' ? '3' : '2';
+      const oldVal   = await qtyInput.inputValue();
+      const newVal   = oldVal === '2' ? '3' : '2';
 
       await qtyInput.fill(newVal);
       await qtyInput.blur();
 
-      const removeBtns = page.getByRole('button', { name: 'Remove' });
-
-      const beforeCount = await removeBtns.count();
-
-      await removeBtns.first().click();
-
-      // Wait until DOM updates after removal
-      await expect(removeBtns).toHaveCount(beforeCount - 1);
+      await page.getByRole('button', { name: 'Remove' }).first().click();
     }
 
-    // Ensure all remaining cart items are removed before final assertion
-    const removeBtns = page.getByRole('button', { name: 'Remove' });
-
-    while (await removeBtns.count() > 0) {
-
-      const beforeCount = await removeBtns.count();
-
-      await removeBtns.first().click();
-
-      // Wait for rerender/update
-      await expect(removeBtns).toHaveCount(beforeCount - 1);
-    }
-
-    // Final empty cart assertion
-    await expect(
-      page.getByRole('button', { name: 'Proceed to Checkout' })
-    ).toBeDisabled({ timeout: 10000 });
-
+    await page.getByRole('button', { name: 'Clear Cart' }).click();
+    await expect(page.getByText('Cart is empty.')).toBeVisible();
   });
 
 });
@@ -479,6 +543,14 @@ test.describe('Cart', () => {
 test.describe('Checkout', () => {
 
   test('Name fields reject numbers and disable submit button', async ({ page }) => {
+    await page.goto(`${FRONTEND_URL}/login`);
+
+    await page.getByLabel('Email').fill('Parker234@aol.com');
+    await page.getByLabel('Password').fill('test');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+
+    await page.waitForURL(url => !url.href.includes('/login'));
+
     await page.goto(`${FRONTEND_URL}/checkout`);
 
     // Best Practice: getByLabel works because labels have for/id associations

@@ -29,8 +29,8 @@ This was applied to all movie, genre, and star related read operations throughou
 
 By default, Spring Boot's simple cache has no size limit. It grows forever, which could eventually consume all server memory. To address this, the cache was configured using **Caffeine** with a size limit:
 
-**Size Limit: `maximumSize(500)`**
-The cache can hold a maximum of 500 entries. When the limit is reached, Caffeine uses a **TinyLFU (Tiny Least Frequently Used)** eviction policy to decide which entry to remove. TinyLFU considers both how recently and how frequently an entry has been accessed. Entries that are accessed more often are more likely to stay in cache. When entries have been accessed an equal number of times, the more recently added entry tends to be evicted first.
+**Size Limit: `maximumSize()`**
+The cache can hold a maximum. When the limit is reached, Caffeine uses a **TinyLFU (Tiny Least Frequently Used)** eviction policy to decide which entry to remove. TinyLFU considers both how recently and how frequently an entry has been accessed. Entries that are accessed more often are more likely to stay in cache. When entries have been accessed an equal number of times, the more recently added entry tends to be evicted first.
 
 ---
 
@@ -45,7 +45,7 @@ getAllGenres(): Observable<GenreDto[]> {
   if (this.cachedGenres) {
     return of(this.cachedGenres); // return cached, no HTTP call
   }
-  return this.http.get<GenreDto[]>(this.apiUrl).pipe(
+  return this.https.get<GenreDto[]>(this.apiUrl).pipe(
     tap(genres => this.cachedGenres = genres) // store on first fetch
   );
 }
