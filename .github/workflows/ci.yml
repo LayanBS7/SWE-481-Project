@@ -6,7 +6,7 @@ name: CI
 on:
   pull_request:
   push:
-    # branches: [ "main" ]
+    branches: [ "main" ]
 
 jobs:
 
@@ -566,7 +566,7 @@ jobs:
       - name: Make mvnw executable
         run: chmod +x ./src/backend/app/mvnw
         
-      - name: Generate SSL certificate
+      - name: Generate backend SSL certificate
         run: |
          keytool -genkeypair \
          -alias tomcat \
@@ -578,6 +578,15 @@ jobs:
          -storepass sweweb \
          -keypass sweweb \
          -dname "CN=localhost"
+
+      - name: Generate frontend SSL certificates
+        run: |
+           openssl req -x509 -newkey rsa:2048 \
+           -keyout src/frontend/localhost+2-key.pem \
+           -out src/frontend/localhost+2.pem \
+           -days 365 \
+           -nodes \
+           -subj "/CN=localhost"
 
       - name: Start backend
         working-directory: ./src/backend/app
@@ -598,16 +607,6 @@ jobs:
         # --with-deps also installs OS-level libraries each browser needs.
         working-directory: ./src/frontend
         run: npx playwright install --with-deps
-
-      - name: Generate frontend HTTPS certificates
-        run: |
-         mkdir -p src/frontend
-         openssl req -x509 -newkey rsa:2048 \
-         -keyout src/frontend/localhost-key.pem \
-         -out src/frontend/localhost.pem \
-         -days 365 \
-         -nodes \
-         -subj "/CN=localhost"
       
       - name: Start frontend
         working-directory: ./src/frontend
