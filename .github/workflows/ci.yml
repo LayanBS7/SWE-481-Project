@@ -65,7 +65,7 @@ jobs:
       DB_URL: jdbc:postgresql://localhost:5432/testdb
       DB_USER: testuser
       DB_PASS: testpass
-      SSL_PASSWORD: sweweb
+
       
     steps:
       - uses: actions/checkout@v4
@@ -596,6 +596,8 @@ jobs:
         # file to see if the backend itself crashed on startup.
         # DB_URL/DB_USER/DB_PASS are set in env above so jOOQ codegen
         # runs successfully before Spring Boot starts.
+        env:
+           SSL_PASSWORD: sweweb
         run: nohup ./mvnw spring-boot:run > backend.log 2>&1 &
 
       - name: Install frontend dependencies
