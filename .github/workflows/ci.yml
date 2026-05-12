@@ -65,6 +65,7 @@ jobs:
       DB_URL: jdbc:postgresql://localhost:5432/testdb
       DB_USER: testuser
       DB_PASS: testpass
+      SSL_PASSWORD: sweweb
       
     steps:
       - uses: actions/checkout@v4
