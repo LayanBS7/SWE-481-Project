@@ -117,7 +117,7 @@
       <div class="d-flex align-items-center mt-4">
 
         <button
-          class="btn btn-outline-danger rounded-pill"
+          class="btn btn-outline-danger  btn-sm rounded-pill"
           (click)="clearCartLocal()"
           [disabled]="isLoading()">
 
@@ -128,7 +128,7 @@
         <div class="d-flex gap-2 ms-auto">
 
           <button
-            class="btn btn-outline-info rounded-pill"
+            class="btn btn-outline-info  btn-sm rounded-pill"
             type="button"
             routerLink="/movies">
 
@@ -137,7 +137,7 @@
           </button>
 
           <button
-            class="btn btn-info rounded-pill px-4"
+            class="btn btn-info  btn-sm rounded-pill px-4"
             type="button"
             routerLink="/checkout"
             [disabled]="c.items.length === 0">
