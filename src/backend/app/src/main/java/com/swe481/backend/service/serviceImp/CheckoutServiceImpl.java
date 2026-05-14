@@ -50,7 +50,7 @@ public class CheckoutServiceImpl implements CheckoutService {
             );
 
             if (!validCard) {
-                return new CheckoutResult(false, "The card information does not match our records.", "INVALID_CARD");
+                return new CheckoutResult(false, "The card information is not correct.", "INVALID_CARD");
             }
 
             Integer customerId = checkoutRepository.findCustomerId(firstName, lastName, cardNumber);

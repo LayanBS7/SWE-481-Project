@@ -28,8 +28,10 @@ public class CheckoutRepository {
                             DSL.replace(CREDITCARDS.ID, " ", ""),
                             "-", "")
                         .eq(cardNumber))                        
-                        .and(CREDITCARDS.FIRSTNAME.eq(firstName))
-                        .and(CREDITCARDS.LASTNAME.eq(lastName))
+                        .and(DSL.lower(DSL.trim(CREDITCARDS.FIRSTNAME))
+                                .eq(firstName.trim().toLowerCase()))
+                        .and(DSL.lower(DSL.trim(CREDITCARDS.LASTNAME))
+                                .eq(lastName.trim().toLowerCase()))
                         .and(CREDITCARDS.EXPIRATION.eq(expiration))
         );
     }
@@ -42,8 +44,8 @@ public class CheckoutRepository {
                         DSL.replace(CUSTOMERS.CCID, " ", ""),
                         "-", "")
                 .eq(cardNumber))
-                .and(CUSTOMERS.FIRSTNAME.eq(firstName))
-                .and(CUSTOMERS.LASTNAME.eq(lastName))
+                .and(DSL.lower(DSL.trim(CUSTOMERS.FIRSTNAME)).eq(firstName.trim().toLowerCase()))
+                .and(DSL.lower(DSL.trim(CUSTOMERS.LASTNAME)).eq(lastName.trim().toLowerCase()))
                 .fetchOne(CUSTOMERS.ID);
     }
 
