@@ -90,7 +90,7 @@ public class CheckoutServiceImplUnitTest {
 
         assertFalse(result.isSuccess());
         assertEquals("INVALID_CARD", result.getCode());
-        assertEquals("The card information does not match our records.", result.getMessage());
+        assertEquals("The card information is not correct.", result.getMessage());
     }
 
     @Test
